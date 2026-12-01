@@ -229,3 +229,10 @@ Help estimate the compute cost of the planned models for the proposal.
 - **Sources used for verification:** `results/a3/compute/`.
 
 ### Entry 2
+
+- **Tool:** OpenAI Codex.
+- **Date / development stage:** 2026-12-01, results website.
+- **Purpose:** Draft and build the Assignment 3 experiment page.
+- **Representative request:** “build that for me, use unslop and research technical writing (not too short paragraphs).”
+- **AI contribution:** Organized the website, drafted the research prose, and generated tables and gallery markup from the saved evaluation artifacts.
+- **Evidence used:** Extended-run test metrics, training logs, feature probes, compute logs, and gallery outputs. The team has final review of the published page.

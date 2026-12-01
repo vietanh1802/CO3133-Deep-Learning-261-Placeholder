@@ -1,0 +1,68 @@
+{
+  "platform": "Linux-5.15.0-185-generic-x86_64-with-glibc2.35",
+  "python": "3.11.11",
+  "packages": {
+    "torch": "2.14.0+cu126",
+    "torchvision": "0.29.0+cu126",
+    "transformers": "4.57.6",
+    "Pillow": "12.3.0"
+  },
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "features": {
+    "dinov2-small-train.pt": {
+      "bytes": 1188866237,
+      "source": "facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056",
+      "seconds": 39.37690692199976,
+      "peak_cuda_bytes": 201120256
+    },
+    "dinov2-small-dev.pt": {
+      "bytes": 198146221,
+      "source": "facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056",
+      "seconds": 6.522856413997943,
+      "peak_cuda_bytes": 201120256
+    },
+    "dinov2-small-test.pt": {
+      "bytes": 198146229,
+      "source": "facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056",
+      "seconds": 6.415377282013651,
+      "peak_cuda_bytes": 201120256
+    },
+    "distilbert-train.pt": {
+      "bytes": 92161960,
+      "source": "distilbert/distilbert-base-uncased@12040accade4e8a0f71eabdb258fecc2e7e948be",
+      "seconds": 3.5022283959842753,
+      "peak_cuda_bytes": 473875456
+    },
+    "distilbert-dev.pt": {
+      "bytes": 15361946,
+      "source": "distilbert/distilbert-base-uncased@12040accade4e8a0f71eabdb258fecc2e7e948be",
+      "seconds": 0.595254627027316,
+      "peak_cuda_bytes": 445574144
+    },
+    "distilbert-test.pt": {
+      "bytes": 15361953,
+      "source": "distilbert/distilbert-base-uncased@12040accade4e8a0f71eabdb258fecc2e7e948be",
+      "seconds": 0.5707593070110306,
+      "peak_cuda_bytes": 452304384
+    },
+    "resnet50-train.pt": {
+      "bytes": 49153882,
+      "source": "https://download.pytorch.org/models/resnet50-11ad3fa6.pth",
+      "seconds": 26.82523418799974,
+      "peak_cuda_bytes": 286489600
+    },
+    "resnet50-dev.pt": {
+      "bytes": 8193868,
+      "source": "https://download.pytorch.org/models/resnet50-11ad3fa6.pth",
+      "seconds": 4.5141500440076925,
+      "peak_cuda_bytes": 286489600
+    },
+    "resnet50-test.pt": {
+      "bytes": 8193875,
+      "source": "https://download.pytorch.org/models/resnet50-11ad3fa6.pth",
+      "seconds": 4.512165578984423,
+      "peak_cuda_bytes": 286489600
+    }
+  }
+}
