@@ -153,4 +153,36 @@ All numbers and figures come from one run of `scripts/eda/run_flickr8k.py` and a
 *Figure 4. Image dimensions across Flickr8k.*
 
 ![Confirmed duplicate image pair](../results/a3/eda/flickr8k/duplicate_examples.png)
-*Figure 5. The only confirmed duplicate pair. Both images are in training.*
+
+---
+## Appendix B. Architecture and compute analysis
+
+The models here are the compute assumptions behind §7 and must be checked against the model plan in §6.
+
+All numbers come from `results/a3/compute/estimate.json`, written by `scripts/a3/estimate_compute.py`. The script builds each model with random weights, so it downloads nothing, and measures parameters, forward FLOPs per pair, checkpoint size and, on the GPU, the peak memory and pairs per second of one full training step. Every training step uses a symmetric InfoNCE loss with temperature 0.07 over the image-text similarity matrix, and AdamW at a learning rate of 1e-4.
+
+### B.1 VSE baseline with frozen ResNet-50
+
+- **Image encoder:** torchvision ResNet-50 with its classifier replaced by an identity layer. It maps a 224x224 RGB image to a 2048-dimensional feature vector. The encoder is frozen and stays in eval mode.
+- **Text encoder:** a learned token embedding of size 300 for a vocabulary of 7,696 (7,692 training words plus 4 special tokens), then one GRU layer with a hidden size of 1024. The last hidden state is the text embedding.
+- **Embedding dimension:** 1024 for both sides. A linear layer projects the 2048 image features to 1024, and both sides are L2-normalised before the loss.
+- **Trainable:** the image projection (2.10 M parameters) and the text encoder (6.38 M). The model has 31.99 M parameters in total and 8.48 M trainable.
+- **Cost at batch 128:** 8.47 GFLOPs per pair forward, 0.96 GB peak GPU memory, 942.5 pairs per second.
+
+### B.2 VSE with ResNet-50 layer4 fine-tuned
+
+- **Image encoder:** the same ResNet-50, but the parameters of layer4, the last stage of three bottleneck blocks, are also trainable.
+- **Text encoder:** unchanged from B.1.
+- **Embedding dimension:** 1024.
+- **Trainable:** the image projection, the text encoder and layer4, giving 23.45 M trainable parameters out of 31.99 M.
+- **Cost at batch 128:** 8.47 GFLOPs per pair forward, 1.08 GB peak GPU memory, 760.2 pairs per second.
+
+### B.3 CLIP ViT-B/32
+
+- **Image encoder:** torchvision ViT-B/32 (32-pixel patches, 12 transformer layers of width 768 with 12 heads and a feedforward width of 3072) with its classification head replaced by an identity layer, then a linear projection from 768 to 512.
+- **Text encoder:** the CLIP text tower. It embeds CLIP's 49,408-token byte-pair vocabulary at width 512, adds learned position embeddings for 77 tokens, and runs 12 pre-LN transformer layers (8 heads, feedforward width 2048, GELU) under a causal mask. A final LayerNorm and a 512-to-512 projection follow, and the feature at the last token is the text embedding.
+- **Embedding dimension:** 512 for both sides, L2-normalised.
+- **Trainable:** all 151.28 M parameters.
+- **Cost at batch 128:** 14.54 GFLOPs per pair forward, 7.02 GB peak GPU memory, 289.5 pairs per second.
+
+The ladder costs more at each step. Fine-tuning layer4 raises trainable parameters from 8.48 M to 23.45 M and peak memory from 0.96 GB to 1.08 GB, while throughput falls 19 percent, from 942.5 to 760.2 pairs per second. CLIP then raises trainable parameters to 151.28 M, more than four times the entire VSE model, raises the forward cost 1.7 times to 14.54 GFLOPs per pair, takes 7.02 GB of the 8 GB of VRAM and falls to 289.5 pairs per second, 3.3 times slower than the frozen VSE. B.1 and B.2 differ in one factor only, whether layer4 trains, so their gap measures what adapting the image encoder to Flickr8k buys. B.3 changes both encoders at once and starts from image-text pretraining, so it is compared as a different model family, not as a one-factor ablation. Each step up buys more representational power at a measured cost in memory and time.
