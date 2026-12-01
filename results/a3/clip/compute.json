@@ -1,0 +1,10 @@
+{
+  "embedding_device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "ranking_device": "cpu",
+  "seconds": {
+    "train": 33.83366270599072,
+    "test": 5.487106051994488,
+    "ranking": 0.7966047410009196
+  }
+}
