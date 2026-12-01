@@ -112,6 +112,42 @@ After training, export validation metrics and qualitative examples:
 uv run python -m scripts.evaluation.eval_segmentation --evidence results/a2/suim_deeplabv3_ce_seed42/val_evidence.pt --output results/a2/suim_deeplabv3_ce_seed42/evaluation
 ```
 
+
+## Image-text retrieval (Assignment 3)
+
+Download Flickr8k and reproduce the extended frozen-encoder/patch-reranker run:
+
+~~~bash
+uv sync --locked --dev --extra a3
+bash scripts/data/download_flickr8k.sh
+uv run --locked --extra a3 python -m scripts.training.train_retrieval --config configs/retrieval/flickr8k/followup.yaml --device cuda --output exports/a3/followup
+uv run --locked --extra a3 python -m scripts.evaluation.evaluate_retrieval --config configs/retrieval/flickr8k/followup.yaml --device cuda --output exports/a3/followup
+~~~
+
+The training command extracts features, fits the models, selects checkpoints on dev,
+and exports evaluation artifacts. It supports --stage extract, --stage train,
+and --stage evaluate. Frozen features are cached beside the output directory.
+The published measurements use source commit
+a059c4bab308304320c00f8b8259ffac5d02bfd8 and seed 42.
+
+Evaluate frozen CLIP without Flickr8k fitting:
+
+~~~bash
+uv run --locked --extra a3 python -m scripts.evaluation.evaluate_clip_retrieval --device cuda --output exports/a3/clip
+~~~
+
+Regenerate A3 report tables and figures from the committed results and local Flickr8k
+images, without training or downloading weights:
+
+~~~bash
+uv run --locked python -m scripts.report.a3_report
+~~~
+
+The report source is [reports/a3/main.tex](reports/a3/main.tex).
+Compile from reports/a3/ using pdfLaTeX twice, or upload that directory's
+contents as an Overleaf project. See [reports/a3/README.md](reports/a3/README.md)
+for the evidence sources and compilation details.
+
 ## Outputs
 
 | Path | Contents |

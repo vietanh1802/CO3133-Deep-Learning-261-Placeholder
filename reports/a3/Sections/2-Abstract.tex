@@ -1,10 +1,21 @@
 \section*{Abstract}
 \addcontentsline{toc}{section}{Abstract}
-\reporttodo{Write this last, in one paragraph of about 150 words. State the
-task (image-text retrieval on Flickr8k in both directions), the protocol
-(official split, seed, checkpoint rule, 1,000 test images with 5,000 captions),
-the Recall@1, Recall@5, Recall@10 and median rank of the two unimodal
-baselines, the simple fusion baseline and the improved model, the gap between
-them, the outcome of the ablation, the main support and conflict cases between
-modalities, the compute trade-off, and the main limitation. Use only test-set
-numbers here.}
+We study image--text retrieval on Flickr8k, ranking captions for an image and
+images for a caption. The official split provides 6,000 training images,
+1,000 validation images and 1,000 test images, each with five captions. We
+compare four global dual encoders formed by crossing ResNet-50 and DINOv2
+image representations with LSTM and DistilBERT language representations, then
+add a learned patch scorer to the DINOv2--DistilBERT model. The pretrained
+encoders stay frozen, while the projections, LSTM and patch scorer are fitted
+on Flickr8k. With 30 training epochs and one seed, the global
+DINOv2--DistilBERT model reaches \AthreeGlobalI\% image-to-text and
+\AthreeGlobalT\% text-to-image Recall@1. Patch reranking raises these to
+\AthreeRerankI\% and \AthreeRerankT\%, at an additional
+\AthreeExtraTime{} ms for both full test directions from cached inputs.
+Frozen CLIP is a stronger external reference at \AthreeClipI\% and
+\AthreeClipT\%, although its image--text pretraining makes this a different
+comparison. Width ablations, word-order perturbations and image masking
+identify useful signals, while individual queries show that local matching
+can also harm retrieval. The conclusions are limited by one seed, prior
+inspection of test results, and source-image relevance labels that exclude
+some plausible matches.

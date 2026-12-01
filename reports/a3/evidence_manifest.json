@@ -1,0 +1,53 @@
+{
+  "run_commit": "a059c4bab308304320c00f8b8259ffac5d02bfd8",
+  "sources_sha256": {
+    "results/a3/eda/flickr8k/summary.json": "3cfeba9712e9fc2a153239fb4e9675056c74298ad2049995687b1e95f428bb60",
+    "results/a3/metrics-extended.json": "bab0366f14455375958f54f0aa93fe0722ce8ab81be52c901441eb0e2e58f1e5",
+    "results/a3/settings-extended.json": "045314eadf0d2180924a583a17a42a9133286b2f31bd90e01313a68b9ada2cab",
+    "web/data/a3/training-extended.json": "3c7a16112c2e6cf3a2be7fdbbc39732759e4a1410c8d467e19bb2c510eec43aa",
+    "results/a3/compute-extended.json": "6810fc46073fc2e07be9eb8c7b6ffe67540ca5d5527628b6a66ef5263853fc61",
+    "results/a3/feature-analysis-extended.json": "5e5b13970af86e44f9c7222ef481c877764676b99dc62ec0fc229bfb99cd0360",
+    "results/a3/gallery-extended/gallery.json": "7af4a6bc9c1d32208b079c28bb4e62dcc086853682f4c54ba830bce92223d309",
+    "results/a3/clip/metrics.json": "ea176f9245b5d57da1418834c2cd6a445a212ac8584e3bf8c0ca913fa093d280",
+    "results/a3/clip/settings.json": "148715cb9ec3ee9b55ddbb3c4d7ba20b5f76cf18bec207c11b115cce86df03f9"
+  },
+  "example_batch": [
+    {
+      "image": "3398745929_8cd3bbb8a8.jpg",
+      "caption": "A person is running across the beach at the waters edge .",
+      "shape": [
+        3,
+        224,
+        224
+      ]
+    },
+    {
+      "image": "3510219078_670b6b3157.jpg",
+      "caption": "A black dog is chasing a brown and white dog across the grass .",
+      "shape": [
+        3,
+        224,
+        224
+      ]
+    },
+    {
+      "image": "2502079538_10ef2e976b.jpg",
+      "caption": "Two people stand by a camel with containers strapped to him .",
+      "shape": [
+        3,
+        224,
+        224
+      ]
+    },
+    {
+      "image": "3271084924_4778d556cc.jpg",
+      "caption": "Two dogs run in the grass as a third dog watches from behind them .",
+      "shape": [
+        3,
+        224,
+        224
+      ]
+    }
+  ],
+  "note": "All model measurements come from saved runs. No model is fitted by this exporter."
+}

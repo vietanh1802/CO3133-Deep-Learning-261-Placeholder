@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from src.config.classification import load_config
+from src.config.retrieval import load_retrieval_config
 from src.config.segmentation import load_segmentation_config
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -29,10 +30,15 @@ ROOT = Path(__file__).resolve().parents[2]
     ],
 )
 def test_experiment_config_loads(path):
-    loader = load_segmentation_config if "segmentation" in path.parts else load_config
-    config = loader(path)
-    assert config.name
-    assert config.batch_size > 0
+    if "retrieval" in path.parts:
+        config = load_retrieval_config(path)
+        assert config["models"]
+        assert config["batch_size"] > 0
+    else:
+        loader = load_segmentation_config if "segmentation" in path.parts else load_config
+        config = loader(path)
+        assert config.name
+        assert config.batch_size > 0
 
 
 def test_source_modules_import():

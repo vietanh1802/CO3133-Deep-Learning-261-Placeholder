@@ -1,7 +1,8 @@
 """Train the Flickr8k retrieval panel, with optional extraction and evaluation."""
 
 from scripts.evaluation.evaluate_retrieval import export_results
-from src.config.retrieval import prepare_run, write_json
+from scripts.retrieval_common import prepare_run
+from src.config.retrieval import write_json
 from src.data.imgtxt_retrieval import extract
 from src.training.imgtxt_retrieval import train
 

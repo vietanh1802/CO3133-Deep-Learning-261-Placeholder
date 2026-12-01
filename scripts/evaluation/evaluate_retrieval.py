@@ -7,7 +7,8 @@ import torch
 from PIL import Image
 
 from scripts.evaluation.analyze_retrieval_features import export_feature_analysis
-from src.config.retrieval import prepare_run, write_json
+from scripts.retrieval_common import prepare_run
+from src.config.retrieval import write_json
 from src.data.imgtxt_retrieval import atomic_save, read_features
 from src.training.imgtxt_retrieval import controls, evaluate, inputs, load_checkpoint
 

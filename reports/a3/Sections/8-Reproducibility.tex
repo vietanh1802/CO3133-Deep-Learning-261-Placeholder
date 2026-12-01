@@ -1,0 +1,95 @@
+\section{Reproducibility and evidence}
+\label{sec:reproducibility}
+The extended run uses seed 42, the full official splits and the resolved
+30-epoch configuration. Its selected checkpoint epochs agree with the best
+dev epochs in the per-epoch log. The report exporter verifies these matches
+and checks the current extended YAML configuration against the saved
+settings before generating tables. It does not retrain models or change
+the measurement files. \tabref{tab:evidence} identifies the saved sources.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Evidence used by the report. Paths are relative to the repository root.}
+\label{tab:evidence}
+\begin{tabularx}{\linewidth}{lY}
+\toprule
+Content & Saved source\\
+\midrule
+Audit and split hashes & \path{results/a3/eda/flickr8k/summary.json}\\
+Extended configuration & \path{results/a3/settings-extended.json}\\
+Selected test metrics & \path{results/a3/metrics-extended.json}\\
+Per-epoch loss and dev recall & \path{web/data/a3/training-extended.json}\\
+Hardware, versions and cache cost & \path{results/a3/compute-extended.json}\\
+Paired intervention ranks and scores & \path{results/a3/feature-analysis-extended.json}\\
+Selected qualitative rankings & \path{results/a3/gallery-extended/gallery.json}\\
+CLIP results and checkpoint identity & \path{results/a3/clip/metrics.json}, \path{results/a3/clip/settings.json}\\
+Generated-source checksums & \path{reports/a3/evidence_manifest.json}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Recorded source commits and pretrained model revisions.}
+\label{tab:revisions}
+\begin{tabular}{ll}
+\toprule
+Component & Recorded identifier\\
+\midrule
+Extended-run source & \texttt{a059c4bab308304320c00f8b8259ffac5d02bfd8}\\
+DINOv2 weights & \texttt{ed25f3a31f01632728cabb09d1542f84ab7b0056}\\
+DistilBERT weights & \texttt{12040accade4e8a0f71eabdb258fecc2e7e948be}\\
+CLIP weights & \texttt{3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268}\\
+CLIP evaluation source & \texttt{0ff483f547548821f14591fc147d700ceba26944}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The loaders currently resolve the checkpoint's default revision rather than
+passing these revisions explicitly, so a future reproduction must verify
+the resolved identity. Recording an identity is not equivalent to pinning
+it in the loader.
+
+From the repository root, the following commands reconstruct the extended
+run on a CUDA machine. They require the frozen pretrained weights to be
+downloaded on first use.
+\begin{lstlisting}[basicstyle=\small\ttfamily,breaklines=true,columns=fullflexible]
+uv sync --locked --dev --extra a3
+bash scripts/data/download_flickr8k.sh
+uv run --locked --extra a3 python -m scripts.training.train_retrieval \
+  --config configs/retrieval/flickr8k/followup.yaml \
+  --device cuda --output exports/a3/followup
+\end{lstlisting}
+This writes the selected checkpoints, per-epoch training logs, test ranks,
+metrics, gallery and feature analysis under the output directory, with a
+separate feature-cache directory beside it. The named stages
+\texttt{extract}, \texttt{train} and \texttt{evaluate} can be run separately.
+To evaluate the resulting checkpoints again:
+\begin{lstlisting}[basicstyle=\small\ttfamily,breaklines=true,columns=fullflexible]
+uv run --locked --extra a3 python -m scripts.evaluation.evaluate_retrieval \
+  --config configs/retrieval/flickr8k/followup.yaml \
+  --device cuda --output exports/a3/followup
+\end{lstlisting}
+To reconstruct the frozen CLIP comparison:
+\begin{lstlisting}[basicstyle=\small\ttfamily,breaklines=true,columns=fullflexible]
+uv run --locked --extra a3 python -m scripts.evaluation.evaluate_clip_retrieval \
+  --device cuda --output exports/a3/clip
+\end{lstlisting}
+
+Model weights are not committed, and the extended manifest is not a
+downloadable checkpoint release. The committed JSON supports result
+inspection, while exact reevaluation of historical weights requires the
+original transferable run package. Otherwise, the commands above retrain
+the models, with numerical variation possible across software, devices and
+nondeterministic kernels. One seed and a checkpoint-byte manifest do not
+guarantee bitwise reproduction.
+
+The report's tables and figures can be regenerated without downloading
+model weights, using the saved evidence and the local Flickr8k images:
+\begin{lstlisting}[basicstyle=\small\ttfamily,breaklines=true,columns=fullflexible]
+uv run --locked python -m scripts.report.a3_report
+\end{lstlisting}
+Compile \texttt{reports/a3/main.tex} from its directory with pdfLaTeX
+at least twice, or upload the contents of that directory as the root of an
+Overleaf project. The university layout, title-page structure, headings and
+evidence-based comparison style follow the group's first two reports.
