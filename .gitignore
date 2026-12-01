@@ -25,3 +25,5 @@ results/metrics/*
 .DS_Store
 .vscode/
 logs/
+# Assignment 3 experiment bundles and feature caches
+/exports/a3/

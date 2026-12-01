@@ -13,7 +13,7 @@ repos:
         types: [python]
       - id: ty-check
         name: ty check
-        entry: uv run ty check
+        entry: uv run --locked --extra a3 ty check
         language: system
         types: [python]
         pass_filenames: false

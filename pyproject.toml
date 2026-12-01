@@ -17,6 +17,9 @@ dependencies = [
     "tqdm>=4.66,<5",
 ]
 
+[project.optional-dependencies]
+a3 = ["transformers>=4.48,<5"]
+
 [dependency-groups]
 dev = [
     "pre-commit>=4.0,<5",

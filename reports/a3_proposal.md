@@ -159,7 +159,7 @@ All numbers and figures come from one run of `scripts/eda/run_flickr8k.py` and a
 
 The models here are the compute assumptions behind §7 and must be checked against the model plan in §6.
 
-All numbers come from `results/a3/compute/estimate.json`, written by `scripts/a3/estimate_compute.py`. The script builds each model with random weights, so it downloads nothing, and measures parameters, forward FLOPs per pair, checkpoint size and, on the GPU, the peak memory and pairs per second of one full training step. Every training step uses a symmetric InfoNCE loss with temperature 0.07 over the image-text similarity matrix, and AdamW at a learning rate of 1e-4.
+All numbers come from `results/a3/compute/estimate.json`, written by `scripts/evaluation/estimate_retrieval_compute.py`. The script builds each model with random weights, so it downloads nothing, and measures parameters, forward FLOPs per pair, checkpoint size and, on the GPU, the peak memory and pairs per second of one full training step. Every training step uses a symmetric InfoNCE loss with temperature 0.07 over the image-text similarity matrix, and AdamW at a learning rate of 1e-4.
 
 ### B.1 VSE baseline with frozen ResNet-50
 

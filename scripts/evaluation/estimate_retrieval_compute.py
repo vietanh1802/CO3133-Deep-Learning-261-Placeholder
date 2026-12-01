@@ -183,7 +183,7 @@ class VisualSemanticEmbedding(nn.Module):
         for parameter in self.image_encoder.parameters():
             parameter.requires_grad = False
         if finetune_layer4:
-            for parameter in self.image_encoder.layer4.parameters():
+            for parameter in self.image_encoder.get_submodule("layer4").parameters():
                 parameter.requires_grad = True
 
     def train(self, mode: bool = True) -> "VisualSemanticEmbedding":
@@ -203,12 +203,19 @@ class VisualSemanticEmbedding(nn.Module):
         return image_embeddings, text_embeddings
 
 
+def example_tokens(model: nn.Module, batch_size: int, device: torch.device) -> torch.Tensor:
+    """Sample the token input expected by a caption or retrieval model."""
+    if not isinstance(model, (TextEncoderGRU, VisualSemanticEmbedding, ClipVitB32Proxy)):
+        raise TypeError(f"{type(model).__name__} has no caption input")
+    return torch.randint(0, model.vocab_size, (batch_size, model.caption_length), device=device)
+
+
 def example_inputs(kind: str, model: nn.Module) -> tuple[torch.Tensor, ...]:
     """Build the forward-FLOPs inputs matching a model's declared input kind."""
     image = torch.randn(1, 3, IMAGE_SIDE, IMAGE_SIDE)
     if kind == "image":
         return (image,)
-    tokens = torch.randint(0, model.vocab_size, (1, model.caption_length))
+    tokens = example_tokens(model, 1, image.device)
     if kind == "tokens":
         return (tokens,)
     return image, tokens
@@ -266,7 +273,7 @@ def benchmark(model: nn.Module, batch_size: int) -> dict[str, float]:
         [parameter for parameter in model.parameters() if parameter.requires_grad], lr=1e-4
     )
     images = torch.randn(batch_size, 3, IMAGE_SIDE, IMAGE_SIDE, device=device)
-    tokens = torch.randint(0, model.vocab_size, (batch_size, model.caption_length), device=device)
+    tokens = example_tokens(model, batch_size, device)
     labels = torch.arange(batch_size, device=device)
 
     for _ in range(WARMUP_STEPS):
