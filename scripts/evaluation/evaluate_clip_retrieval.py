@@ -14,6 +14,7 @@ from torch.nn import functional
 
 from src.config.retrieval import write_json
 from src.data.flickr8k import load_retrieval_splits
+from src.data.imgtxt_retrieval import atomic_save
 from src.evaluation.retrieval import metrics, official_ranks, rankings
 from src.models.clip import FrozenCLIP
 
@@ -37,7 +38,9 @@ def evaluate(train_images: Tensor, train_text: Tensor, images: Tensor, text: Ten
     }
 
 
-def plot_embeddings(output: Path, names, references, images: Tensor, text: Tensor, seed: int):
+def plot_embeddings(
+    output: Path, names, references, images: Tensor, text: Tensor, seed: int, label: str
+):
     generator = torch.Generator().manual_seed(seed)
     indices = torch.randperm(len(images), generator=generator)[:128]
     caption_slots = torch.randint(5, indices.shape, generator=generator)
@@ -56,7 +59,7 @@ def plot_embeddings(output: Path, names, references, images: Tensor, text: Tenso
     ax.set(
         xlabel=f"PC1 ({variance[0]:.1%} of variance)",
         ylabel=f"PC2 ({variance[1]:.1%} of variance)",
-        title="Frozen CLIP embeddings on Flickr8k",
+        title=f"{label} on Flickr8k",
         aspect="equal",
     )
     ax.spines[["top", "right"]].set_visible(False)
@@ -112,6 +115,14 @@ def main():
         captions = model.captions([caption for group in references for caption in group])
         embeddings[split] = (images, captions)
         timings[split] = perf_counter() - start
+        atomic_save(
+            {
+                "images": images,
+                "captions": captions,
+                "index": {"images": names, "captions": references},
+            },
+            args.output / f"embeddings-{split}.pt",
+        )
 
     start = perf_counter()
     summary = evaluate(*embeddings["train"], *embeddings["test"])
@@ -139,11 +150,13 @@ def main():
             "seconds": timings,
         },
     )
-    plot_embeddings(args.output, *splits["test"], *embeddings["test"], seed)
+    plot_embeddings(args.output, *splits["test"], *embeddings["test"], seed, "Frozen CLIP")
     files = (
         "metrics.json",
         "settings.json",
         "compute.json",
+        "embeddings-train.pt",
+        "embeddings-test.pt",
         *(f"embeddings-pca.{suffix}" for suffix in ("png", "pdf", "json")),
     )
     write_json(
