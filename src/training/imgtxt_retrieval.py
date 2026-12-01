@@ -25,18 +25,22 @@ def vocabulary(references):
     }
 
 
+def caption_tokens(references, vocab):
+    return pad_sequence(
+        [
+            torch.tensor([vocab.get(word, 1) for word in tokenize(caption)] or [1])
+            for group in references
+            for caption in group
+        ],
+        batch_first=True,
+    )
+
+
 def inputs(cache, spec, split, data, vocab):
     images, references = data
     vision = read_features(cache, spec["vision"], split, images, references)
     if spec["language"] == "lstm":
-        captions = pad_sequence(
-            [
-                torch.tensor([vocab.get(word, 1) for word in tokenize(caption)] or [1])
-                for group in references
-                for caption in group
-            ],
-            batch_first=True,
-        )
+        captions = caption_tokens(references, vocab)
     else:
         captions = read_features(cache, spec["language"], split, images, references)["vectors"]
     return vision["vectors"], captions, vision["patches"] if "base" in spec else None
@@ -44,7 +48,18 @@ def inputs(cache, spec, split, data, vocab):
 
 def build_global(vision, text, vocab, dimension):
     return DualEncoder(
-        vision.shape[1], 128 if vocab else text.shape[1], dimension, len(vocab) + 2 if vocab else 0
+        vision.shape[1],
+        128 if vocab else text.shape[1],
+        dimension,
+        len(vocab) + 2 if vocab else 0,
+    )
+
+
+@torch.inference_mode()
+def project_embeddings(model, images, captions, device):
+    return (
+        torch.cat([model.images(chunk.to(device)) for chunk in images.split(256)]),
+        torch.cat([model.captions(chunk.to(device)) for chunk in captions.split(256)]),
     )
 
 
@@ -53,8 +68,7 @@ def evaluate(model, data, device, shortlist, scorer=None):
     images, captions, patches = data
     synchronize(device)
     start = time.perf_counter()
-    image_vectors = torch.cat([model.images(chunk.to(device)) for chunk in images.split(256)])
-    text_vectors = torch.cat([model.captions(chunk.to(device)) for chunk in captions.split(256)])
+    image_vectors, text_vectors = project_embeddings(model, images, captions, device)
     scores = image_vectors @ text_vectors.T
     orders = rankings(scores)
     synchronize(device)
@@ -122,6 +136,7 @@ def load_checkpoint(path, data, device):
 
 def train(name, config, cache, splits, directory, device):
     spec = config["models"][name]
+    dimension = spec.get("dimension", config["dimension"])
     vocab = vocabulary(splits["train"][1]) if spec["language"] == "lstm" else {}
     training = inputs(cache, spec, "train", splits["train"], vocab)
     validation = inputs(cache, spec, "dev", splits["dev"], vocab)
@@ -134,15 +149,17 @@ def train(name, config, cache, splits, directory, device):
             raise ValueError("DINOv2 patch features are required for reranking")
         model, _ = load_checkpoint(directory / spec["base"] / "best.pt", training, device)
         model.requires_grad_(False)
-        scorer = PatchScorer(patches.shape[-1], config["dimension"]).to(device)
+        scorer = PatchScorer(patches.shape[-1], dimension).to(device)
     else:
-        model = build_global(images, text, vocab, config["dimension"]).to(device)
+        model = build_global(images, text, vocab, dimension).to(device)
         scorer = None
     optimized = model if scorer is None else scorer
     optimizer = torch.optim.AdamW(optimized.parameters(), lr=config["learning_rate"])
     model_dir = directory / name
     model_dir.mkdir(parents=True, exist_ok=True)
-    best, history = -1.0, []
+    best, best_epoch = -1.0, 0
+    history = []
+    stop_reason = "epoch_cap"
     batch_size = config["batch_size"] if scorer is None else config["rerank_batch_size"]
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats(device)
@@ -192,19 +209,41 @@ def train(name, config, cache, splits, directory, device):
             f"{name}: epoch {epoch}, loss={loss_value:.4f}, val mean R@1={score:.4f}",
             flush=True,
         )
-        if score > best:
-            best = score
+        improved = score > best
+        milestone = (
+            scorer is None
+            and dimension == config["dimension"]
+            and epoch in config.get("checkpoint_epochs", ())
+        )
+        if improved or milestone:
             checkpoint = {
                 "model": model.state_dict(),
                 "vocabulary": vocab,
-                "dimension": config["dimension"],
+                "dimension": dimension,
                 "epoch": epoch,
             }
             if scorer is not None and patches is not None:
                 checkpoint.update(scorer=scorer.state_dict(), patch_dim=patches.shape[-1])
-            atomic_save(checkpoint, model_dir / "best.pt")
+            if improved:
+                best, best_epoch = score, epoch
+                atomic_save(checkpoint, model_dir / "best.pt")
+            if milestone:
+                atomic_save(checkpoint, model_dir / f"epoch-{epoch:03d}.pt")
+        if (
+            epoch < config["epochs"]
+            and epoch >= config["min_epochs"]
+            and epoch - best_epoch >= config["patience"]
+        ):
+            stop_reason = "validation_plateau"
+            print(
+                f"{name}: validation plateau at epoch {epoch}, best epoch {best_epoch}",
+                flush=True,
+            )
+            break
     return {
         "epochs": history,
+        "best_epoch": best_epoch,
+        "stop_reason": stop_reason,
         "trainable_parameters": sum(p.numel() for p in optimized.parameters() if p.requires_grad),
         "peak_cuda_bytes_including_validation": torch.cuda.max_memory_allocated(device)
         if device.type == "cuda"

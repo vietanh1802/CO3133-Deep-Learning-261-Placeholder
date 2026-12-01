@@ -6,6 +6,7 @@ from importlib.metadata import PackageNotFoundError, version
 import torch
 from PIL import Image
 
+from scripts.evaluation.analyze_retrieval_features import export_feature_analysis
 from src.config.retrieval import prepare_run, write_json
 from src.data.imgtxt_retrieval import atomic_save, read_features
 from src.training.imgtxt_retrieval import controls, evaluate, inputs, load_checkpoint
@@ -95,7 +96,11 @@ def export_results(data_root, config, models, device, splits, output, cache, enc
         model, scorer = load_checkpoint(checkpoint, data, device)
         model.eval()
         summary, ranks, top5 = evaluate(model, data, device, config["shortlist"], scorer)
-        summaries[name] = {"checkpoint_epoch": saved["epoch"], **summary}
+        summaries[name] = {
+            "checkpoint_epoch": saved["epoch"],
+            "dimension": saved["dimension"],
+            **summary,
+        }
         atomic_save(
             {
                 direction: {"ranks": rank, "top5": top}
@@ -144,7 +149,17 @@ def export_results(data_root, config, models, device, splits, output, cache, enc
             "features": cache_stats,
         },
     )
+    analysis_files = []
+    if config.get("feature_probe_size", 0):
+        export_feature_analysis(data_root, config, models, device, splits["test"], output, cache)
+        analysis_files.append("feature-analysis.json")
     files = [
+        *analysis_files,
+        *[
+            path.relative_to(output).as_posix()
+            for name in models
+            for path in sorted((output / name).glob("epoch-*.pt"))
+        ],
         "settings.json",
         "metrics.json",
         "test-index.json",

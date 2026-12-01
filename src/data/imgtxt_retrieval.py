@@ -33,7 +33,9 @@ def split_fingerprint(images, references):
 
 
 @torch.inference_mode()
-def extract(root, splits, output, config, device, wanted):
+def extract(root, splits, output, config, device, wanted, *, pixel_mask=None):
+    if pixel_mask not in (None, "center", "top_left"):
+        raise ValueError(f"Unknown pixel mask: {pixel_mask}")
     output.mkdir(parents=True, exist_ok=True)
     for name in sorted(wanted):
         pending = []
@@ -42,7 +44,7 @@ def extract(root, splits, output, config, device, wanted):
             fingerprint = split_fingerprint(images, references)
             if path.exists():
                 cached = torch.load(path, map_location="cpu", weights_only=True, mmap=True)
-                if cached["fingerprint"] != fingerprint:
+                if cached["fingerprint"] != fingerprint or cached.get("pixel_mask") != pixel_mask:
                     raise ValueError(f"Stale feature cache: {path}")
                 continue
             pending.append((images, references, path, fingerprint))
@@ -101,13 +103,22 @@ def extract(root, splits, output, config, device, wanted):
                         )
                     else:
                         inputs = processor(images=batch, return_tensors="pt").to(device)
+                        if pixel_mask is not None:
+                            pixels = inputs.pixel_values
+                            height, width = pixels.shape[-2:]
+                            side = min(height, width) // 4
+                            y = (height - side) // 2 if pixel_mask == "center" else 0
+                            x = (width - side) // 2 if pixel_mask == "center" else 0
+                            pixels[..., y : y + side, x : x + side] = 0
                         states = model(**inputs).last_hidden_state
                         vectors.append(states[:, 0].cpu())
-                        patches.append(states[:, 1:].to(device="cpu", dtype=torch.float16))
+                        if pixel_mask is None:
+                            patches.append(states[:, 1:].to(device="cpu", dtype=torch.float16))
             synchronize(device)
             atomic_save(
                 {
                     "source": source,
+                    "pixel_mask": pixel_mask,
                     "fingerprint": fingerprint,
                     "vectors": torch.cat(vectors),
                     "patches": torch.cat(patches) if patches else None,

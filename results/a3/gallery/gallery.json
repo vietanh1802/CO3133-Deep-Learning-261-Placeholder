@@ -1,0 +1,1318 @@
+{
+  "image_to_text": [
+    {
+      "category": "hit",
+      "image": "3385593926_d3e9c21170.jpg",
+      "query": null,
+      "references": [
+        "The dogs are in the snow in front of a fence .",
+        "The dogs play on the snow .",
+        "Two brown dogs playfully fight in the snow .",
+        "Two brown dogs wrestle in the snow .",
+        "Two dogs playing in the snow ."
+      ],
+      "models": {
+        "dinov2-small-lstm": {
+          "rank": 1,
+          "top5": [
+            {
+              "image": "3385593926_d3e9c21170.jpg",
+              "caption": "The dogs play on the snow .",
+              "official_match": true
+            },
+            {
+              "image": "315880837_90db309bab.jpg",
+              "caption": "Three dogs playing with a toy in the snow .",
+              "official_match": false
+            },
+            {
+              "image": "315880837_90db309bab.jpg",
+              "caption": "Three dogs playing with a Frisbee in the snow .",
+              "official_match": false
+            },
+            {
+              "image": "3385593926_d3e9c21170.jpg",
+              "caption": "Two brown dogs wrestle in the snow .",
+              "official_match": true
+            },
+            {
+              "image": "2854959952_3991a385ab.jpg",
+              "caption": "two dogs jump for a ball on a green field .",
+              "official_match": false
+            }
+          ]
+        },
+        "dinov2-small-distilbert": {
+          "rank": 1,
+          "top5": [
+            {
+              "image": "3385593926_d3e9c21170.jpg",
+              "caption": "Two brown dogs playfully fight in the snow .",
+              "official_match": true
+            },
+            {
+              "image": "3223055565_68973f5d20.jpg",
+              "caption": "Two dogs play with a human and a disc in the snow .",
+              "official_match": false
+            },
+            {
+              "image": "2594902417_f65d8866a8.jpg",
+              "caption": "Two brown dogs play with one another in the field .",
+              "official_match": false
+            },
+            {
+              "image": "447111935_5af98563e3.jpg",
+              "caption": "Two dogs wearing sweaters play in a field .",
+              "official_match": false
+            },
+            {
+              "image": "317383917_d8bfa350b6.jpg",
+              "caption": "Two black dogs , a black puppy , and a white dog in the snow .",
+              "official_match": false
+            }
+          ]
+        },
+        "resnet50-lstm": {
+          "rank": 1,
+          "top5": [
+            {
+              "image": "3385593926_d3e9c21170.jpg",
+              "caption": "Two brown dogs playfully fight in the snow .",
+              "official_match": true
+            },
+            {
+              "image": "2340206885_58754a799a.jpg",
+              "caption": "Three dogs playing in the snow .",
+              "official_match": false
+            },
+            {
+              "image": "3385593926_d3e9c21170.jpg",
+              "caption": "Two dogs playing in the snow .",
+              "official_match": true
+            },
+            {
+              "image": "2148916767_644ea6a7fa.jpg",
+              "caption": "Two dogs playing in the snow .",
+              "official_match": false
+            },
+            {
+              "image": "315880837_90db309bab.jpg",
+              "caption": "Three dogs playing with a Frisbee in the snow .",
+              "official_match": false
+            }
+          ]
+        },
+        "resnet50-distilbert": {
+          "rank": 4,
+          "top5": [
+            {
+              "image": "315880837_90db309bab.jpg",
+              "caption": "Three dogs play with a Frisbee in a snowy field .",
+              "official_match": false
+            },
+            {
+              "image": "2194494220_bb2178832c.jpg",
+              "caption": "The brown dog pulls a skier across snow-covered ground .",
+              "official_match": false
+            },
+            {
+              "image": "447111935_5af98563e3.jpg",
+              "caption": "Two dogs wearing sweaters play in the grass .",
+              "official_match": false
+            },
+            {
+              "image": "3385593926_d3e9c21170.jpg",
+              "caption": "Two brown dogs wrestle in the snow .",
+              "official_match": true
+            },
+            {
+              "image": "2594902417_f65d8866a8.jpg",
+              "caption": "Two brown dogs in a field .",
+              "official_match": false
+            }
+          ]
+        },
+        "dinov2-small-distilbert-rerank": {
+          "rank": 1,
+          "top5": [
+            {
+              "image": "3385593926_d3e9c21170.jpg",
+              "caption": "Two brown dogs playfully fight in the snow .",
+              "official_match": true
+            },
+            {
+              "image": "3223055565_68973f5d20.jpg",
+              "caption": "Two dogs play with a human and a disc in the snow .",
+              "official_match": false
+            },
+            {
+              "image": "315880837_90db309bab.jpg",
+              "caption": "Three dogs play with a Frisbee in a snowy field .",
+              "official_match": false
+            },
+            {
+              "image": "317383917_d8bfa350b6.jpg",
+              "caption": "Two black dogs , a black puppy , and a white dog in the snow .",
+              "official_match": false
+            },
+            {
+              "image": "2398605966_1d0c9e6a20.jpg",
+              "caption": "Two long-haired puppy dogs have a romp in the snow .",
+              "official_match": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "improved",
+      "image": "300550441_f44ec3701a.jpg",
+      "query": null,
+      "references": [
+        "A woman in a skirt walks down a path .",
+        "a woman walks on boards .",
+        "A woman with a scarf on her head walks down a wooden boardwalk .",
+        "Several people in a park walking on a low wooden boardwalk .",
+        "The woman wearing the brown skirt is carrying a black bag along a wooden walkway ."
+      ],
+      "models": {
+        "dinov2-small-lstm": {
+          "rank": 15,
+          "top5": [
+            {
+              "image": "3399284917_721aefe2a7.jpg",
+              "caption": "The woman stands outdoors , next to a child in a swing .",
+              "official_match": false
+            },
+            {
+              "image": "3737539561_d1dc161040.jpg",
+              "caption": "There are two kids in swimmies playing outside next to some trees .",
+              "official_match": false
+            },
+            {
+              "image": "2061144717_5b3a1864f0.jpg",
+              "caption": "A man and young boy are standing , looking at each other , in an outdoor garden area .",
+              "official_match": false
+            },
+            {
+              "image": "3609645320_815c294b65.jpg",
+              "caption": "These five people are seated on steps outdoors .",
+              "official_match": false
+            },
+            {
+              "image": "3715469645_6d1dc019b3.jpg",
+              "caption": "Two girls are standing by a wooden wall looking off to their left .",
+              "official_match": false
+            }
+          ]
+        },
+        "dinov2-small-distilbert": {
+          "rank": 48,
+          "top5": [
+            {
+              "image": "3482062809_3b694322c4.jpg",
+              "caption": "A woman with a backpack leans again a statue while a group of boys sit on a bench talking .",
+              "official_match": false
+            },
+            {
+              "image": "3471841031_a949645ba8.jpg",
+              "caption": "People at park sitting on benches and a woman taking care of her child in the stroller .",
+              "official_match": false
+            },
+            {
+              "image": "3250695024_93e8ab7305.jpg",
+              "caption": "A man , a woman , a girl , and a younger girl look puzzled and concerned .",
+              "official_match": false
+            },
+            {
+              "image": "2061144717_5b3a1864f0.jpg",
+              "caption": "A man and young boy are standing , looking at each other , in an outdoor garden area .",
+              "official_match": false
+            },
+            {
+              "image": "3325497914_f9014d615b.jpg",
+              "caption": "A woman holds the hand of a small girl and points towards the bushes .",
+              "official_match": false
+            }
+          ]
+        },
+        "resnet50-lstm": {
+          "rank": 15,
+          "top5": [
+            {
+              "image": "3139160252_75109e9e05.jpg",
+              "caption": "Three girls are posing for a picture beside a dresser in front of a decorated Christmas tree .",
+              "official_match": false
+            },
+            {
+              "image": "3358682439_be4b83544c.jpg",
+              "caption": "Two women pet a kangaroo in a park .",
+              "official_match": false
+            },
+            {
+              "image": "3605061440_1d08c80a57.jpg",
+              "caption": "A group of children gather around a white dog on the grass outside .",
+              "official_match": false
+            },
+            {
+              "image": "3250695024_93e8ab7305.jpg",
+              "caption": "Three people looking concerned facing us , a girl in a backback facing away .",
+              "official_match": false
+            },
+            {
+              "image": "2393264648_a280744f97.jpg",
+              "caption": "A man and a girl are at the shoreline while the man takes a picture and the girl hods a doll",
+              "official_match": false
+            }
+          ]
+        },
+        "resnet50-distilbert": {
+          "rank": 33,
+          "top5": [
+            {
+              "image": "3471841031_a949645ba8.jpg",
+              "caption": "People at park sitting on benches and a woman taking care of her child in the stroller .",
+              "official_match": false
+            },
+            {
+              "image": "3471841031_a949645ba8.jpg",
+              "caption": "The woman helps her child as the men sit and lay on the bench .",
+              "official_match": false
+            },
+            {
+              "image": "3701291852_373ea46bb6.jpg",
+              "caption": "Two children are walking by a pond",
+              "official_match": false
+            },
+            {
+              "image": "3286822339_5535af6b93.jpg",
+              "caption": "A couple walk to the side of a crowded walkway .",
+              "official_match": false
+            },
+            {
+              "image": "3609645320_815c294b65.jpg",
+              "caption": "A group of people sit on the cement steps in the woods and smile .",
+              "official_match": false
+            }
+          ]
+        },
+        "dinov2-small-distilbert-rerank": {
+          "rank": 4,
+          "top5": [
+            {
+              "image": "3482062809_3b694322c4.jpg",
+              "caption": "A woman with a backpack leans again a statue while a group of boys sit on a bench talking .",
+              "official_match": false
+            },
+            {
+              "image": "3471841031_a949645ba8.jpg",
+              "caption": "People at park sitting on benches and a woman taking care of her child in the stroller .",
+              "official_match": false
+            },
+            {
+              "image": "3609645320_815c294b65.jpg",
+              "caption": "A group of people sit on the cement steps in the woods and smile .",
+              "official_match": false
+            },
+            {
+              "image": "300550441_f44ec3701a.jpg",
+              "caption": "Several people in a park walking on a low wooden boardwalk .",
+              "official_match": true
+            },
+            {
+              "image": "3364861247_d590fa170d.jpg",
+              "caption": "A young girl gazes at something in the distance as those around her talk .",
+              "official_match": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "worsened",
+      "image": "127488876_f2d2a89588.jpg",
+      "query": null,
+      "references": [
+        "One man in red shirt and black pants with a man in white shirt and tan shorts , golfing .",
+        "Tree in the foreground , two men playing golf in the background .",
+        "Two golfers are standing on the fairway looking off into the distance .",
+        "Two golfers look off into the distance with hands blocking the sun .",
+        "Two men looking into the distance on a golf course ."
+      ],
+      "models": {
+        "dinov2-small-lstm": {
+          "rank": 252,
+          "top5": [
+            {
+              "image": "566397227_a469e9e415.jpg",
+              "caption": "A young child runs through a large field of grass .",
+              "official_match": false
+            },
+            {
+              "image": "2856080862_95d793fa9d.jpg",
+              "caption": "Men standing on a grass field with trees in the background .",
+              "official_match": false
+            },
+            {
+              "image": "154871781_ae77696b77.jpg",
+              "caption": "Boys kicking soccer ball in the grass under a tree",
+              "official_match": false
+            },
+            {
+              "image": "566397227_a469e9e415.jpg",
+              "caption": "A small boy with braids runs through a field of tall green grass .",
+              "official_match": false
+            },
+            {
+              "image": "2854207034_1f00555703.jpg",
+              "caption": "There is one person lying in a large , green field .",
+              "official_match": false
+            }
+          ]
+        },
+        "dinov2-small-distilbert": {
+          "rank": 12,
+          "top5": [
+            {
+              "image": "2854207034_1f00555703.jpg",
+              "caption": "There is one person lying in a large , green field .",
+              "official_match": false
+            },
+            {
+              "image": "3245070961_8977fdd548.jpg",
+              "caption": "A young boy in a dark blue shirt runs as the grassy background blurs .",
+              "official_match": false
+            },
+            {
+              "image": "2856080862_95d793fa9d.jpg",
+              "caption": "Men standing on a grass field with trees in the background .",
+              "official_match": false
+            },
+            {
+              "image": "2854207034_1f00555703.jpg",
+              "caption": "There is a shopping cart and a person laying on the ground in a green field of grass .",
+              "official_match": false
+            },
+            {
+              "image": "2854207034_1f00555703.jpg",
+              "caption": "A person lies on the grass with a shopping cart nearby .",
+              "official_match": false
+            }
+          ]
+        },
+        "resnet50-lstm": {
+          "rank": 58,
+          "top5": [
+            {
+              "image": "2856080862_95d793fa9d.jpg",
+              "caption": "Men standing on a grass field with trees in the background .",
+              "official_match": false
+            },
+            {
+              "image": "154871781_ae77696b77.jpg",
+              "caption": "Two kids play soccer in a field .",
+              "official_match": false
+            },
+            {
+              "image": "2856080862_95d793fa9d.jpg",
+              "caption": "Men playing soccer in a field",
+              "official_match": false
+            },
+            {
+              "image": "154871781_ae77696b77.jpg",
+              "caption": "Boys kicking soccer ball in the grass under a tree",
+              "official_match": false
+            },
+            {
+              "image": "566397227_a469e9e415.jpg",
+              "caption": "A small boy with braids runs through a field of tall green grass .",
+              "official_match": false
+            }
+          ]
+        },
+        "resnet50-distilbert": {
+          "rank": 24,
+          "top5": [
+            {
+              "image": "2854207034_1f00555703.jpg",
+              "caption": "There is one person lying in a large , green field .",
+              "official_match": false
+            },
+            {
+              "image": "2854207034_1f00555703.jpg",
+              "caption": "There is a shopping cart and a person laying on the ground in a green field of grass .",
+              "official_match": false
+            },
+            {
+              "image": "2856080862_95d793fa9d.jpg",
+              "caption": "Men standing on a grass field with trees in the background .",
+              "official_match": false
+            },
+            {
+              "image": "1386964743_9e80d96b05.jpg",
+              "caption": "A young child stands in a path in a field of sunflowers .",
+              "official_match": false
+            },
+            {
+              "image": "566397227_a469e9e415.jpg",
+              "caption": "A young child runs through a large field of grass .",
+              "official_match": false
+            }
+          ]
+        },
+        "dinov2-small-distilbert-rerank": {
+          "rank": 42,
+          "top5": [
+            {
+              "image": "2854207034_1f00555703.jpg",
+              "caption": "There is one person lying in a large , green field .",
+              "official_match": false
+            },
+            {
+              "image": "2856080862_95d793fa9d.jpg",
+              "caption": "Men standing on a grass field with trees in the background .",
+              "official_match": false
+            },
+            {
+              "image": "3245070961_8977fdd548.jpg",
+              "caption": "A young boy in a dark blue shirt runs as the grassy background blurs .",
+              "official_match": false
+            },
+            {
+              "image": "3290105461_7590f23371.jpg",
+              "caption": "A man , dressed in white and wearing a red cap , plays on the grass .",
+              "official_match": false
+            },
+            {
+              "image": "2854207034_1f00555703.jpg",
+              "caption": "A person lies on the grass with a shopping cart nearby .",
+              "official_match": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "miss",
+      "image": "2706766641_a9df81969d.jpg",
+      "query": null,
+      "references": [
+        "A child and floor covered in white powder .",
+        "A little boy is in the corner covered in a white powder that is all over him and the floor .",
+        "A little boy with a mess all over his face and feet stands next to a door .",
+        "A young boy is caught making a mess of his room .",
+        "A young child covered with white powder ."
+      ],
+      "models": {
+        "dinov2-small-lstm": {
+          "rank": 19,
+          "top5": [
+            {
+              "image": "444057017_f1e0fcaef7.jpg",
+              "caption": "A little girl in pink clothes holding yellow rods .",
+              "official_match": false
+            },
+            {
+              "image": "2521770311_3086ca90de.jpg",
+              "caption": "a young boy with a samll cardboard box atop his head .",
+              "official_match": false
+            },
+            {
+              "image": "2354540393_a149722680.jpg",
+              "caption": "A little girl is falling backwards onto a bed .",
+              "official_match": false
+            },
+            {
+              "image": "2521770311_3086ca90de.jpg",
+              "caption": "A little boy holds a decorated cardboard box on his head .",
+              "official_match": false
+            },
+            {
+              "image": "732468337_a37075225e.jpg",
+              "caption": "A naked baby and toddler on the floor covered in paint , the toddler putting her hands on the baby 's head .",
+              "official_match": false
+            }
+          ]
+        },
+        "dinov2-small-distilbert": {
+          "rank": 3,
+          "top5": [
+            {
+              "image": "2693425189_47740c22ed.jpg",
+              "caption": "A child with a water noodle .",
+              "official_match": false
+            },
+            {
+              "image": "1224851143_33bcdd299c.jpg",
+              "caption": "A small child dressed in green is eating with a spoon .",
+              "official_match": false
+            },
+            {
+              "image": "2706766641_a9df81969d.jpg",
+              "caption": "A little boy is in the corner covered in a white powder that is all over him and the floor .",
+              "official_match": true
+            },
+            {
+              "image": "2675685200_0913d84d9b.jpg",
+              "caption": "a young boy making a big mess on the floor and table while eating cereal",
+              "official_match": false
+            },
+            {
+              "image": "2521770311_3086ca90de.jpg",
+              "caption": "A little boy holds a decorated cardboard box on his head .",
+              "official_match": false
+            }
+          ]
+        },
+        "resnet50-lstm": {
+          "rank": 1,
+          "top5": [
+            {
+              "image": "2706766641_a9df81969d.jpg",
+              "caption": "A young boy is caught making a mess of his room .",
+              "official_match": true
+            },
+            {
+              "image": "3295391572_cbfde03a10.jpg",
+              "caption": "A small boy wearing a blue shirt stacks wooden blocks .",
+              "official_match": false
+            },
+            {
+              "image": "2510020918_b2ca0fb2aa.jpg",
+              "caption": "A boy in a tube",
+              "official_match": false
+            },
+            {
+              "image": "2128119486_4407061c40.jpg",
+              "caption": "A boy with lips messy from eating fruit",
+              "official_match": false
+            },
+            {
+              "image": "373394550_1b2296b8c4.jpg",
+              "caption": "A small child sucks his thumb while sleeping with a pink blanket on a multi-colored seat .",
+              "official_match": false
+            }
+          ]
+        },
+        "resnet50-distilbert": {
+          "rank": 2,
+          "top5": [
+            {
+              "image": "2675685200_0913d84d9b.jpg",
+              "caption": "A young boy in pajamas eats out of a red bowl at a wood table .",
+              "official_match": false
+            },
+            {
+              "image": "2706766641_a9df81969d.jpg",
+              "caption": "A child and floor covered in white powder .",
+              "official_match": true
+            },
+            {
+              "image": "732468337_a37075225e.jpg",
+              "caption": "A naked baby and toddler are playing with red fingerpaints .",
+              "official_match": false
+            },
+            {
+              "image": "2521770311_3086ca90de.jpg",
+              "caption": "A little boy holds a decorated cardboard box on his head .",
+              "official_match": false
+            },
+            {
+              "image": "2706766641_a9df81969d.jpg",
+              "caption": "A little boy with a mess all over his face and feet stands next to a door .",
+              "official_match": true
+            }
+          ]
+        },
+        "dinov2-small-distilbert-rerank": {
+          "rank": 6,
+          "top5": [
+            {
+              "image": "2693425189_47740c22ed.jpg",
+              "caption": "A child with a water noodle .",
+              "official_match": false
+            },
+            {
+              "image": "1224851143_33bcdd299c.jpg",
+              "caption": "A small child dressed in green is eating with a spoon .",
+              "official_match": false
+            },
+            {
+              "image": "2521770311_3086ca90de.jpg",
+              "caption": "A little boy holds a decorated cardboard box on his head .",
+              "official_match": false
+            },
+            {
+              "image": "1224851143_33bcdd299c.jpg",
+              "caption": "A little boy holds a spoon up to his mouth .",
+              "official_match": false
+            },
+            {
+              "image": "2675685200_0913d84d9b.jpg",
+              "caption": "A young boy in pajamas eats out of a red bowl at a wood table .",
+              "official_match": false
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "text_to_image": [
+    {
+      "category": "hit",
+      "image": "1258913059_07c613f7ff.jpg",
+      "query": "Three people sit at an outdoor cafe .",
+      "references": [
+        "A couple of people sit outdoors at a table with an umbrella and talk .",
+        "Three people are sitting at an outside picnic bench with an umbrella .",
+        "Three people sit at an outdoor cafe .",
+        "Three people sit at an outdoor table in front of a building painted like the Union Jack .",
+        "Three people sit at a picnic table outside of a building painted like a union jack ."
+      ],
+      "models": {
+        "dinov2-small-lstm": {
+          "rank": 6,
+          "top5": [
+            {
+              "image": "370713359_7560808550.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "3393343330_b13df4d8ec.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2575647360_f5de38c751.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2602258549_7401a3cdae.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "3025549604_38b86198f5.jpg",
+              "caption": null,
+              "official_match": false
+            }
+          ]
+        },
+        "dinov2-small-distilbert": {
+          "rank": 2,
+          "top5": [
+            {
+              "image": "2431470169_0eeba7d602.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "1258913059_07c613f7ff.jpg",
+              "caption": null,
+              "official_match": true
+            },
+            {
+              "image": "370713359_7560808550.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "324208502_674488bcea.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "532457586_bddfc5251d.jpg",
+              "caption": null,
+              "official_match": false
+            }
+          ]
+        },
+        "resnet50-lstm": {
+          "rank": 1,
+          "top5": [
+            {
+              "image": "1258913059_07c613f7ff.jpg",
+              "caption": null,
+              "official_match": true
+            },
+            {
+              "image": "3025549604_38b86198f5.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "3393343330_b13df4d8ec.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "3044746136_8b89da5f40.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "3468694409_a51571d621.jpg",
+              "caption": null,
+              "official_match": false
+            }
+          ]
+        },
+        "resnet50-distilbert": {
+          "rank": 17,
+          "top5": [
+            {
+              "image": "2602258549_7401a3cdae.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "498444334_a680d318a1.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2877503811_4e311253ec.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "3042380610_c5ea61eef8.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "532457586_bddfc5251d.jpg",
+              "caption": null,
+              "official_match": false
+            }
+          ]
+        },
+        "dinov2-small-distilbert-rerank": {
+          "rank": 1,
+          "top5": [
+            {
+              "image": "1258913059_07c613f7ff.jpg",
+              "caption": null,
+              "official_match": true
+            },
+            {
+              "image": "324208502_674488bcea.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "370713359_7560808550.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2431470169_0eeba7d602.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2877503811_4e311253ec.jpg",
+              "caption": null,
+              "official_match": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "improved",
+      "image": "3201427741_3033f5b625.jpg",
+      "query": "An adult is nuzzling a child that is looking into the distance .",
+      "references": [
+        "A mother is holding a child .",
+        "An adult is nuzzling a child that is looking into the distance .",
+        "A woman in a headdress is holding a little boy wearing blue .",
+        "A woman in a scarf looks sideways at the camera and holds a small child .",
+        "A woman wearing a head covering holding an infant"
+      ],
+      "models": {
+        "dinov2-small-lstm": {
+          "rank": 16,
+          "top5": [
+            {
+              "image": "2204550058_2707d92338.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2435685480_a79d42e564.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2124040721_bffc0a091a.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "1509786421_f03158adfc.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "700884207_d3ec546494.jpg",
+              "caption": null,
+              "official_match": false
+            }
+          ]
+        },
+        "dinov2-small-distilbert": {
+          "rank": 46,
+          "top5": [
+            {
+              "image": "3506560025_8d0f4f9ac4.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2666205903_8d287669e1.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2204550058_2707d92338.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "1237985362_dbafc59280.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2646116932_232573f030.jpg",
+              "caption": null,
+              "official_match": false
+            }
+          ]
+        },
+        "resnet50-lstm": {
+          "rank": 47,
+          "top5": [
+            {
+              "image": "2588927489_f4da2f11ec.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2707873672_15e6b5d54b.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2762301555_48a0d0aa24.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "3116769029_f5a76f04ba.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "1248940539_46d33ed487.jpg",
+              "caption": null,
+              "official_match": false
+            }
+          ]
+        },
+        "resnet50-distilbert": {
+          "rank": 5,
+          "top5": [
+            {
+              "image": "1509786421_f03158adfc.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "3275704430_a75828048f.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2208310655_a3d83080c5.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2623930900_b9df917b82.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "3201427741_3033f5b625.jpg",
+              "caption": null,
+              "official_match": true
+            }
+          ]
+        },
+        "dinov2-small-distilbert-rerank": {
+          "rank": 11,
+          "top5": [
+            {
+              "image": "3506560025_8d0f4f9ac4.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2666205903_8d287669e1.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2204550058_2707d92338.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "452419961_6d42ab7000.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "3364861247_d590fa170d.jpg",
+              "caption": null,
+              "official_match": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "worsened",
+      "image": "1432179046_8e3d75cf81.jpg",
+      "query": "A man in the near distance is pointing to a silver sedan near him .",
+      "references": [
+        "A man in the near distance is pointing to a silver sedan near him .",
+        "A man is playing tennis with himself against a large wall in a parking lot .",
+        "A man walks toward a car in a parking lot .",
+        "Man stands outside against wall with tennis racket in dark .",
+        "The man is playing tennis against the building ."
+      ],
+      "models": {
+        "dinov2-small-lstm": {
+          "rank": 9,
+          "top5": [
+            {
+              "image": "3150742439_b8a352e1e0.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "535830521_aa971319fc.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2083434441_a93bc6306b.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "405615014_03be7ef618.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "339658315_fbb178c252.jpg",
+              "caption": null,
+              "official_match": false
+            }
+          ]
+        },
+        "dinov2-small-distilbert": {
+          "rank": 9,
+          "top5": [
+            {
+              "image": "300577375_26cc2773a1.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "3344233740_c010378da7.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2295216243_0712928988.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "3072114570_e1c0127529.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "3247052319_da8aba1983.jpg",
+              "caption": null,
+              "official_match": false
+            }
+          ]
+        },
+        "resnet50-lstm": {
+          "rank": 291,
+          "top5": [
+            {
+              "image": "488590040_35a3e96c89.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2435685480_a79d42e564.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "396360611_941e5849a3.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2176980976_7054c99621.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2759860913_f75b39d783.jpg",
+              "caption": null,
+              "official_match": false
+            }
+          ]
+        },
+        "resnet50-distilbert": {
+          "rank": 65,
+          "top5": [
+            {
+              "image": "200771289_31902164a7.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "524105255_b346f288be.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "463978865_c87c6ca84c.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "3375549004_beee810e60.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "405615014_03be7ef618.jpg",
+              "caption": null,
+              "official_match": false
+            }
+          ]
+        },
+        "dinov2-small-distilbert-rerank": {
+          "rank": 38,
+          "top5": [
+            {
+              "image": "300577375_26cc2773a1.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2295216243_0712928988.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "3344233740_c010378da7.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "200771289_31902164a7.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2815256108_fc1302117d.jpg",
+              "caption": null,
+              "official_match": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "miss",
+      "image": "3385593926_d3e9c21170.jpg",
+      "query": "Two brown dogs wrestle in the snow .",
+      "references": [
+        "The dogs are in the snow in front of a fence .",
+        "The dogs play on the snow .",
+        "Two brown dogs playfully fight in the snow .",
+        "Two brown dogs wrestle in the snow .",
+        "Two dogs playing in the snow ."
+      ],
+      "models": {
+        "dinov2-small-lstm": {
+          "rank": 6,
+          "top5": [
+            {
+              "image": "315880837_90db309bab.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2398605966_1d0c9e6a20.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2374652725_32f90fa15c.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "384577800_fc325af410.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "3113322995_13781860f2.jpg",
+              "caption": null,
+              "official_match": false
+            }
+          ]
+        },
+        "dinov2-small-distilbert": {
+          "rank": 10,
+          "top5": [
+            {
+              "image": "2374652725_32f90fa15c.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "317383917_d8bfa350b6.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2340206885_58754a799a.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "315880837_90db309bab.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2398605966_1d0c9e6a20.jpg",
+              "caption": null,
+              "official_match": false
+            }
+          ]
+        },
+        "resnet50-lstm": {
+          "rank": 6,
+          "top5": [
+            {
+              "image": "3406930103_4db7b4dde0.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2398605966_1d0c9e6a20.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "3251976937_20625dc2b8.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2374652725_32f90fa15c.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2310126952_7dc86d88f6.jpg",
+              "caption": null,
+              "official_match": false
+            }
+          ]
+        },
+        "resnet50-distilbert": {
+          "rank": 15,
+          "top5": [
+            {
+              "image": "2374652725_32f90fa15c.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2340206885_58754a799a.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "315880837_90db309bab.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2398605966_1d0c9e6a20.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2310126952_7dc86d88f6.jpg",
+              "caption": null,
+              "official_match": false
+            }
+          ]
+        },
+        "dinov2-small-distilbert-rerank": {
+          "rank": 6,
+          "top5": [
+            {
+              "image": "2374652725_32f90fa15c.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "317383917_d8bfa350b6.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2340206885_58754a799a.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2398605966_1d0c9e6a20.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2310126952_7dc86d88f6.jpg",
+              "caption": null,
+              "official_match": false
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
