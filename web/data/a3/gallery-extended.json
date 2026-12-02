@@ -1,0 +1,598 @@
+{
+  "image_to_text": [
+    {
+      "category": "hit",
+      "image": "2677656448_6b7e7702af.jpg",
+      "query": null,
+      "references": [
+        "a brown and white dog swimming towards some in the pool",
+        "A dog in a swimming pool swims toward sombody we cannot see .",
+        "A dog swims in a pool near a person .",
+        "Small dog is paddling through the water in a pool .",
+        "The small brown and white dog is in the pool ."
+      ],
+      "models": {
+        "dinov2-small-distilbert": {
+          "rank": 1,
+          "top5": [
+            {
+              "image": "2677656448_6b7e7702af.jpg",
+              "caption": "A dog swims in a pool near a person .",
+              "official_match": true
+            },
+            {
+              "image": "2599444370_9e40103027.jpg",
+              "caption": "A dog and a cat are swimming in a swimming pool .",
+              "official_match": false
+            },
+            {
+              "image": "2884301336_dc8e974431.jpg",
+              "caption": "A dog is in the paddling pool playing with a ball .",
+              "official_match": false
+            },
+            {
+              "image": "2677656448_6b7e7702af.jpg",
+              "caption": "Small dog is paddling through the water in a pool .",
+              "official_match": true
+            },
+            {
+              "image": "2677656448_6b7e7702af.jpg",
+              "caption": "The small brown and white dog is in the pool .",
+              "official_match": true
+            }
+          ]
+        },
+        "dinov2-small-distilbert-rerank": {
+          "rank": 1,
+          "top5": [
+            {
+              "image": "2677656448_6b7e7702af.jpg",
+              "caption": "A dog swims in a pool near a person .",
+              "official_match": true
+            },
+            {
+              "image": "2677656448_6b7e7702af.jpg",
+              "caption": "Small dog is paddling through the water in a pool .",
+              "official_match": true
+            },
+            {
+              "image": "2543589122_ec3e55f434.jpg",
+              "caption": "a dog is making a splash in a blue paddling pool .",
+              "official_match": false
+            },
+            {
+              "image": "2884301336_dc8e974431.jpg",
+              "caption": "A dog splashing in a small pool with a small football .",
+              "official_match": false
+            },
+            {
+              "image": "2884301336_dc8e974431.jpg",
+              "caption": "A dog is in the paddling pool playing with a ball .",
+              "official_match": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "improved",
+      "image": "1394368714_3bc7c19969.jpg",
+      "query": null,
+      "references": [
+        "A dog waits as his owner rummages through a collection of stuff .",
+        "A man holding the leash of a pug bends down to look in a bin at an outdoor rummage sale .",
+        "A man with a pug dog bends over to pick something off the sidewalk .",
+        "A man with a pug on a leash bending down to examine merchandise .",
+        "A person holding a small dog on a leash is bending over and looking through items ."
+      ],
+      "models": {
+        "dinov2-small-distilbert": {
+          "rank": 48,
+          "top5": [
+            {
+              "image": "3143982558_9e2d44c155.jpg",
+              "caption": "A woman in a red shirt is holding a black dog on a brown sofa with a little girl wearing a striped onsie with a pacifier in her mouth .",
+              "official_match": false
+            },
+            {
+              "image": "1917265421_aeccf1ca38.jpg",
+              "caption": "Several children pet a pig while a crowd watches .",
+              "official_match": false
+            },
+            {
+              "image": "2421446839_fe7d46c177.jpg",
+              "caption": "A small dog jumps by a car to reach a lady 's face while another dog watches .",
+              "official_match": false
+            },
+            {
+              "image": "757332692_6866ae545c.jpg",
+              "caption": "A woman dressed in green is playing with her tan dog .",
+              "official_match": false
+            },
+            {
+              "image": "1917265421_aeccf1ca38.jpg",
+              "caption": "People are gathered around watching children with a pig .",
+              "official_match": false
+            }
+          ]
+        },
+        "dinov2-small-distilbert-rerank": {
+          "rank": 10,
+          "top5": [
+            {
+              "image": "1917265421_aeccf1ca38.jpg",
+              "caption": "Several children pet a pig while a crowd watches .",
+              "official_match": false
+            },
+            {
+              "image": "3281078518_630a7a7f4f.jpg",
+              "caption": "A group of dogs , chickens and a turkey stand by a bucket .",
+              "official_match": false
+            },
+            {
+              "image": "3281078518_630a7a7f4f.jpg",
+              "caption": "Some chicken , dogs , and a turkey are trying to get some food out of a white bucket .",
+              "official_match": false
+            },
+            {
+              "image": "2526585002_10987a63f3.jpg",
+              "caption": "two men huddle around a dog .",
+              "official_match": false
+            },
+            {
+              "image": "3281078518_630a7a7f4f.jpg",
+              "caption": "Puppies , chickens and a turkey examining bucket contents on dirt .",
+              "official_match": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "worsened",
+      "image": "3119076670_64b5340530.jpg",
+      "query": null,
+      "references": [
+        "A snowboarder flies in the air .",
+        "A snowboarder is performing a stunt in mostly dark .",
+        "Snowboarder in the air performing a stunt .",
+        "There is a snowboarder doing tricks in a half pipe .",
+        "The snowboarder gets serious air ."
+      ],
+      "models": {
+        "dinov2-small-distilbert": {
+          "rank": 13,
+          "top5": [
+            {
+              "image": "3221036999_3f7b152d8a.jpg",
+              "caption": "A skateboarder becomes airborne at the top of a black and yellow ramp .",
+              "official_match": false
+            },
+            {
+              "image": "3141293960_74459f0a24.jpg",
+              "caption": "A skateboarder is performing a trick in the air .",
+              "official_match": false
+            },
+            {
+              "image": "3339140382_2e49bc324a.jpg",
+              "caption": "Three people , wearing parachutes , are free-falling together through the sky .",
+              "official_match": false
+            },
+            {
+              "image": "2306674172_dc07c7f847.jpg",
+              "caption": "A man flies through the air on his skateboard above a white staircase .",
+              "official_match": false
+            },
+            {
+              "image": "3221036999_3f7b152d8a.jpg",
+              "caption": "A man performing a skateboard jump off the top of a ramp .",
+              "official_match": false
+            }
+          ]
+        },
+        "dinov2-small-distilbert-rerank": {
+          "rank": 35,
+          "top5": [
+            {
+              "image": "3221036999_3f7b152d8a.jpg",
+              "caption": "A skateboarder becomes airborne at the top of a black and yellow ramp .",
+              "official_match": false
+            },
+            {
+              "image": "3221036999_3f7b152d8a.jpg",
+              "caption": "A man performing a skateboard jump off the top of a ramp .",
+              "official_match": false
+            },
+            {
+              "image": "1417031097_ab656bc4bd.jpg",
+              "caption": "People are in a ride that drops you from a great height .",
+              "official_match": false
+            },
+            {
+              "image": "2944362789_aebbc22db4.jpg",
+              "caption": "A skateboarder in the air at a big , outdoor ramp .",
+              "official_match": false
+            },
+            {
+              "image": "3558370311_5734a15890.jpg",
+              "caption": "A guy on a bicycle midair above a ramp , doing a trick .",
+              "official_match": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "miss",
+      "image": "3344233740_c010378da7.jpg",
+      "query": null,
+      "references": [
+        "A man is standing on a sidewalk in the background with a blurry image of another man in the foreground .",
+        "A man stands at a busy bus stop .",
+        "a man stands next to a bus .",
+        "People in the city .",
+        "People walking down the street and past an open bus ."
+      ],
+      "models": {
+        "dinov2-small-distilbert": {
+          "rank": 8,
+          "top5": [
+            {
+              "image": "2248487950_c62d0c81a9.jpg",
+              "caption": "A man and a woman wait to cross a street .",
+              "official_match": false
+            },
+            {
+              "image": "3569406219_f37ebf7b92.jpg",
+              "caption": "Two people stop on an empty city street .",
+              "official_match": false
+            },
+            {
+              "image": "3107513635_fe8a21f148.jpg",
+              "caption": "Several people waiting outside a train station .",
+              "official_match": false
+            },
+            {
+              "image": "435827376_4384c3005a.jpg",
+              "caption": "A man and a woman walking down a street , carrying luggage .",
+              "official_match": false
+            },
+            {
+              "image": "2248487950_c62d0c81a9.jpg",
+              "caption": "A woman crosses the street near a man , who is on his cellphone .",
+              "official_match": false
+            }
+          ]
+        },
+        "dinov2-small-distilbert-rerank": {
+          "rank": 6,
+          "top5": [
+            {
+              "image": "3569406219_f37ebf7b92.jpg",
+              "caption": "Two people stop on an empty city street .",
+              "official_match": false
+            },
+            {
+              "image": "2248487950_c62d0c81a9.jpg",
+              "caption": "A man and a woman wait to cross a street .",
+              "official_match": false
+            },
+            {
+              "image": "2981702521_2459f2c1c4.jpg",
+              "caption": "People standing in front of a subway train .",
+              "official_match": false
+            },
+            {
+              "image": "1432179046_8e3d75cf81.jpg",
+              "caption": "A man in the near distance is pointing to a silver sedan near him .",
+              "official_match": false
+            },
+            {
+              "image": "3107513635_fe8a21f148.jpg",
+              "caption": "Several people waiting outside a train station .",
+              "official_match": false
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "text_to_image": [
+    {
+      "category": "hit",
+      "image": "2677656448_6b7e7702af.jpg",
+      "query": "A dog swims in a pool near a person .",
+      "references": [
+        "a brown and white dog swimming towards some in the pool",
+        "A dog in a swimming pool swims toward sombody we cannot see .",
+        "A dog swims in a pool near a person .",
+        "Small dog is paddling through the water in a pool .",
+        "The small brown and white dog is in the pool ."
+      ],
+      "models": {
+        "dinov2-small-distilbert": {
+          "rank": 2,
+          "top5": [
+            {
+              "image": "2599444370_9e40103027.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2677656448_6b7e7702af.jpg",
+              "caption": null,
+              "official_match": true
+            },
+            {
+              "image": "2607462776_78e639d891.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "3375991133_87d7c40925.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "3498327617_d2e3db3ee3.jpg",
+              "caption": null,
+              "official_match": false
+            }
+          ]
+        },
+        "dinov2-small-distilbert-rerank": {
+          "rank": 1,
+          "top5": [
+            {
+              "image": "2677656448_6b7e7702af.jpg",
+              "caption": null,
+              "official_match": true
+            },
+            {
+              "image": "2599444370_9e40103027.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2918769188_565dd48060.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2607462776_78e639d891.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "3498327617_d2e3db3ee3.jpg",
+              "caption": null,
+              "official_match": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "improved",
+      "image": "3185371756_ff4e9fa8a6.jpg",
+      "query": "A person bending backwards .",
+      "references": [
+        "A girl in a purple sweatshirt bends over backwards .",
+        "A girl bending backwards holding her hat .",
+        "A person bending backwards .",
+        "A person in a blue sweatshirt is doing a back bend .",
+        "A woman in blue bends over backwards on the street ."
+      ],
+      "models": {
+        "dinov2-small-distilbert": {
+          "rank": 49,
+          "top5": [
+            {
+              "image": "2682382530_f9f8fd1e89.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2192131110_8a40e7c028.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "464251704_b0f0c4c87a.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "3631986552_944ea208fc.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "3085667767_66041b202e.jpg",
+              "caption": null,
+              "official_match": false
+            }
+          ]
+        },
+        "dinov2-small-distilbert-rerank": {
+          "rank": 10,
+          "top5": [
+            {
+              "image": "2192131110_8a40e7c028.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "464251704_b0f0c4c87a.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2806710650_e201acd913.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "3141293960_74459f0a24.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2682382530_f9f8fd1e89.jpg",
+              "caption": null,
+              "official_match": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "worsened",
+      "image": "434792818_56375e203f.jpg",
+      "query": "A man and a woman looking at a red sculpture .",
+      "references": [
+        "A couple looking at a red sculpture",
+        "A man and a woman looking at a red sculpture .",
+        "A man and woman look back at the camera while standing in front of a red art structure .",
+        "A man and woman stand in front of a large red modern statue .",
+        "A man and woman stand near a large red sculpture outdoors ."
+      ],
+      "models": {
+        "dinov2-small-distilbert": {
+          "rank": 15,
+          "top5": [
+            {
+              "image": "2167644298_100ca79f54.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2815256108_fc1302117d.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "3459156091_c1879ebe28.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2307118114_c258e3a47e.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "3100251515_c68027cc22.jpg",
+              "caption": null,
+              "official_match": false
+            }
+          ]
+        },
+        "dinov2-small-distilbert-rerank": {
+          "rank": 50,
+          "top5": [
+            {
+              "image": "3459156091_c1879ebe28.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2167644298_100ca79f54.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2815256108_fc1302117d.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "3482062809_3b694322c4.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "3157847991_463e006a28.jpg",
+              "caption": null,
+              "official_match": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "miss",
+      "image": "2654514044_a70a6e2c21.jpg",
+      "query": "A brown dog with its front paws off the ground on a grassy surface near red and purple flowers .",
+      "references": [
+        "A brown dog running",
+        "A brown dog running over grass .",
+        "A brown dog with its front paws off the ground on a grassy surface near red and purple flowers .",
+        "A dog runs across a grassy lawn near some flowers .",
+        "A yellow dog is playing in a grassy area near flowers ."
+      ],
+      "models": {
+        "dinov2-small-distilbert": {
+          "rank": 6,
+          "top5": [
+            {
+              "image": "494792770_2c5f767ac0.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2496370758_a3fbc49837.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2534502836_7a75305655.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2280525192_81911f2b00.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2886411666_72d8b12ce4.jpg",
+              "caption": null,
+              "official_match": false
+            }
+          ]
+        },
+        "dinov2-small-distilbert-rerank": {
+          "rank": 6,
+          "top5": [
+            {
+              "image": "494792770_2c5f767ac0.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2496370758_a3fbc49837.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2534502836_7a75305655.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "3294209955_a1f1e2cc19.jpg",
+              "caption": null,
+              "official_match": false
+            },
+            {
+              "image": "2886411666_72d8b12ce4.jpg",
+              "caption": null,
+              "official_match": false
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+.a3-report figcaption,
+.a3-report caption {
+  color: var(--muted);
+  line-height: 1.5;
+  font-size: .82rem;
+  text-align: left;
+}
+.a3-report caption { padding-bottom: .65rem; }
+.a3-table tbody th {
+  white-space: normal;
+  background: transparent;
+  min-width: 9rem;
+}
+.a3-table td { white-space: nowrap; }
+#ablation .a3-table:last-of-type td { white-space: normal; }
+.a3-headline, .a3-branches, .a3-candidates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .8rem;
+}
+.a3-headline { margin: 1.6rem 0; }
+.a3-headline > div,
+.a3-branches > div,
+.a3-flow-step {
+  padding: .85rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.a3-headline strong {
+  display: block;
+  color: var(--accent);
+  font: 600 clamp(1.45rem, 4vw, 2.3rem)/1.3 var(--font-mono);
+}
+.a3-headline span, .a3-pipeline span { display: block; }
+.a3-pipeline, .a3-chart {
+  margin: 1.6rem 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.a3-pipeline { text-align: center; }
+.a3-pipeline figcaption { margin-top: .8rem; }
+.a3-arrow { color: var(--accent); line-height: 1.3; padding: .25rem; }
+.a3-chart figcaption { margin-bottom: .65rem; }
+.a3-legend { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.a3-series-0 { --series: #3274a1; }
+.a3-series-1 { --series: #846323; }
+.a3-series-2 { --series: #38745c; }
+.a3-series::before {
+  content: "";
+  display: inline-block;
+  width: .75rem;
+  height: .55rem;
+  background: var(--series);
+  margin-right: .35rem;
+}
+.a3-legend, .a3-chart-row { font-size: .78rem; }
+.a3-chart-row {
+  display: grid;
+  grid-template-columns: minmax(7rem, 33%) minmax(0, 1fr);
+  align-items: center;
+  gap: .65rem;
+  margin-top: .75rem;
+}
+.a3-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.8rem;
+  align-items: center;
+  gap: .35rem;
+  font-variant-numeric: tabular-nums;
+}
+.a3-bar > span:last-child { text-align: right; }
+.a3-fill { display: block; height: .55rem; background: var(--series); }
+.a3-case {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin: .65rem 0;
+}
+.a3-case > summary { padding: .65rem .9rem; font-weight: 600; }
+.a3-case summary { cursor: pointer; }
+.a3-case > summary span {
+  display: block;
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 400;
+}
+.a3-case-body { padding: 0 .9rem 1rem; }
+.a3-case-body blockquote { margin: .5rem 0 1rem; font-size: 1.05rem; }
+.a3-reference { max-width: 20rem; margin: .5rem 0 1rem; }
+.a3-reference img { display: block; max-height: 18rem; object-fit: contain; }
+.a3-references { font-size: .85rem; }
+.a3-candidates { margin-top: 1rem; }
+.a3-candidates > div { border-top: 2px solid var(--border); }
+.a3-candidates h4 { margin: .6rem 0 0; }
+.a3-candidates ol { padding-left: 1.3rem; margin: .5rem 0 0; }
+.a3-candidates li { margin-bottom: .5rem; font-size: .85rem; }
+.a3-candidates img { display: block; max-width: min(100%, 10rem); }
+.a3-candidates small { display: block; color: var(--muted); }
+@media (max-width: 480px) {
+  .a3-chart-row { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
+  .a3-branches > div, .a3-flow-step { padding: .6rem; font-size: .86rem; }
+}

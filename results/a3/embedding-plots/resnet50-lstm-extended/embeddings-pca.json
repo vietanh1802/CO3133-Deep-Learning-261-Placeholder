@@ -1,0 +1,1673 @@
+{
+  "seed": 42,
+  "explained_variance_ratio": [
+    0.07090499997138977,
+    0.06163891777396202
+  ],
+  "pairs": [
+    {
+      "image": "3138399980_d6ab8b2272.jpg",
+      "caption": "a woman in orange throws her hand in the air .",
+      "image_xy": [
+        -0.07056422531604767,
+        0.2554929852485657
+      ],
+      "caption_xy": [
+        0.15074969828128815,
+        0.01847671903669834
+      ],
+      "cosine": 0.4725501835346222
+    },
+    {
+      "image": "1262583859_653f1469a9.jpg",
+      "caption": "A man riding a bike wearing a green shirt with a drink in his hand .",
+      "image_xy": [
+        -0.18945282697677612,
+        0.31688034534454346
+      ],
+      "caption_xy": [
+        -0.4086267054080963,
+        0.3276260793209076
+      ],
+      "cosine": 0.5522409081459045
+    },
+    {
+      "image": "1096395242_fc69f0ae5a.jpg",
+      "caption": "A little boy in orange shorts playing with a toy .",
+      "image_xy": [
+        0.5923861861228943,
+        0.11825355142354965
+      ],
+      "caption_xy": [
+        0.44003793597221375,
+        0.2825871407985687
+      ],
+      "cosine": 0.5705311298370361
+    },
+    {
+      "image": "324208502_674488bcea.jpg",
+      "caption": "two men sit on a bench .",
+      "image_xy": [
+        -0.020823610946536064,
+        0.13752079010009766
+      ],
+      "caption_xy": [
+        -0.0606045201420784,
+        0.006599440239369869
+      ],
+      "cosine": 0.5529571771621704
+    },
+    {
+      "image": "3154641421_d1b9b8c24c.jpg",
+      "caption": "A black man playing basketball with orange shoes",
+      "image_xy": [
+        -0.14218075573444366,
+        0.11425510048866272
+      ],
+      "caption_xy": [
+        -0.1687793731689453,
+        0.34557044506073
+      ],
+      "cosine": 0.3619835376739502
+    },
+    {
+      "image": "488590040_35a3e96c89.jpg",
+      "caption": "Two fisherman looking at the water .",
+      "image_xy": [
+        -0.3154560625553131,
+        0.058669205754995346
+      ],
+      "caption_xy": [
+        -0.3560350239276886,
+        -0.24420872330665588
+      ],
+      "cosine": 0.3531073033809662
+    },
+    {
+      "image": "1499581619_a5f65a882c.jpg",
+      "caption": "A man with a brown hooded jacket is kissing a girl with sunglasses .",
+      "image_xy": [
+        -0.014154997654259205,
+        -0.0897534117102623
+      ],
+      "caption_xy": [
+        0.09378683567047119,
+        -0.10599441081285477
+      ],
+      "cosine": 0.34939315915107727
+    },
+    {
+      "image": "2310126952_7dc86d88f6.jpg",
+      "caption": "A dog sled team seen from behind .",
+      "image_xy": [
+        -0.33490899205207825,
+        -0.4452097415924072
+      ],
+      "caption_xy": [
+        -0.3031064569950104,
+        -0.21193739771842957
+      ],
+      "cosine": 0.43543535470962524
+    },
+    {
+      "image": "2447284966_d6bbdb4b6e.jpg",
+      "caption": "A little boy is holding a skinny baseball bat while standing between two rows of blue seats .",
+      "image_xy": [
+        0.22241927683353424,
+        0.0961422249674797
+      ],
+      "caption_xy": [
+        0.3731730878353119,
+        0.26542437076568604
+      ],
+      "cosine": 0.2730156481266022
+    },
+    {
+      "image": "466956209_2ffcea3941.jpg",
+      "caption": "A panoramic distance view of a rock climber going up a steep mountain wall .",
+      "image_xy": [
+        -0.2034441977739334,
+        0.10280288010835648
+      ],
+      "caption_xy": [
+        -0.2419309914112091,
+        0.13540375232696533
+      ],
+      "cosine": 0.6189441084861755
+    },
+    {
+      "image": "3564312955_716e86c48b.jpg",
+      "caption": "A young dark haired girl in a pink and white swimsuit smiles as she lies in three inch deep water .",
+      "image_xy": [
+        0.18562807142734528,
+        -0.5632187128067017
+      ],
+      "caption_xy": [
+        0.0976499691605568,
+        -0.5690184235572815
+      ],
+      "cosine": 0.5485268831253052
+    },
+    {
+      "image": "2646046871_c3a5dbb971.jpg",
+      "caption": "A boy in an open Hawaiian shirt is making the Longhorns symbol with his hand .",
+      "image_xy": [
+        0.4412587583065033,
+        0.11024878174066544
+      ],
+      "caption_xy": [
+        0.4533666670322418,
+        -0.03171677514910698
+      ],
+      "cosine": 0.33280280232429504
+    },
+    {
+      "image": "2140182410_8e2a06fbda.jpg",
+      "caption": "A boy in black winter clothes sits on an inflated sled by a mound of snow .",
+      "image_xy": [
+        0.13303014636039734,
+        0.19681145250797272
+      ],
+      "caption_xy": [
+        -0.16085055470466614,
+        0.0515625961124897
+      ],
+      "cosine": 0.7535557150840759
+    },
+    {
+      "image": "2196107384_361d73a170.jpg",
+      "caption": "a old man walks down the uncrowded road .",
+      "image_xy": [
+        -0.11165101081132889,
+        0.18535974621772766
+      ],
+      "caption_xy": [
+        -0.179530069231987,
+        0.14748342335224152
+      ],
+      "cosine": 0.22799332439899445
+    },
+    {
+      "image": "3247052319_da8aba1983.jpg",
+      "caption": "The man rides his quad through a rural area followed by his dog .",
+      "image_xy": [
+        -0.0452100895345211,
+        -0.0853373259305954
+      ],
+      "caption_xy": [
+        0.09439918398857117,
+        -0.0498158223927021
+      ],
+      "cosine": 0.452333003282547
+    },
+    {
+      "image": "3425835357_204e620a66.jpg",
+      "caption": "A boy is brake dancing as a crowd watches .",
+      "image_xy": [
+        0.07644373923540115,
+        0.5000702142715454
+      ],
+      "caption_xy": [
+        0.338512122631073,
+        0.034815821796655655
+      ],
+      "cosine": 0.12410944700241089
+    },
+    {
+      "image": "2502905671_c6039804ab.jpg",
+      "caption": "A man with a toy in his hand on a beach playing with his dog .",
+      "image_xy": [
+        -0.34329232573509216,
+        -0.19131521880626678
+      ],
+      "caption_xy": [
+        -0.06505122035741806,
+        -0.1578666865825653
+      ],
+      "cosine": 0.37446844577789307
+    },
+    {
+      "image": "2762301555_48a0d0aa24.jpg",
+      "caption": "A wet child shivers under a towel at a pool .",
+      "image_xy": [
+        0.1379423439502716,
+        -0.0019279882544651628
+      ],
+      "caption_xy": [
+        0.2488638162612915,
+        -0.06415253132581711
+      ],
+      "cosine": 0.12322355061769485
+    },
+    {
+      "image": "3294209955_a1f1e2cc19.jpg",
+      "caption": "Brown and white dog runs through brush .",
+      "image_xy": [
+        -0.09361766278743744,
+        0.0011248430237174034
+      ],
+      "caption_xy": [
+        -0.15504568815231323,
+        0.04420510306954384
+      ],
+      "cosine": 0.3042479455471039
+    },
+    {
+      "image": "2473738924_eca928d12f.jpg",
+      "caption": "Two little girls practice martial arts .",
+      "image_xy": [
+        0.24050623178482056,
+        -0.3100999891757965
+      ],
+      "caption_xy": [
+        0.34070074558258057,
+        -0.2031833678483963
+      ],
+      "cosine": 0.42625996470451355
+    },
+    {
+      "image": "1352410176_af6b139734.jpg",
+      "caption": "A little girl is walking along a line of logs on a sandy beach .",
+      "image_xy": [
+        -0.0216926708817482,
+        -0.13220666348934174
+      ],
+      "caption_xy": [
+        0.02133289724588394,
+        -0.16141770780086517
+      ],
+      "cosine": 0.653514564037323
+    },
+    {
+      "image": "2647049174_0fb47cee2e.jpg",
+      "caption": "A child puts dirt into his mouth .",
+      "image_xy": [
+        0.4230196177959442,
+        -0.08767471462488174
+      ],
+      "caption_xy": [
+        0.33426034450531006,
+        -0.01539632584899664
+      ],
+      "cosine": 0.21833395957946777
+    },
+    {
+      "image": "540721368_12ac732c6c.jpg",
+      "caption": "A girl blows a whistle .",
+      "image_xy": [
+        0.31245604157447815,
+        -0.03927994892001152
+      ],
+      "caption_xy": [
+        0.26388150453567505,
+        -0.22268275916576385
+      ],
+      "cosine": 0.10299044102430344
+    },
+    {
+      "image": "166507476_9be5b9852a.jpg",
+      "caption": "The two reptiles are standing on their back legs near deep water .",
+      "image_xy": [
+        0.04182976111769676,
+        -0.2445988655090332
+      ],
+      "caption_xy": [
+        -0.008561029098927975,
+        -0.37394043803215027
+      ],
+      "cosine": 0.4934760332107544
+    },
+    {
+      "image": "2646116932_232573f030.jpg",
+      "caption": "A little boy in a striped shirt is standing behind a tree .",
+      "image_xy": [
+        0.4364248514175415,
+        0.031841352581977844
+      ],
+      "caption_xy": [
+        0.4325271248817444,
+        0.18155033886432648
+      ],
+      "cosine": 0.531466007232666
+    },
+    {
+      "image": "3315616181_15dd137e27.jpg",
+      "caption": "A teenage boy climbs an indoor climbing wall .",
+      "image_xy": [
+        0.15234504640102386,
+        0.7201575636863708
+      ],
+      "caption_xy": [
+        0.3250521719455719,
+        0.4585123062133789
+      ],
+      "cosine": 0.49811697006225586
+    },
+    {
+      "image": "3220161734_77f42734b9.jpg",
+      "caption": "A young boy wearing a black uniform with a red sash taking part in a martial arts exposition .",
+      "image_xy": [
+        -0.0342172309756279,
+        0.24680283665657043
+      ],
+      "caption_xy": [
+        0.20678026974201202,
+        -0.0336950458586216
+      ],
+      "cosine": 0.23693712055683136
+    },
+    {
+      "image": "486917990_72bd4069af.jpg",
+      "caption": "A person climbs a steep mountain .",
+      "image_xy": [
+        -0.29179105162620544,
+        0.3617950975894928
+      ],
+      "caption_xy": [
+        -0.16119660437107086,
+        0.14121495187282562
+      ],
+      "cosine": 0.37282752990722656
+    },
+    {
+      "image": "1131800850_89c7ffd477.jpg",
+      "caption": "A white and brown dog shaking its self dry .",
+      "image_xy": [
+        -0.3375121057033539,
+        -0.37935736775398254
+      ],
+      "caption_xy": [
+        -0.1534873992204666,
+        -0.13276749849319458
+      ],
+      "cosine": 0.4604054093360901
+    },
+    {
+      "image": "3095225232_2e6e6dc92e.jpg",
+      "caption": "people go up the escalator .",
+      "image_xy": [
+        -0.01435931771993637,
+        0.1740831881761551
+      ],
+      "caption_xy": [
+        0.17482241988182068,
+        -0.1921946406364441
+      ],
+      "cosine": -0.13461972773075104
+    },
+    {
+      "image": "2693425189_47740c22ed.jpg",
+      "caption": "A little boy wearing blue shorts is holding a yellow noodle over a pool .",
+      "image_xy": [
+        0.41869881749153137,
+        0.2173726111650467
+      ],
+      "caption_xy": [
+        0.35535678267478943,
+        0.07808402925729752
+      ],
+      "cosine": 0.5972394943237305
+    },
+    {
+      "image": "3259666643_ae49524c81.jpg",
+      "caption": "A man in a white uniform jumps while holding a basketball as another in blue blocks him .",
+      "image_xy": [
+        -0.1324278563261032,
+        0.08247073739767075
+      ],
+      "caption_xy": [
+        -0.21109113097190857,
+        0.13108892738819122
+      ],
+      "cosine": 0.6989097595214844
+    },
+    {
+      "image": "2384353160_f395e9a54b.jpg",
+      "caption": "An older man in a weathered fedora smiles slightly for the camera .",
+      "image_xy": [
+        -0.32755982875823975,
+        0.011317619122564793
+      ],
+      "caption_xy": [
+        -0.06818283349275589,
+        0.04013600945472717
+      ],
+      "cosine": 0.3884531557559967
+    },
+    {
+      "image": "3688858505_e8afd1475d.jpg",
+      "caption": "Woman in green dress being observed",
+      "image_xy": [
+        -0.326299786567688,
+        -0.5170131921768188
+      ],
+      "caption_xy": [
+        0.19476602971553802,
+        -0.3384327292442322
+      ],
+      "cosine": 0.3148263096809387
+    },
+    {
+      "image": "1467533293_a2656cc000.jpg",
+      "caption": "Two little girls in pink are in a playground .",
+      "image_xy": [
+        0.11735893040895462,
+        0.18411406874656677
+      ],
+      "caption_xy": [
+        0.3486365079879761,
+        -0.10432309657335281
+      ],
+      "cosine": 0.46384695172309875
+    },
+    {
+      "image": "2410320522_d967f0b75c.jpg",
+      "caption": "Large dog plays with two smaller dogs on grass .",
+      "image_xy": [
+        -0.1376137137413025,
+        -0.3749764859676361
+      ],
+      "caption_xy": [
+        0.03942478075623512,
+        -0.1306839883327484
+      ],
+      "cosine": 0.46728265285491943
+    },
+    {
+      "image": "86412576_c53392ef80.jpg",
+      "caption": "Two individuals carrying numerous products to sell are walking on a beach .",
+      "image_xy": [
+        -0.29361391067504883,
+        -0.0225208830088377
+      ],
+      "caption_xy": [
+        -0.3686981797218323,
+        -0.28535932302474976
+      ],
+      "cosine": 0.29672515392303467
+    },
+    {
+      "image": "3109704348_c6416244ce.jpg",
+      "caption": "The guys are playing a sport .",
+      "image_xy": [
+        -0.03639839217066765,
+        -0.07877669483423233
+      ],
+      "caption_xy": [
+        -0.02709546871483326,
+        0.287310928106308
+      ],
+      "cosine": 0.372981458902359
+    },
+    {
+      "image": "2581066814_179d28f306.jpg",
+      "caption": "Three naked people ride bicycles in a city street while law enforcement and a crowd looks on .",
+      "image_xy": [
+        -0.41295087337493896,
+        0.09598004072904587
+      ],
+      "caption_xy": [
+        -0.3334091305732727,
+        0.15277592837810516
+      ],
+      "cosine": 0.4941099286079407
+    },
+    {
+      "image": "1131932671_c8d17751b3.jpg",
+      "caption": "A boy jumps from one bed to another .",
+      "image_xy": [
+        0.1101171150803566,
+        0.20653843879699707
+      ],
+      "caption_xy": [
+        0.18135330080986023,
+        0.1760065257549286
+      ],
+      "cosine": 0.543426513671875
+    },
+    {
+      "image": "3006093003_c211737232.jpg",
+      "caption": "A man talks on a cellphone while holding an Obama campaign sign .",
+      "image_xy": [
+        0.02297915145754814,
+        0.09536733478307724
+      ],
+      "caption_xy": [
+        -0.12528552114963531,
+        0.025190381333231926
+      ],
+      "cosine": 0.41977813839912415
+    },
+    {
+      "image": "3181701312_70a379ab6e.jpg",
+      "caption": "A man takes a nap on the sidewalk in a busy city .",
+      "image_xy": [
+        -0.4119182825088501,
+        0.08478947728872299
+      ],
+      "caption_xy": [
+        -0.21941252052783966,
+        0.3683720529079437
+      ],
+      "cosine": 0.45637190341949463
+    },
+    {
+      "image": "745880539_cd3f948837.jpg",
+      "caption": "A small dog in front of a yellow tube on grass .",
+      "image_xy": [
+        -0.0935492217540741,
+        0.09618988633155823
+      ],
+      "caption_xy": [
+        0.2313377559185028,
+        0.11859139800071716
+      ],
+      "cosine": 0.49896693229675293
+    },
+    {
+      "image": "2869491449_1041485a6b.jpg",
+      "caption": "Two Dobermans fighting or playing together on a lawn .",
+      "image_xy": [
+        -0.08191248029470444,
+        -0.1880643218755722
+      ],
+      "caption_xy": [
+        0.04453416168689728,
+        0.3653838038444519
+      ],
+      "cosine": 0.25673094391822815
+    },
+    {
+      "image": "1329832826_432538d331.jpg",
+      "caption": "This is a picture of a Broadway Rite Aid Pharmacy that has a bright neon sign and people are prepared to cross the street in front of it .",
+      "image_xy": [
+        -0.33389076590538025,
+        0.15385961532592773
+      ],
+      "caption_xy": [
+        -0.31372779607772827,
+        -0.09889180958271027
+      ],
+      "cosine": 0.3472040295600891
+    },
+    {
+      "image": "375392855_54d46ed5c8.jpg",
+      "caption": "A woman snow skiing in a yellow jacket and black pants .",
+      "image_xy": [
+        0.23509712517261505,
+        0.14364409446716309
+      ],
+      "caption_xy": [
+        -0.16566775739192963,
+        -0.13632094860076904
+      ],
+      "cosine": 0.5662363171577454
+    },
+    {
+      "image": "758921886_55a351dd67.jpg",
+      "caption": "A girl wearing a blue dress is sliding down a tube slide .",
+      "image_xy": [
+        0.13803769648075104,
+        -0.09362466633319855
+      ],
+      "caption_xy": [
+        0.17176060378551483,
+        0.11516078561544418
+      ],
+      "cosine": 0.31258559226989746
+    },
+    {
+      "image": "3159995270_17334ccb5b.jpg",
+      "caption": "A woman skiing",
+      "image_xy": [
+        -0.05812447518110275,
+        0.1720791757106781
+      ],
+      "caption_xy": [
+        -0.1093260794878006,
+        -0.23920205235481262
+      ],
+      "cosine": 0.31662750244140625
+    },
+    {
+      "image": "3442242092_e579538d82.jpg",
+      "caption": "Two students walk down a street , holding hands .",
+      "image_xy": [
+        0.17752224206924438,
+        -0.29171910881996155
+      ],
+      "caption_xy": [
+        0.061272263526916504,
+        0.02505054883658886
+      ],
+      "cosine": 0.30050843954086304
+    },
+    {
+      "image": "3052196390_c59dd24ca8.jpg",
+      "caption": "a group of children playing in a sprinkler",
+      "image_xy": [
+        0.028318054974079132,
+        0.021744146943092346
+      ],
+      "caption_xy": [
+        0.19538496434688568,
+        -0.2327948957681656
+      ],
+      "cosine": 0.5650493502616882
+    },
+    {
+      "image": "500446858_125702b296.jpg",
+      "caption": "A small white dog runs .",
+      "image_xy": [
+        -0.02081209048628807,
+        -0.306569367647171
+      ],
+      "caption_xy": [
+        -0.008458450436592102,
+        -0.0027632112614810467
+      ],
+      "cosine": 0.5465878844261169
+    },
+    {
+      "image": "2308978137_bfe776d541.jpg",
+      "caption": "A vehicle crowded with people .",
+      "image_xy": [
+        0.08196628093719482,
+        -0.40617671608924866
+      ],
+      "caption_xy": [
+        -0.04686200991272926,
+        -0.20794729888439178
+      ],
+      "cosine": 0.38694244623184204
+    },
+    {
+      "image": "3471841031_a949645ba8.jpg",
+      "caption": "People at park sitting on benches and a woman taking care of her child in the stroller .",
+      "image_xy": [
+        -0.04509519040584564,
+        0.2808457314968109
+      ],
+      "caption_xy": [
+        0.3202739655971527,
+        -0.26288458704948425
+      ],
+      "cosine": 0.14230933785438538
+    },
+    {
+      "image": "3275704430_a75828048f.jpg",
+      "caption": "The man with brown hair in the black sweater is covering his face with his hands .",
+      "image_xy": [
+        -0.06795672327280045,
+        -0.04440019279718399
+      ],
+      "caption_xy": [
+        0.13719484210014343,
+        -0.0655372217297554
+      ],
+      "cosine": 0.48811277747154236
+    },
+    {
+      "image": "2445283938_ff477c7952.jpg",
+      "caption": "The young girls sat in a circle on the wood floor .",
+      "image_xy": [
+        0.4765380322933197,
+        -0.3004794418811798
+      ],
+      "caption_xy": [
+        0.5164806246757507,
+        -0.3154585063457489
+      ],
+      "cosine": 0.5345603227615356
+    },
+    {
+      "image": "3027397797_4f1d305ced.jpg",
+      "caption": "A skateboarder in striped shorts skating down a street .",
+      "image_xy": [
+        0.01607484742999077,
+        0.275041401386261
+      ],
+      "caption_xy": [
+        -0.09122439473867416,
+        0.5536549687385559
+      ],
+      "cosine": 0.2725401818752289
+    },
+    {
+      "image": "246055693_ccb69ac5c6.jpg",
+      "caption": "A blond dog runs down a flight of stairs to the backyard .",
+      "image_xy": [
+        -0.15560398995876312,
+        0.09233354032039642
+      ],
+      "caption_xy": [
+        0.16657669842243195,
+        0.2803492248058319
+      ],
+      "cosine": 0.4287024438381195
+    },
+    {
+      "image": "3523471597_87e0bf3b21.jpg",
+      "caption": "Tourists examine a sign .",
+      "image_xy": [
+        -0.17387200891971588,
+        -0.11062700301408768
+      ],
+      "caption_xy": [
+        -0.22959944605827332,
+        0.08955281227827072
+      ],
+      "cosine": 0.34670689702033997
+    },
+    {
+      "image": "3745451546_fc8ec70cbd.jpg",
+      "caption": "The person is wearing shorts and climbing a gray sand hill under a blue sky .",
+      "image_xy": [
+        -0.4831102192401886,
+        0.010081063956022263
+      ],
+      "caption_xy": [
+        -0.14851729571819305,
+        0.22876113653182983
+      ],
+      "cosine": 0.42298412322998047
+    },
+    {
+      "image": "189721896_1ffe76d89e.jpg",
+      "caption": "The climber in red is leading climbers up a long rock face .",
+      "image_xy": [
+        -0.0027090914081782103,
+        0.059381887316703796
+      ],
+      "caption_xy": [
+        -0.195718452334404,
+        0.17285974323749542
+      ],
+      "cosine": 0.6048052310943604
+    },
+    {
+      "image": "2842865689_e37256d9ce.jpg",
+      "caption": "An African man and a boy are standing behind a coarse wooden table in a blue room .",
+      "image_xy": [
+        -0.10832898318767548,
+        0.001059042289853096
+      ],
+      "caption_xy": [
+        0.2879783809185028,
+        0.1392221748828888
+      ],
+      "cosine": 0.5231838822364807
+    },
+    {
+      "image": "3234401637_84e0d14414.jpg",
+      "caption": "Two people are on bikes are next to a white building .",
+      "image_xy": [
+        -0.38150709867477417,
+        0.22487960755825043
+      ],
+      "caption_xy": [
+        -0.20076748728752136,
+        0.12071514129638672
+      ],
+      "cosine": 0.38610783219337463
+    },
+    {
+      "image": "2774430374_fee1d793e7.jpg",
+      "caption": "a small boy wearing a red shirt swinging a baseball bat",
+      "image_xy": [
+        0.08666867017745972,
+        0.26936274766921997
+      ],
+      "caption_xy": [
+        0.14969804883003235,
+        0.3912966847419739
+      ],
+      "cosine": 0.3795989155769348
+    },
+    {
+      "image": "3741462565_cc35966b7a.jpg",
+      "caption": "A young girl is staring at a large milkshake in a glass .",
+      "image_xy": [
+        0.3660110533237457,
+        -0.33462855219841003
+      ],
+      "caption_xy": [
+        0.44382524490356445,
+        -0.3469131588935852
+      ],
+      "cosine": 0.3459816873073578
+    },
+    {
+      "image": "359837950_9e22ffe6c2.jpg",
+      "caption": "A black dog is running gover rocky ground under a cloudy blue sky .",
+      "image_xy": [
+        -0.46288764476776123,
+        -0.38244539499282837
+      ],
+      "caption_xy": [
+        -0.16866452991962433,
+        -0.2090672105550766
+      ],
+      "cosine": 0.4359504282474518
+    },
+    {
+      "image": "3116769029_f5a76f04ba.jpg",
+      "caption": "A little boy is playing with the Autumn leaves .",
+      "image_xy": [
+        0.6508812308311462,
+        0.03079192526638508
+      ],
+      "caption_xy": [
+        0.4339545667171478,
+        0.14633524417877197
+      ],
+      "cosine": 0.5155826807022095
+    },
+    {
+      "image": "2657484284_daa07a3a1b.jpg",
+      "caption": "Some people ride their kayaks down the river .",
+      "image_xy": [
+        -0.13879288733005524,
+        -0.30222612619400024
+      ],
+      "caption_xy": [
+        -0.135609969496727,
+        -0.19508211314678192
+      ],
+      "cosine": 0.6150231957435608
+    },
+    {
+      "image": "2086513494_dbbcb583e7.jpg",
+      "caption": "a group of people looking into their cameras",
+      "image_xy": [
+        0.3990791141986847,
+        -0.17288067936897278
+      ],
+      "caption_xy": [
+        -0.10819324851036072,
+        -0.29607445001602173
+      ],
+      "cosine": 0.08881860226392746
+    },
+    {
+      "image": "3222041930_f642f49d28.jpg",
+      "caption": "A man is standing up , reading a newspaper , and smoking a cigar .",
+      "image_xy": [
+        -0.1344863921403885,
+        0.06904764473438263
+      ],
+      "caption_xy": [
+        0.018648888915777206,
+        0.12074998766183853
+      ],
+      "cosine": 0.3812546133995056
+    },
+    {
+      "image": "3028969146_26929ae0e8.jpg",
+      "caption": "A beige dog with orange vest running on withering grass .",
+      "image_xy": [
+        0.17453469336032867,
+        -0.18947266042232513
+      ],
+      "caption_xy": [
+        0.021373314782977104,
+        -0.08618282526731491
+      ],
+      "cosine": 0.4558381140232086
+    },
+    {
+      "image": "2170222061_e8bce4a32d.jpg",
+      "caption": "A small dog chases after a large brown cow .",
+      "image_xy": [
+        -0.11306284368038177,
+        0.02779638022184372
+      ],
+      "caption_xy": [
+        -0.12358762323856354,
+        -0.189393550157547
+      ],
+      "cosine": 0.29525479674339294
+    },
+    {
+      "image": "2843695880_eeea6c67db.jpg",
+      "caption": "Two people in water .",
+      "image_xy": [
+        -0.022677280008792877,
+        -0.43700775504112244
+      ],
+      "caption_xy": [
+        -0.06890735030174255,
+        -0.3583345413208008
+      ],
+      "cosine": 0.4342283606529236
+    },
+    {
+      "image": "3597326009_3678a98a43.jpg",
+      "caption": "A girl 's hands , another person 's feet , and a boy playing bongo drums sit on a picnic table .",
+      "image_xy": [
+        0.2146901935338974,
+        0.3895314633846283
+      ],
+      "caption_xy": [
+        0.5084615349769592,
+        -0.037709228694438934
+      ],
+      "cosine": 0.2984295189380646
+    },
+    {
+      "image": "2729655904_1dd01922fb.jpg",
+      "caption": "Two boys play with two dogs next to the ocean .",
+      "image_xy": [
+        -0.3445216119289398,
+        -0.38316789269447327
+      ],
+      "caption_xy": [
+        -0.23456403613090515,
+        -0.3785007894039154
+      ],
+      "cosine": 0.4564567804336548
+    },
+    {
+      "image": "3285993030_87b0f1d202.jpg",
+      "caption": "A curly clack dog is running down a natural path .",
+      "image_xy": [
+        -0.31171876192092896,
+        -0.11990097910165787
+      ],
+      "caption_xy": [
+        -0.07546032965183258,
+        -0.20099322497844696
+      ],
+      "cosine": 0.26224789023399353
+    },
+    {
+      "image": "3339140382_2e49bc324a.jpg",
+      "caption": "Three people , wearing parachutes , are free-falling together through the sky .",
+      "image_xy": [
+        -0.20590034127235413,
+        0.2712487280368805
+      ],
+      "caption_xy": [
+        0.019006220623850822,
+        -0.4811975657939911
+      ],
+      "cosine": 0.19078083336353302
+    },
+    {
+      "image": "3482974845_db4f16befa.jpg",
+      "caption": "A white dog is following a black dog along the beach .",
+      "image_xy": [
+        -0.17864929139614105,
+        -0.2054269164800644
+      ],
+      "caption_xy": [
+        -0.35746586322784424,
+        -0.23989270627498627
+      ],
+      "cosine": 0.5585252642631531
+    },
+    {
+      "image": "2641770481_c98465ff35.jpg",
+      "caption": "A man wearing a red jacket standing beside a yellow canoe on some rocks with water in the background",
+      "image_xy": [
+        -0.17194806039333344,
+        -0.2073410004377365
+      ],
+      "caption_xy": [
+        -0.16176758706569672,
+        0.04581063240766525
+      ],
+      "cosine": 0.5460306406021118
+    },
+    {
+      "image": "3217187564_0ffd89dec1.jpg",
+      "caption": "Three race dogs run to finish a race .",
+      "image_xy": [
+        -0.19270168244838715,
+        0.08408748358488083
+      ],
+      "caption_xy": [
+        -0.3388105630874634,
+        -0.2589406371116638
+      ],
+      "cosine": 0.4846690893173218
+    },
+    {
+      "image": "2573625591_70291c894a.jpg",
+      "caption": "Three dogs that are different shades of brown and white are running in a field .",
+      "image_xy": [
+        0.024068288505077362,
+        -0.18436747789382935
+      ],
+      "caption_xy": [
+        -0.10678844898939133,
+        -0.33221814036369324
+      ],
+      "cosine": 0.47557851672172546
+    },
+    {
+      "image": "2866254827_9a8f592017.jpg",
+      "caption": "Two motorcyclists on a blurry road , one rider doing a wheelie .",
+      "image_xy": [
+        -0.3107132017612457,
+        -0.02834405191242695
+      ],
+      "caption_xy": [
+        -0.3170301914215088,
+        0.27327612042427063
+      ],
+      "cosine": 0.37789469957351685
+    },
+    {
+      "image": "3702436188_2c26192fd0.jpg",
+      "caption": "a boy wearing a white shirt and pink shoelaces jumping on a railing",
+      "image_xy": [
+        -0.05926745384931564,
+        0.3879894018173218
+      ],
+      "caption_xy": [
+        0.3805410861968994,
+        0.20630349218845367
+      ],
+      "cosine": 0.20389105379581451
+    },
+    {
+      "image": "3217620013_8b17873273.jpg",
+      "caption": "A basketball player with a ball and defenders .",
+      "image_xy": [
+        -0.2500782907009125,
+        -0.01879214495420456
+      ],
+      "caption_xy": [
+        -0.23027296364307404,
+        0.2359943985939026
+      ],
+      "cosine": 0.6586989164352417
+    },
+    {
+      "image": "2529116152_4331dabf50.jpg",
+      "caption": "a man break dances .",
+      "image_xy": [
+        0.047099195420742035,
+        0.48954543471336365
+      ],
+      "caption_xy": [
+        -0.08594752848148346,
+        0.34875592589378357
+      ],
+      "cosine": 0.3052999973297119
+    },
+    {
+      "image": "3197917064_e679a44b8e.jpg",
+      "caption": "A white dog carries something in its mouth through the snow .",
+      "image_xy": [
+        -0.1783824861049652,
+        -0.10364536941051483
+      ],
+      "caption_xy": [
+        -0.11826282739639282,
+        -0.1783829629421234
+      ],
+      "cosine": 0.7329842448234558
+    },
+    {
+      "image": "3019842612_8501c1791e.jpg",
+      "caption": "A young male wearing a blue shirt rides a skateboard in an outdoor park at night .",
+      "image_xy": [
+        0.19220086932182312,
+        0.4670012891292572
+      ],
+      "caption_xy": [
+        0.0006131163099780679,
+        0.6344611048698425
+      ],
+      "cosine": 0.2607969045639038
+    },
+    {
+      "image": "363617160_6cb0c723be.jpg",
+      "caption": "A little girl paints the ground white outside .",
+      "image_xy": [
+        -0.014109424315392971,
+        0.41022390127182007
+      ],
+      "caption_xy": [
+        0.4338860809803009,
+        0.0568978525698185
+      ],
+      "cosine": 0.08051007986068726
+    },
+    {
+      "image": "3224227640_31865b3651.jpg",
+      "caption": "Two dogs paying attention to each other .",
+      "image_xy": [
+        -0.1532347947359085,
+        -0.11491198092699051
+      ],
+      "caption_xy": [
+        -0.2768058180809021,
+        -0.1255086213350296
+      ],
+      "cosine": 0.3251540958881378
+    },
+    {
+      "image": "2759860913_f75b39d783.jpg",
+      "caption": "A man standing on the ledge of a mountain with mountains a blue skies in the background .",
+      "image_xy": [
+        -0.27366429567337036,
+        0.06120056286454201
+      ],
+      "caption_xy": [
+        -0.5245144963264465,
+        -0.09073664247989655
+      ],
+      "cosine": 0.6519661545753479
+    },
+    {
+      "image": "3128164023_ebe8da4c32.jpg",
+      "caption": "Two dogs , identical white with brown spots wrestle on jet black sand .",
+      "image_xy": [
+        -0.4141386151313782,
+        -0.14843705296516418
+      ],
+      "caption_xy": [
+        -0.275997519493103,
+        -0.3029533922672272
+      ],
+      "cosine": 0.5341808199882507
+    },
+    {
+      "image": "1220401002_3f44b1f3f7.jpg",
+      "caption": "Two children are laughing in the grass .",
+      "image_xy": [
+        0.7409365773200989,
+        -0.0623675100505352
+      ],
+      "caption_xy": [
+        0.5456851124763489,
+        -0.1483781635761261
+      ],
+      "cosine": 0.4820707142353058
+    },
+    {
+      "image": "3686924335_3c51e8834a.jpg",
+      "caption": "Leaping dog sprayed by off screen person with hose .",
+      "image_xy": [
+        -0.0170588418841362,
+        0.23526644706726074
+      ],
+      "caption_xy": [
+        -0.21320711076259613,
+        0.10485426336526871
+      ],
+      "cosine": 0.07827617228031158
+    },
+    {
+      "image": "3457045393_2bbbb4e941.jpg",
+      "caption": "A laughing woman holding a little girl .",
+      "image_xy": [
+        0.4236285984516144,
+        -0.3377867341041565
+      ],
+      "caption_xy": [
+        0.39714375138282776,
+        -0.43520107865333557
+      ],
+      "cosine": 0.4391312599182129
+    },
+    {
+      "image": "1387785218_cee67735f5.jpg",
+      "caption": "A little girl pushing a baby doll stroller",
+      "image_xy": [
+        0.27368414402008057,
+        0.2143665850162506
+      ],
+      "caption_xy": [
+        0.5024904608726501,
+        -0.212080717086792
+      ],
+      "cosine": 0.3144596219062805
+    },
+    {
+      "image": "1317292658_ba29330a0b.jpg",
+      "caption": "A boy in bathing trunks is standing under a water shower .",
+      "image_xy": [
+        0.0669093206524849,
+        0.07815752178430557
+      ],
+      "caption_xy": [
+        0.11748166382312775,
+        0.033129218965768814
+      ],
+      "cosine": 0.603273332118988
+    },
+    {
+      "image": "3422458549_f3f3878dbf.jpg",
+      "caption": "A tennis player in an orange outfit hits a ball .",
+      "image_xy": [
+        -0.12056618928909302,
+        0.09992052614688873
+      ],
+      "caption_xy": [
+        -0.2078237682580948,
+        0.06447232514619827
+      ],
+      "cosine": 0.6407867670059204
+    },
+    {
+      "image": "3333921867_6cc7d7c73d.jpg",
+      "caption": "Three dogs run through a soggy field .",
+      "image_xy": [
+        -0.23633621633052826,
+        -0.34109359979629517
+      ],
+      "caption_xy": [
+        -0.22810189425945282,
+        -0.27549490332603455
+      ],
+      "cosine": 0.19981130957603455
+    },
+    {
+      "image": "2602258549_7401a3cdae.jpg",
+      "caption": "A couple in a restaurant are holding hands .",
+      "image_xy": [
+        -0.06054801866412163,
+        -0.19391046464443207
+      ],
+      "caption_xy": [
+        0.039111774414777756,
+        -0.20370501279830933
+      ],
+      "cosine": 0.1912330985069275
+    },
+    {
+      "image": "219070971_ae43410b9e.jpg",
+      "caption": "A dirt biker pushes his motorcycle up a rock while another rider watches .",
+      "image_xy": [
+        -0.5616819262504578,
+        -0.08500470966100693
+      ],
+      "caption_xy": [
+        -0.3733779489994049,
+        -0.051773592829704285
+      ],
+      "cosine": 0.6070701479911804
+    },
+    {
+      "image": "3502343542_f9b46688e5.jpg",
+      "caption": "These helmeted people are rock climbing outdoors .",
+      "image_xy": [
+        -0.11107063293457031,
+        0.23531000316143036
+      ],
+      "caption_xy": [
+        0.11019539833068848,
+        0.23012325167655945
+      ],
+      "cosine": 0.49618613719940186
+    },
+    {
+      "image": "3119875880_22f9129a1c.jpg",
+      "caption": "A boy crawls through a rock tunnel with his brother and father behind him .",
+      "image_xy": [
+        0.15172117948532104,
+        0.2750561833381653
+      ],
+      "caption_xy": [
+        0.32388004660606384,
+        0.20807795226573944
+      ],
+      "cosine": 0.4255859851837158
+    },
+    {
+      "image": "3004823335_9b82cbd8a7.jpg",
+      "caption": "A dog in a grassy field , looking up .",
+      "image_xy": [
+        -0.1852351874113083,
+        0.12356210500001907
+      ],
+      "caption_xy": [
+        -0.042545903474092484,
+        -0.08118151873350143
+      ],
+      "cosine": 0.4229488670825958
+    },
+    {
+      "image": "2265096094_8cc34d669c.jpg",
+      "caption": "A person is pulled in a cart by a donkey .",
+      "image_xy": [
+        -0.10280811041593552,
+        -0.1918342262506485
+      ],
+      "caption_xy": [
+        -0.13208356499671936,
+        0.018985256552696228
+      ],
+      "cosine": 0.09684817492961884
+    },
+    {
+      "image": "488408004_a1e26d4886.jpg",
+      "caption": "The young boy is walking wearing a blue jacket , a black sweater and white collared shirt .",
+      "image_xy": [
+        0.13169845938682556,
+        0.2702077627182007
+      ],
+      "caption_xy": [
+        0.40148207545280457,
+        0.27415820956230164
+      ],
+      "cosine": 0.3628863990306854
+    },
+    {
+      "image": "3221036999_3f7b152d8a.jpg",
+      "caption": "A skateboarder becomes airborne at the top of a black and yellow ramp .",
+      "image_xy": [
+        -0.29320475459098816,
+        0.33149948716163635
+      ],
+      "caption_xy": [
+        -0.21155157685279846,
+        0.41370660066604614
+      ],
+      "cosine": 0.4253193736076355
+    },
+    {
+      "image": "2479652566_8f9fac8af5.jpg",
+      "caption": "A young , barefoot girl in red sunglasses plays in a sink .",
+      "image_xy": [
+        0.24504578113555908,
+        0.18548858165740967
+      ],
+      "caption_xy": [
+        0.4530313313007355,
+        -0.29092592000961304
+      ],
+      "cosine": 0.07113458216190338
+    },
+    {
+      "image": "543007912_23fc735b99.jpg",
+      "caption": "Two young twin girls in matching green and orange outfits jump in the air .",
+      "image_xy": [
+        0.5647403597831726,
+        -0.2061789184808731
+      ],
+      "caption_xy": [
+        0.2303554117679596,
+        -0.1599643975496292
+      ],
+      "cosine": 0.19601503014564514
+    },
+    {
+      "image": "2913965136_2d00136697.jpg",
+      "caption": "three boys play soccer .",
+      "image_xy": [
+        0.2778554856777191,
+        0.13175423443317413
+      ],
+      "caption_xy": [
+        0.17246192693710327,
+        -0.08461214601993561
+      ],
+      "cosine": 0.6049943566322327
+    },
+    {
+      "image": "132489044_3be606baf7.jpg",
+      "caption": "A young man in a suit and tie leans against a railing to take a nap on public transit .",
+      "image_xy": [
+        -0.09579650312662125,
+        0.01645517721772194
+      ],
+      "caption_xy": [
+        -0.12588052451610565,
+        0.5360720753669739
+      ],
+      "cosine": 0.2976403832435608
+    },
+    {
+      "image": "2061144717_5b3a1864f0.jpg",
+      "caption": "A man in an ampitheater talking to a boy .",
+      "image_xy": [
+        -0.08100860565900803,
+        0.09936785697937012
+      ],
+      "caption_xy": [
+        0.24154026806354523,
+        0.08798009157180786
+      ],
+      "cosine": 0.0549132376909256
+    },
+    {
+      "image": "3558370311_5734a15890.jpg",
+      "caption": "A person jumping a ramp with three people in the background .",
+      "image_xy": [
+        -0.38523268699645996,
+        0.4596809446811676
+      ],
+      "caption_xy": [
+        -0.24991516768932343,
+        0.35391831398010254
+      ],
+      "cosine": 0.38673603534698486
+    },
+    {
+      "image": "3108197858_441ff38565.jpg",
+      "caption": "A group of children are raising their hands in the air .",
+      "image_xy": [
+        0.47001081705093384,
+        -0.19836145639419556
+      ],
+      "caption_xy": [
+        0.24824877083301544,
+        -0.11691821366548538
+      ],
+      "cosine": 0.455621600151062
+    },
+    {
+      "image": "1389264266_8170bc1c54.jpg",
+      "caption": "Two girls facing each other one has a skull face bag wearing a red and black shirt , the other is wearing a beaded belt .",
+      "image_xy": [
+        0.18386885523796082,
+        -0.27107393741607666
+      ],
+      "caption_xy": [
+        0.0648198053240776,
+        -0.18655377626419067
+      ],
+      "cosine": 0.3069940209388733
+    },
+    {
+      "image": "1998457059_c9ac9a1e1a.jpg",
+      "caption": "People surfboarding and standing in the ocean .",
+      "image_xy": [
+        -0.14521117508411407,
+        -0.12429111450910568
+      ],
+      "caption_xy": [
+        -0.2013319432735443,
+        -0.2598174214363098
+      ],
+      "cosine": 0.3924455940723419
+    },
+    {
+      "image": "2689001252_e0016c89f0.jpg",
+      "caption": "The girl in yellow is laughing at the girl wearing orange whilst being watched by the girl in blue .",
+      "image_xy": [
+        0.41022858023643494,
+        -0.036536600440740585
+      ],
+      "caption_xy": [
+        0.5056506395339966,
+        -0.29987841844558716
+      ],
+      "cosine": 0.17393112182617188
+    },
+    {
+      "image": "3461041826_0e24cdf597.jpg",
+      "caption": "A white dog is splashing in an outdoor stream next to a grassy bank .",
+      "image_xy": [
+        -0.19941399991512299,
+        -0.40270811319351196
+      ],
+      "caption_xy": [
+        -0.08978718519210815,
+        -0.1622522920370102
+      ],
+      "cosine": 0.38133639097213745
+    },
+    {
+      "image": "3630641436_8f9ac5b9b2.jpg",
+      "caption": "Three large dogs are playing in the water at the beach .",
+      "image_xy": [
+        -0.4438525140285492,
+        -0.2927444279193878
+      ],
+      "caption_xy": [
+        -0.2932961881160736,
+        -0.48712286353111267
+      ],
+      "cosine": 0.47816208004951477
+    },
+    {
+      "image": "96420612_feb18fc6c6.jpg",
+      "caption": "A man in red trunks flies through the air with a boogie board .",
+      "image_xy": [
+        -0.18518514931201935,
+        0.49745190143585205
+      ],
+      "caption_xy": [
+        -0.1877731829881668,
+        0.0760427862405777
+      ],
+      "cosine": 0.33237597346305847
+    },
+    {
+      "image": "1772859261_236c09b861.jpg",
+      "caption": "A black and white dog walking in shallow water",
+      "image_xy": [
+        -0.4174022078514099,
+        -0.30890148878097534
+      ],
+      "caption_xy": [
+        -0.43100905418395996,
+        -0.48616352677345276
+      ],
+      "cosine": 0.5573362708091736
+    },
+    {
+      "image": "3437654963_c4fdc17e8b.jpg",
+      "caption": "The bears are facing each other with their mouths wide open .",
+      "image_xy": [
+        -0.19905591011047363,
+        -0.16282708942890167
+      ],
+      "caption_xy": [
+        -0.12461493164300919,
+        -0.14310608804225922
+      ],
+      "cosine": 0.0654812678694725
+    },
+    {
+      "image": "2274992140_bb9e868bb8.jpg",
+      "caption": "two young children playing in front of a couch",
+      "image_xy": [
+        0.611409604549408,
+        -0.16741731762886047
+      ],
+      "caption_xy": [
+        0.5070710778236389,
+        -0.15285001695156097
+      ],
+      "cosine": 0.6309270858764648
+    },
+    {
+      "image": "3053743109_a2d780c0d2.jpg",
+      "caption": "Basketball players participate in a game .",
+      "image_xy": [
+        -0.14339789748191833,
+        0.18058812618255615
+      ],
+      "caption_xy": [
+        -0.27241411805152893,
+        0.051402945071458817
+      ],
+      "cosine": 0.4574452042579651
+    },
+    {
+      "image": "3432550415_e7b77232de.jpg",
+      "caption": "An in-line skater is attempting a trick in a long metal rail behind a large structure .",
+      "image_xy": [
+        0.12268882244825363,
+        0.3253706097602844
+      ],
+      "caption_xy": [
+        -0.10131457448005676,
+        0.5642632246017456
+      ],
+      "cosine": 0.3455503582954407
+    },
+    {
+      "image": "2075321027_c8fcbaf581.jpg",
+      "caption": "Closeup of a man cycling down a road lined with boulders .",
+      "image_xy": [
+        -0.3394637107849121,
+        0.3089755177497864
+      ],
+      "caption_xy": [
+        -0.313325971364975,
+        0.3455207347869873
+      ],
+      "cosine": 0.3379408121109009
+    },
+    {
+      "image": "370713359_7560808550.jpg",
+      "caption": "Crowded Mexican restaurant , empty chair in foreground .",
+      "image_xy": [
+        0.043000228703022,
+        0.0666186735033989
+      ],
+      "caption_xy": [
+        -0.3104502260684967,
+        0.09146503359079361
+      ],
+      "cosine": 0.20486599206924438
+    },
+    {
+      "image": "3497224764_6e17544e0d.jpg",
+      "caption": "The lady is taking notes .",
+      "image_xy": [
+        0.29368406534194946,
+        -0.04893126338720322
+      ],
+      "caption_xy": [
+        0.10845029354095459,
+        -0.1323709934949875
+      ],
+      "cosine": 0.22365951538085938
+    },
+    {
+      "image": "350443876_c9769f5734.jpg",
+      "caption": "A person on a ladder with a baby underneath .",
+      "image_xy": [
+        0.2210637480020523,
+        0.43088823556900024
+      ],
+      "caption_xy": [
+        -0.05260512977838516,
+        0.2835564911365509
+      ],
+      "cosine": 0.28639671206474304
+    },
+    {
+      "image": "3545652636_0746537307.jpg",
+      "caption": "Little boy in red getting ready to kick soccer ball while other boy watches .",
+      "image_xy": [
+        0.1363169252872467,
+        -0.06663583219051361
+      ],
+      "caption_xy": [
+        0.31749701499938965,
+        0.13742563128471375
+      ],
+      "cosine": 0.6412431597709656
+    }
+  ]
+}

@@ -2,16 +2,17 @@
 
 % Compile this file from the project directory (pdfLaTeX, twice).
 % Edit shared course/group information only in metadata.tex.
-% Write in English and replace every blue "To complete" prompt with report text.
-% Images go in Images/ with a dataset or model prefix; tables go in Tables/.
-% Check every number against results/a3/ in the repository before submission.
+% Regenerate tables and figures with python -m scripts.report.a3_report.
 \input{preamble}
 \input{metadata}
 
 \begin{document}
+\input{Tables/numbers}
+\hypersetup{pageanchor=false}
 \input{Sections/1-Title}
 
 \pagenumbering{roman}
+\hypersetup{pageanchor=true}
 \input{Sections/2-Abstract}
 \clearpage
 \tableofcontents
@@ -24,7 +25,9 @@
 \input{Sections/4-Methodology}
 \clearpage
 \input{Sections/5-Implementation-Results}
-\clearpage
+\appendix
+\input{Sections/8-Reproducibility}
+\par\bigskip
 
 \input{Sections/6-AI-Usage}
 \input{Sections/7-References}

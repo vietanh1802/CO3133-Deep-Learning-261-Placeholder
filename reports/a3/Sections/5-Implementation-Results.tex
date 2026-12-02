@@ -1,86 +1,306 @@
 \section{Implementation results}
 \label{sec:results}
 
-\subsection{Training behavior}
-\label{sec:training-behavior}
-\reporttodo{Describe the loss and validation recall curves for each trained
-model: the selected epoch, signs of overfitting or underfitting, and training
-time. Record implementation issues found during training and how they were
-fixed.}
+\subsection{Training behaviour and selected checkpoints}
+\label{sec:training-behaviour}
+All seven extended configurations complete 30 epochs. Training loss decreases
+for each model, but the highest dev recall does not always occur at the last
+epoch (\figref{fig:learning}). The DINOv2--DistilBERT global model selects
+epoch \AthreeGlobalEpoch{}, while the separate patch scorer selects epoch
+\AthreeRerankEpoch{}. The ResNet--DistilBERT model selects epoch 20 and
+DINOv2--LSTM selects epoch 30. This makes dev-based selection preferable to
+using a common final checkpoint.
 
-\reportfigure{Images/a3_learning_curves.png}{Training loss and validation
-recall for each trained model on Flickr8k.}{fig:learning-curves}
+\reportfigure{Images/a3_learning_curves.pdf}{Training contrastive loss and
+mean dev Recall@1 for the four 128-D global models and the patch scorer.
+Dots mark each selected checkpoint. The patch loss uses batches of 16
+and frozen global scores, while global fitting uses batches of 64; their
+absolute loss levels are not directly comparable.}{fig:learning}
 
-\subsection{Quantitative results}
+The ResNet--LSTM loss falls from 3.534 to 0.313 and DINOv2--LSTM from 3.675
+to 0.411. For DINOv2--DistilBERT it falls from 2.087 to 0.541, while mean
+dev R@1 reaches 34.47\% at epoch 28 and finishes at 33.56\%.
+ResNet--DistilBERT peaks at 23.31\% and finishes at 22.13\%.
+Thus lower training loss does not guarantee monotonically better retrieval.
+The logs do not include dev contrastive loss, so they do not support a
+training--validation loss-gap analysis.
+
+Within the same extended run, DINOv2--DistilBERT mean dev R@1 rises from
+32.47\% at epoch 15 to 33.56\% at epoch 30. DINOv2--LSTM rises from
+20.18\% to 25.60\%, whereas ResNet--DistilBERT changes from 22.14\%
+to 22.13\%. Longer fitting therefore helps the LSTM branch more in this
+comparison, but does not improve every final snapshot. The originally
+saved 15-epoch experiment has different resolved settings; we use the
+extended run's own snapshots for this duration comparison instead of
+attributing all cross-run differences to epoch count.
+
+During verification, the CI suite exposed an architectural dependency from
+the configuration package into the data package, plus two retrieval YAML
+files being read by the classification loader. We move command preparation
+into a script-level helper and route retrieval configurations to their own
+loader. After updating to the latest branch, the full local suite passes
+177 tests. These fixes concern module boundaries and validation; they do not
+retrain models or alter the stored performance measurements.
+
+\input{Tables/checkpoint_summary}
+
+\subsection{Quantitative retrieval results}
 \label{sec:quantitative}
-\reporttodo{Report Recall@1, Recall@5, Recall@10 and median rank in both
-directions for every model on the test split, using the checkpoint selected on
-validation. Give parameter counts, training time and inference cost. State the
-number of seeds, or give mean and standard deviation if more seeds are run.
-Make every reported number traceable (Handbook Section 4.2): name the config
-file, split files, checkpoint, log or experiment ID, and the commit or git tag
-that produced it.}
+The main test comparison uses the 30-epoch run and the checkpoint selected
+on dev for each configuration. DINOv2--DistilBERT achieves
+\AthreeGlobalI\% image-to-text and \AthreeGlobalT\% text-to-image R@1,
+compared with 18.90\% and 13.88\% for ResNet--LSTM
+(\tabref{tab:retrieval-results}). The two changes together add 18.10 and
+14.46 percentage points, but change both complete encoder branches.
 
 \input{Tables/retrieval_results}
 
-\subsection{Compute cost}
-\label{sec:compute}
-\reporttodo{Compare parameters, training time, time to encode the test set,
-retrieval latency, and peak memory. Name the hardware and software versions for
-each run. If runs used different hardware, say why their times cannot be
-compared directly.}
+With ResNet fixed, replacing LSTM by DistilBERT adds 8.40 points in
+image-to-text R@1 and 5.88 in text-to-image. With DINOv2 fixed, it adds
+8.80 and 8.64 points. Conversely, changing ResNet to DINOv2 adds
+9.30 and 5.82 points with LSTM, and 9.70 and 8.58 with DistilBERT.
+The ordering is consistent with useful pretrained representations, but the
+language comparison changes both architecture and pretraining. None of
+these gaps isolates the cause to a single design choice.
 
-\input{Tables/compute_cost}
+The patch stage improves the same 128-D global model by
+\AthreeGainI{} and \AthreeGainT{} points, reaching
+\AthreeRerankI\% and \AthreeRerankT\% R@1. Median image-to-text rank remains
+two, while text-to-image median rank improves from four to three.
+The gain corresponds to a net 27 additional correct top-ranked image
+queries and 119 additional correct caption queries. These are net changes
+from aggregate recall, not counts of rescued queries without any losses.
+Individual queries can worsen, as shown below.
 
-\subsection{Qualitative results}
-\label{sec:qualitative}
-\reporttodo{Show test queries with their top-ranked results from each model:
-correct retrievals, difficult but correct cases, and failures. Mark the ground
-truth in each ranking. State the rule used to select the examples so the
-selection is reproducible.}
+At rank ten, the reranker reaches 82.80\% image-to-text and 75.60\%
+text-to-image recall. Its global shortlist contains an official match for
+\AthreeShortI\% and \AthreeShortT\% of queries. The remaining 39 image
+queries and 326 caption queries cannot be rescued by any reordering of the
+top 50. This identifies a limitation of the first stage separately from
+the local scorer.
 
-\reportfigure{Images/a3_retrieval_examples.png}{Test queries with the top
-retrieved results from each model. State the selection rule.}{fig:retrieval-examples}
+\input{Tables/controls}
+The image-only and text-only controls reach 0.10\% R@1 in their supported
+directions. This is expected from a query-independent list: the same first
+candidate cannot be correct for every query. The seeded random reference
+also lies near chance. The learned models therefore exploit cross-modal
+alignment beyond these priors, but this experiment does not compare against
+a strong learned unimodal semantic method.
 
-\subsection{Modality interaction: support and conflict}
-\label{sec:interaction}
-\reporttodo{Show cases where the two modalities support each other (the fused
-model succeeds where a unimodal baseline fails) and cases where they conflict
-(the fused model fails where a unimodal baseline succeeds). Count how often
-each case occurs on the test split and explain likely causes with evidence
-(Handbook Sections 24.1 and 30).}
+\subsection{CLIP as an external pretrained reference}
+Frozen CLIP reaches \AthreeClipI\% image-to-text and \AthreeClipT\%
+text-to-image R@1, with median rank one in both directions
+(\tabref{tab:clip}). It exceeds the local patch model by 31.20 and
+22.94 points, respectively. Its own single-tower controls remain near
+chance, so its performance depends on using the aligned image and language
+spaces together.
 
-\reportfigure{Images/a3_interaction_examples.png}{Test cases where the
-modalities support each other and where they conflict.}{fig:interaction}
+\input{Tables/clip_results}
 
-\subsection{Ablation study}
+CLIP was pretrained with image--text supervision at a scale far beyond
+Flickr8k \cite{clip}. The result supports using such pretraining as a strong
+retrieval reference, but does not show that its fusion operation alone
+causes the advantage. Encoder architecture, training data, objective and
+representation size all differ. Its pretraining data may also overlap the
+benchmark in ways we cannot audit. We neither fine-tune CLIP nor report the
+proposal's simulated CLIP training costs as costs of this zero-shot run.
+
+\subsection{Ablations and representation sensitivity}
 \label{sec:ablation}
-\reporttodo{Report the ablation that removes or changes a modality or a fusion
-component. Compare the retrieval metrics and state whether the hypothesis is
-supported under the decision criterion in \secref{sec:experiments}.}
+Removing the patch scorer returns exactly the selected global model,
+yielding the 2.70- and 2.38-point R@1 decreases discussed above.
+This is the clearest fusion-component ablation: the global weights,
+candidate pools and scoring protocol are unchanged.
+
+Changing the shared width from 128 to 64 reduces projection parameters from
+147,712 to 73,856 and lowers R@1 by 1.10 and 0.88 points. Width 256 doubles
+the projection parameters to 295,424 and improves R@1 by only 0.30 and
+0.28 points (\tabref{tab:ablation}). The small 128-to-256 difference is a
+single-run observation, not evidence of a reliably better configuration.
+The larger local-stage gain also has a much larger runtime cost.
 
 \input{Tables/ablation}
 
+The saved sensitivity analysis samples 128 test images with seed 42 and
+uses their 640 captions. Candidate galleries remain clean and full-sized.
+One intervention shuffles words within each caption. Another zeroes a
+square in normalized image space at either the center or upper-left corner.
+Its side is one quarter of the input's short side, so it covers 6.25\% of
+the input area. A zero normalized pixel corresponds to the channel mean,
+not a black pixel in the raw photograph.
+
+\input{Tables/perturbations}
+
+For DINOv2--DistilBERT, mean caption-query rank rises from 12.88 to 25.66
+after shuffling. Center masking raises mean image-query rank from 6.70
+to 9.07, while corner masking gives 6.84. The model is sensitive to word
+order and central content on this fixed probe. DINOv2--LSTM shows a smaller
+shuffle change, from 26.99 to 33.88; its corner masking slightly improves
+mean rank from 13.35 to 12.66. Thus image perturbations do not uniformly
+hurt every branch or query. Distribution changes and imperfect labels can
+also affect these statistics, so they do not identify the responsible
+object or prove a causal explanation of every error.
+
+\reportfigure{Images/a3_feature_analysis.pdf}{Left: cosine-score distributions
+for all 5,000 test captions against their source image, a seeded random
+other image, and the highest-scoring other image, using the 128-D global
+model. Right: projection-width R@1 comparison with fixed encoders.}{fig:feature-analysis}
+
+For the global model, mean matched similarity is 0.530, compared with
+0.003 for a random negative and 0.602 for the hardest other image.
+The average pair is well separated from a random distractor, yet the
+hardest negatives often remain competitive. This explains why aggregate
+retrieval cannot be inferred from average random-pair separation alone.
+
+\reportfigure{Images/a3_embeddings.pdf}{Separate PCA projections of 128
+image--caption pairs sampled with seed 42. One caption is sampled per image
+and lines connect the paired projections. Each panel fits its own PCA; the
+axes and distance scales are not comparable across models. Two-dimensional
+overlap is descriptive and is not a retrieval metric.}{fig:embeddings}
+
+The CLIP panel separates the image and caption clouds along a dominant
+component despite its much higher full-space retrieval recall. PCA emphasizes
+overall variance, whereas ranking depends on relative similarities between
+candidates for a fixed query. A visible modality gap in a two-dimensional
+projection therefore does not contradict strong retrieval. The full-space
+metrics, rather than apparent overlap in the plot, determine the comparison.
+
+\subsection{Qualitative retrieval and modality interaction}
+\label{sec:qualitative}
+The gallery exports four examples per direction: a top-one hit, an improved
+rank, a worsened rank and a remaining miss. The selector uses the saved
+ranks of the patch model and its global base, chooses rank-change extremes
+for improvement and deterioration, and avoids reusing the same query
+within a direction. These deliberately selected examples illustrate
+behaviour, not the prevalence of semantic error categories.
+
+The dog-in-pool image is a top-one hit. For the caption
+\emph{A dog swims in a pool near a person}, reranking moves the reference
+image from rank two to rank one. Subject, action and scene information
+are compatible across the modalities. In contrast, the outdoor-sale
+photograph improves from rank 48 to 10 in image-to-text retrieval, and the
+caption \emph{A person bending backwards} improves from rank 49 to 10 in
+text-to-image retrieval. Both changes are substantial, yet neither is a
+top-one success; improved rank must not be confused with correct retrieval
+at the requested cutoff.
+
+Local evidence can also conflict with the whole description. For the
+snowboard photograph, the global model places a reference caption at rank
+13, and the patch stage lowers it to 35. Highly ranked captions instead
+describe visually similar airborne sports. For the red-sculpture caption,
+the source image falls from rank 15 to 50. A locally matching colour,
+person or pose can coexist with a wrong overall object or relation. The
+saved outputs do not provide patch attributions, so this is an explanation
+consistent with the rankings rather than a demonstrated localization of
+the error.
+
+The remaining misses show other limits. The street image improves from
+rank eight to six but remains outside the top five. The long dog-and-flowers
+caption stays at rank six, requiring the conjunction of subject, pose and
+background detail. These examples motivate stronger relation-sensitive
+matching and more informative negatives, but those improvements have not
+been tested in the reported runs.
+
+\input{Tables/gallery}
+\FloatBarrier
+
 \subsection{Error analysis}
 \label{sec:errors}
-\reporttodo{Group the errors, for example a near-correct caption ranked above
-the true one, captions shared by several images, confusion between similar dog
-or people scenes, and counting or colour mistakes. For each group give a
-description, its frequency or rate, examples, a hypothesized cause, and an
-improvement idea. Use the 21 own pairs without a CrowdFlower majority yes and
-the expert judgements to separate model errors from metric false negatives.}
+At R@1, the patch model still misses 60.30\% of image queries and
+69.28\% of caption queries. At R@10 these rates fall to 17.20\% and
+24.40\%. The following taxonomy separates possible causes without assigning
+unsupported full-test semantic frequencies.
 
-\subsection{Comparison and discussion}
-\label{sec:discussion}
-\reporttodo{Explain which model is better and by how much, in which direction
-and on which kinds of query the differences appear, and likely causes in data,
-encoders, fusion, loss or training. If the multimodal model does not beat a
-unimodal baseline, explain why with evidence (Handbook Section 29.1). Discuss
-accuracy, speed and parameter trade-offs. Say which conclusions cannot yet be
-drawn. Listing the highest score is not enough.}
+\begin{table}[htbp]
+\centering\small
+\caption{Error groups supported by the saved examples and audit. Semantic
+category prevalence over the whole test set has not been annotated.}
+\label{tab:errors}
+\begin{tabularx}{\linewidth}{YYYY}
+\toprule
+Group & Evidence & Likely cause & Improvement to test\\
+\midrule
+Subject or equipment substitution & Airborne snowboard scene retrieves
+other sports & Similar pose outweighs discriminative object detail &
+Hard negatives contrasting equipment\\
+Scene or relation mismatch & Red-sculpture and outdoor-sale examples &
+A local fragment matches without the full relation & Relation-aware
+scoring or attention\\
+Conjunction of details & Dog-and-flowers caption remains at rank six &
+Global pooling loses a small attribute or location & Better local
+aggregation and attribute-sensitive negatives\\
+Official-label false negative & Shared test captions and expert-accepted
+cross-image pairs & Relevance is limited to the caption's source image &
+Human-judged evaluation as a separate analysis\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The first three categories are qualitative hypotheses. We do not label all
+test queries or claim that one category dominates. The audit's 21 disputed
+source-image captions and 103 unanimously accepted cross-image pairs
+describe the provided judgement subset, not the number of errors made by
+our model. Conflating those quantities would overstate the available
+evidence. Future work should annotate a fixed random error sample and report
+category frequencies, with agreement between annotators.
+
+\subsection{Compute cost and practical trade-offs}
+\label{sec:compute}
+Feature extraction, fitting and ranking are timed separately on one RTX 4090.
+\tabref{tab:feature-cost} covers all three official splits. DINOv2 stores both
+class and patch tokens, explaining its approximately 1.48-GiB cache compared
+with 62.5 MiB for ResNet features. These cache sizes are disk usage, whereas
+the peak values measure allocated CUDA memory, not total device or process
+memory.
+\input{Tables/feature_cost}
+
+The global model fits only 147,712 projection parameters when both encoders
+are frozen. The LSTM branches fit more parameters because they also learn
+the token embedding and recurrent encoder. The patch scorer adds 65,793
+trainable parameters to its frozen base. These are trainable-module counts;
+they exclude frozen encoders and must not be presented as the complete
+deployed model size.
+\input{Tables/compute_cost}
+
+The selected global model ranks both full test directions from cached
+inputs in about 7.58 ms. The patch run adds \AthreeExtraTime{} ms to its
+7.54-ms global pass, giving about 368 ms in total, roughly 49 times the
+cached global-ranking cost. It improves R@1 by \AthreeGainI{} and
+\AthreeGainT{} points, so the small parameter increase carries a substantial
+pairwise scoring cost. These timings exclude raw-image decoding and
+encoder inference, and they are one-run measurements without repeated
+latency trials or throughput claims for an online service.
+
+CLIP's separate log records 5.49 s to encode the full test images and
+captions, and 0.797 s for CPU ranking. The panel ranks on CUDA, so these
+ranking times cannot establish which model is faster. Similarly, the
+proposal's FLOP estimates describe different profiled architectures, not
+end-to-end FLOPs for the present frozen-feature panel. No such full-panel
+FLOP or energy measurement is available.
 
 \subsection{Limitations and conclusion}
 \label{sec:conclusion}
-\reporttodo{List data, method and experimental limits (dataset size and topic
-bias, metric false negatives, number of seeds, compute). Discuss generalization
-and future work. End with a short answer to the research question.}
+The global DINOv2--DistilBERT branch is the strongest 128-D pairing in this
+study. Local patch scoring adds useful information beyond its global score
+and improves aggregate recall, but also harms some queries and substantially
+increases cached-ranking time. Frozen CLIP performs considerably better,
+showing the strength of a representation already aligned by large-scale
+paired pretraining. The comparison does not isolate a fusion mechanism
+from its pretraining and architectural context.
+
+The study uses one dataset and one fitting seed. Flickr8k's subject bias,
+English-only captions, shared wording and possible related-event overlap
+limit generalization. Source-image relevance labels omit some plausible
+matches. The single-modality controls are weak query-independent priors,
+and the gallery is selected to illustrate outcomes rather than estimate
+error frequencies. Repeated inspection of test results also limits any
+claim of an untouched final benchmark.
+
+A stronger follow-up would use dev data for all design decisions, reserve
+a new held-out evaluation, repeat fitting with multiple seeds, and compare
+query-conditioned alternatives under an explicitly approved baseline
+protocol. It should measure full deployed cost, use systematic human error
+annotation, and test relation-sensitive local scoring. The current evidence
+supports an improvement from the learned patch component within this
+pipeline; it does not support claims of general superiority or statistical
+significance.

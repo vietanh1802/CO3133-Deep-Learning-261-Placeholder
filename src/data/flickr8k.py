@@ -39,3 +39,23 @@ def tokenize(caption: str) -> list[str]:
     this keeps "'s" and drops the standalone "." and ",".
     """
     return [token for token in caption.lower().split() if any(c.isalnum() for c in token)]
+
+
+def load_retrieval_splits(
+    root: Path, limit: int | None = None
+) -> dict[str, tuple[list[str], list[list[str]]]]:
+    """Keep each image and its five references together in official list order."""
+    text_root = root / "Flickr8k_text"
+    captions, _ = load_captions(text_root / "Flickr8k.token.txt")
+    splits = {}
+    seen: set[str] = set()
+    for split in ("train", "dev", "test"):
+        images = load_split(text_root / f"Flickr_8k.{split}Images.txt")
+        if not images or len(set(images)) != len(images) or seen.intersection(images):
+            raise ValueError(f"Empty split, duplicate images or split overlap in {split}")
+        references = [captions.get(image, []) for image in images]
+        if any(len(group) != 5 for group in references):
+            raise ValueError(f"Expected five captions per image in {split}")
+        splits[split] = images[:limit], references[:limit]
+        seen.update(images)
+    return splits

@@ -1,0 +1,13 @@
+{
+  "checkpoint": "openai/clip-vit-base-patch32",
+  "checkpoint_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "commit": "0ff483f547548821f14591fc147d700ceba26944",
+  "models": [
+    "clip-zero-shot",
+    "clip-vision-only",
+    "clip-text-only"
+  ],
+  "limit": null,
+  "seed": 42,
+  "dimension": 512
+}

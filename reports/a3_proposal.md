@@ -94,21 +94,23 @@ The human judgments cover test pairs and are used only for error analysis. See t
 
 ## 6. Model and experiment plan
 
-- **Simple baseline:** Rank candidates at random to establish a chance baseline for each direction.
-- **Planned model:** Use Torchvision ResNet-50 (`ResNet50_Weights.IMAGENET1K_V2`) for images and an LSTM encoder for captions. Project both into a shared space and rank candidates by cosine similarity.
-- **Fine-tuning:** Freeze ResNet-50 initially. Train the text encoder and both projections with a bidirectional contrastive loss. Treat captions of the same image as positives. Then fine-tune the final ResNet block at a lower learning rate.
-- **Controlled experiment:**
-  - **Hypothesis:** Fine-tuning the final ResNet block improves retrieval.
-  - **Changed factor:** Keep the final block frozen or fine-tune it from the same checkpoint.
-  - **Fixed factors:** Keep the data, model, batch construction, training budget, and seed fixed.
-  - **Decision criterion:** Compare both runs using the checkpoint and test protocol in Section 5.
+- **Simple baseline:** Use single-modality query-independent controls (image-only ResNet-50 training-mean prior for text-to-image, text-only training word-frequency prior for image-to-text) and a seeded random ranking baseline in both directions.
+- **Planned models:** Compare a 2×2 panel of global dual encoders formed by crossing two frozen pretrained vision encoders—torchvision ResNet-50 (`ResNet50_Weights.IMAGENET1K_V2`, 2,048-D) and DINOv2-S/14 (`facebook/dinov2-small`, 384-D `[CLS]` plus 256 spatial patch tokens)—with two language encoders—a trainable single-layer 128-D LSTM initialized from scratch and frozen DistilBERT (`distilbert/distilbert-base-uncased`, 768-D masked mean pooling). Linear projections map both branches into an L2-normalized shared space (128-D default) and rank candidates by cosine similarity. Add an improved residual patch reranker on top of the selected global DINOv2–DistilBERT model to rescore the top-50 shortlist using local DINOv2 patch tokens, and include frozen zero-shot CLIP (`openai/clip-vit-base-patch32`) as an external multimodal reference.
+- **Pretraining and fine-tuning strategy:** Keep all pretrained backbones (ResNet-50, DINOv2-S/14, and DistilBERT) completely frozen in evaluation mode and cache their extracted features; do not fine-tune backbone weights. Fit only the linear projection heads and the scratch-initialized LSTM with a symmetric bidirectional contrastive loss (InfoNCE, temperature 0.07) using one randomly sampled caption per distinct image in each batch. For the improved model, freeze the selected global DINOv2–DistilBERT checkpoint and train only the lightweight residual patch scorer under the same contrastive loss. Evaluate CLIP zero-shot without Flickr8k fitting.
+- **Controlled experiments:**
+  - **Fusion ablation (patch reranking):**
+    - **Hypothesis:** Adding a local patch-caption residual scorer to the frozen global DINOv2–DistilBERT model improves retrieval over global late fusion alone.
+    - **Changed factor:** Evaluate the selected 128-D global checkpoint with vs. without the residual patch reranker on the top-50 shortlist.
+    - **Fixed factors:** Keep the dataset splits, frozen encoders, base global checkpoint, contrastive loss, optimizer, training budget, and seed (42) fixed.
+    - **Decision criterion:** Compare both runs using the validation selection and test protocol in Section 5, together with extra reranking runtime and cache cost.
+  - **Shared-space width ablation:** Compare 64-D, 128-D, and 256-D projections for DINOv2–DistilBERT under the same frozen features, optimizer, epoch budget, and seed.
 
 ## 7. Compute and reproducibility estimate
 
 - **Hardware:** Record the GPU model, VRAM, and system RAM before training.
 - **Runtime:** Use a pilot to estimate training time per epoch. Time image encoding, text encoding, and ranking separately.
 - **Storage:** Budget about 2.1 GiB for the archives and extracted dataset. Measure feature caches, checkpoints, and logs during the pilot.
-- **Software:** Record and lock the Python, PyTorch, and torchvision versions before training.
+- **Software:** Record and lock the Python, PyTorch, torchvision, and Transformers versions before training.
 - **Seed and checkpoint:** Use seed 42 and the validation rule in Section 5.
 - **Fallback:** Cache image features for the frozen run. If memory limits require smaller batches, use the same batch size and negative sampling procedure for the compared runs.
 
@@ -159,7 +161,7 @@ All numbers and figures come from one run of `scripts/eda/run_flickr8k.py` and a
 
 The models here are the compute assumptions behind §7 and must be checked against the model plan in §6.
 
-All numbers come from `results/a3/compute/estimate.json`, written by `scripts/a3/estimate_compute.py`. The script builds each model with random weights, so it downloads nothing, and measures parameters, forward FLOPs per pair, checkpoint size and, on the GPU, the peak memory and pairs per second of one full training step. Every training step uses a symmetric InfoNCE loss with temperature 0.07 over the image-text similarity matrix, and AdamW at a learning rate of 1e-4.
+All numbers come from `results/a3/compute/estimate.json`, written by `scripts/evaluation/estimate_retrieval_compute.py`. The script builds each model with random weights, so it downloads nothing, and measures parameters, forward FLOPs per pair, checkpoint size and, on the GPU, the peak memory and pairs per second of one full training step. Every training step uses a symmetric InfoNCE loss with temperature 0.07 over the image-text similarity matrix, and AdamW at a learning rate of 1e-4.
 
 ### B.1 VSE baseline with frozen ResNet-50
 

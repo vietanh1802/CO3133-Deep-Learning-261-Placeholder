@@ -1,91 +1,234 @@
 \section{Methodology}
 \label{sec:method}
 
-\subsection{Training and evaluation pipeline}
-\reporttodo{Add a diagram of the form raw paired data, preprocessing, data
-loader, encoders, fusion, loss, optimization, prediction, evaluation (Handbook
-Section 31). Explain each stage in one or two sentences and name the main source
-files.}
+\subsection{Pipeline and implementation}
+\label{sec:pipeline}
+The pipeline first verifies the image--caption alignment and official split
+lists, applies checkpoint-specific preprocessing, and caches frozen encoder
+outputs. Fitting then operates on feature batches rather than repeatedly
+decoding photographs. Each branch projects its representation into a shared
+space, where cosine similarity ranks cross-modal candidates. The improved
+model adds a local patch score to the selected global score
+(\figref{fig:pipeline}).
 
-\reportfigure{Images/a3_pipeline.png}{Training and evaluation pipeline for
-image-text retrieval on Flickr8k.}{fig:pipeline}
+\begin{figure}[htbp]
+\centering
+\input{Images/a3_pipeline}
+\caption{The actual retrieval pipeline. Solid arrows show data flow; dashed
+arrows show optimization or dev-based checkpoint selection. Test ranking
+runs only after choosing each checkpoint. Historical evaluations of more
+than one experiment remain a limitation of the study.}
+\label{fig:pipeline}
+\end{figure}
 
-\subsection{Modality encoders and representations}
-\label{sec:encoders}
-\reporttodo{For each modality, describe the encoder, the representation it
-produces (for example, a pooled embedding of dimension $d$), the pretrained
-weights and library, and which layers are trained. Explain how an image and a
-caption are aligned: every pair comes from the same Flickr8k image and each
-image has five captions.}
+We implement caption/split validation, paired sampling, shared-space heads,
+the LSTM wrapper, symmetric contrastive objective, patch scorer, full-gallery
+ranking, metrics and artifact export. PyTorch supplies layers, automatic
+differentiation and AdamW. Torchvision supplies ResNet-50 and its transforms;
+Transformers supplies DINOv2, DistilBERT, CLIP and their processors.
+Pillow decodes images, and NumPy, Matplotlib and scikit-learn support analysis
+and PCA. The pretrained backbone architectures and weights come from these
+libraries \cite{torchvision,transformers}; they are not newly implemented or pretrained by the group.
 
-\subsection{Unimodal baselines}
-\label{sec:unimodal}
-\reporttodo{Describe the baseline that uses only the image modality and the
-baseline that uses only the text modality (Handbook Section 29.1). State
-exactly how each one produces a ranking for retrieval, which information it
-cannot use, and what its result shows. List the strengths and limits of each
-baseline for this task. Give parameter counts and state which parts were
-written by the group and which come from libraries (name the libraries).}
+\subsection{Retrieval models and fusion architectures}
+\label{sec:models-overview}
+We compare four global dual encoders built from frozen or scratch-trained
+unimodal branches, query-independent single-modality controls, a learned
+residual patch reranker, and a zero-shot CLIP reference.
 
-\subsection{Simple fusion baseline}
-\label{sec:simple-fusion}
-\reporttodo{Describe the simple fusion model: the fusion stage (early,
-intermediate or late), the fusion operation, and how it scores an image-caption
-pair. Explain why it is the simplest reasonable way to combine the two
-modalities, and list its strengths and limits for this task. Give its parameter
-count and state which parts were written by the group and which come from
-libraries.}
+\subsubsection{Modality encoders and representations}
+\label{sec:models}
+ResNet-50 \cite{resnet} is the convolutional image reference. We load
+torchvision's \path{IMAGENET1K_V2} weights, replace the final classification
+layer with the identity, and retain the 2,048-dimensional pooled features.
+DINOv2-S/14 \cite{dinov2} provides a 384-dimensional class-token representation
+and 256 spatial patch tokens for a $224\times224$ image. These two image
+branches differ in architecture, pretraining and representation size; their
+comparison cannot isolate any one of these causes.
 
-\subsection{Improved multimodal model}
-\label{sec:improved}
-\reporttodo{Describe the improved model or fusion design: what changes from the
-simple fusion baseline, why the change should help retrieval, and its pretraining
-and fine-tuning strategy. List its strengths and limits for this task. Give its
-parameter count, the source of each pretrained component, and which parts were
-written by the group.}
+The learned language baseline embeds each token into 128 dimensions and
+processes the sequence with a single 128-unit LSTM. Its word embeddings and
+recurrent weights start from random initialization. We select the hidden
+output at the last non-padding position, giving a 128-dimensional caption
+representation. This branch can learn ordering from Flickr8k but has only
+the training captions from which to learn vocabulary and semantics.
 
+The alternative is frozen \path{distilbert-base-uncased}
+\cite{distilbert}, which supplies contextual 768-dimensional token states.
+For token states $h_\ell$ and attention mask $m_\ell$, its caption
+representation is
+\begin{equation}
+f_t(t)=\frac{\sum_{\ell}m_\ell h_\ell}{\sum_\ell m_\ell}.
+\end{equation}
+The mask excludes padding. The LSTM--DistilBERT comparison changes both
+architecture and access to language pretraining. We consequently interpret
+it as a comparison of complete language branches, not as a controlled test
+of pretraining alone. \tabref{tab:model-summary} lists the representations.
 \input{Tables/model_summary}
 
-\subsection{Loss and evaluation metrics}
+\subsubsection{Single-modality and random controls}
+\label{sec:controls}
+A cross-modal query cannot be matched semantically if one side is removed.
+We therefore define explicit query-independent controls. The image-only
+control ranks candidate test images by similarity to the mean normalized
+ResNet representation of the training images:
+\begin{equation}
+a(x)=\bar f_v(x)^\top
+\left(\frac{1}{N_{\mathrm{train}}}\sum_i\bar f_v(x_i)\right).
+\end{equation}
+Every caption receives this same image ranking. The text-only control ranks
+candidate captions by mean training-token frequency. If $c(w)$ is the
+training count of word $w$, its score is
+$b(t)=|t|^{-1}\sum_{w\in t}c(w)$; every image receives the same caption ranking.
+Neither control is trained with a cross-modal loss. They are defined only
+in the direction whose candidate side they can represent.
+
+We also rank a seeded random image--caption score matrix in both directions.
+The single-modality controls measure what remains after removing the
+cross-modal query signal; they are weak priors, not trained unimodal
+semantic retrievers. Their near-chance performance must not be read as
+evidence that a particular learned fusion method is inherently superior
+to all unimodal learning methods. This task-specific limitation is relevant
+when interpreting the handbook's unimodal comparison.
+
+\subsubsection{Global shared-space baseline}
+\label{sec:global}
+For frozen or learned encoder outputs $f_v(x)$ and $f_t(t)$, two trainable
+linear projections map into a common space of width $d$:
+\begin{equation}
+u(x)=\frac{W_v f_v(x)+b_v}{\|W_v f_v(x)+b_v\|_2},
+\qquad
+v(t)=\frac{W_t f_t(t)+b_t}{\|W_t f_t(t)+b_t\|_2}.
+\end{equation}
+The baseline score is $s_g(x,t)=u(x)^\top v(t)$.
+The two modalities interact at the similarity-score stage, a form of late
+fusion. There is no concatenated input or cross-attention layer.
+We use $d=128$ in the four encoder pairings, with 64- and 256-dimensional
+variants for DINOv2--DistilBERT. The learned projections align separately
+pretrained representations; their coordinate systems are not assumed to
+match before fitting.
+
+The global model is inexpensive to rank once embeddings are available,
+because one matrix product supplies all pair scores. Its limitation is that
+a single vector must represent every object and relation in an image,
+including details that are not emphasized by the frozen encoder.
+
+\subsubsection{Improved model: residual patch reranking}
+\label{sec:patch}
+We freeze the selected 128-D DINOv2--DistilBERT global model. For DINOv2 patch
+features $p_k(x)$, the scorer learns a patch projection, a caption projection
+and a scalar weight $\alpha$:
+\begin{equation}
+q_k(x)=\operatorname{norm}(W_p p_k(x)+b_p),\qquad
+z(t)=\operatorname{norm}(W_c v(t)+b_c),
+\end{equation}
+\begin{equation}
+s_r(x,t)=s_g(x,t)+\alpha\max_k q_k(x)^\top z(t).
+\end{equation}
+The scalar starts at 0.1 and is learned without a sign constraint. Its fitted
+value is not available in the committed summaries, so we do not report one.
+The maximum patch similarity can reward a localized visual cue that is
+diluted by global pooling, but can also favour a matching fragment that
+contradicts the complete caption.
+
+The scorer trains on paired batches with the same contrastive objective.
+At inference, it sorts only the first 50 candidates of the global ranking;
+all later positions stay unchanged. Its shortlist is selected separately for
+each direction. Thus the improved model combines local and global evidence
+at the score level, and cannot recover a relevant candidate outside the
+initial shortlist. Removing the scorer gives an exact fusion-component
+ablation with the same selected global checkpoint.
+
+\subsubsection{Frozen CLIP reference}
+\label{sec:clip}
+We additionally evaluate \texttt{openai/clip-vit-base-patch32}
+\cite{clip} without Flickr8k fitting. Its image and text towers already share
+a space learned from large-scale paired pretraining. We normalize their
+512-dimensional outputs and rank by cosine similarity. This supplies a
+strong reference for the task, not a matched-budget ablation of the local
+model. Its image and text towers, training data and joint objective differ
+from the separately pretrained encoders. We cannot verify overlap between
+its original web pretraining corpus and Flickr8k.
+
+CLIP single-tower controls rank candidates by similarity to the mean
+training embedding of the same modality and ignore the query. They use
+training statistics only. The full CLIP model itself does not use Flickr8k
+training images to fit weights or choose a checkpoint.
+
+\subsection{Training and evaluation protocol}
+\label{sec:protocol}
+
+\subsubsection{Objective and evaluation metrics}
 \label{sec:metrics}
-\reporttodo{Define the per-modality losses, if any, and the overall training
-loss, for example a symmetric contrastive loss over a batch of $B$ pairs with
-temperature $\tau$. Define Recall@$K$ for $K\in\{1,5,10\}$ and the median rank
-for both directions. State that image-to-text retrieval counts a hit when any of
-the image's five captions is in the top $K$, and that each caption has exactly
-one correct image. Name the validation metric used for checkpoint selection.}
+A batch contains one caption for each of $B$ distinct images. With score
+matrix $S_{ij}=s(x_i,t_j)$ and temperature $\tau=0.07$, we minimize
+\begin{equation}
+\mathcal L=\frac{1}{2}\left[
+-\frac1B\sum_{i=1}^{B}\log
+\frac{\exp(S_{ii}/\tau)}{\sum_{j=1}^{B}\exp(S_{ij}/\tau)}
+-\frac1B\sum_{j=1}^{B}\log
+\frac{\exp(S_{jj}/\tau)}{\sum_{i=1}^{B}\exp(S_{ij}/\tau)}
+\right].
+\end{equation}
+There are no additional per-modality classification losses. The same
+objective fits the global model with $S=s_g$ and the patch scorer with
+$S=s_r$. Sampling distinct images avoids treating two captions of the same
+image as negatives within a batch. It does not eliminate false negatives
+from different photographs that share a plausible description.
 
-\subsection{Missing-modality handling}
-\label{sec:missing}
-\reporttodo{State that every Flickr8k image has five captions and every caption
-has its image, so no sample lacks a modality. Say whether any model is tested
-with one modality removed, and how.}
+Every test image ranks all 5,000 test captions. Its rank is the earliest
+position occupied by any of its five reference captions. Every test caption
+ranks all 1,000 test images, with its source image as the official target.
+For one-based ranks $r_q$ over $Q$ queries,
+\begin{equation}
+R@K=\frac{1}{Q}\sum_{q=1}^{Q}\mathbf{1}[r_q\le K],
+\qquad
+\mathrm{MedR}=\operatorname{median}_q(r_q).
+\end{equation}
+We report $K\in\{1,5,10\}$ and median rank, with deterministic stable ordering
+for tied scores. Higher recall and lower median rank are better. These
+metrics use the original relevance definition; human judgements do not
+alter the targets. Shortlist recall at 50 is an upper bound on reranking
+Recall@1 for the fixed global stage.
 
-\subsection{Data loading and training loop}
-\label{sec:loop}
-\reporttodo{Describe how the data loader builds a batch of image-caption pairs:
-how one of the five captions is chosen for each image, how images and captions
-stay aligned, and how padding is applied. Describe one training step: encoding
-both modalities, fusion, the loss over the batch (for example, with the other
-pairs in the batch as negatives), and the optimizer update. Describe how
-validation encodes all images and captions once and ranks them. Name the source
-files.}
-
-\subsection{Training configuration}
+\subsubsection{Fitting and checkpoint selection}
 \label{sec:training}
-\reporttodo{Fill Table~\ref{tab:training-setup} from the configs in
-\codepath{configs/} and the saved launch configs. Explain how hyperparameters
-were chosen. Note any difference between a config file and the reported run.}
-
+The extended run uses AdamW at learning rate 0.001, its default weight decay
+0.01, seed 42 and 30 epochs. There is no learning-rate scheduler or added
+dropout. The LSTM is trainable; pretrained image encoders and DistilBERT stay
+in evaluation mode. The patch stage freezes the entire selected global
+model and updates only its scorer. Arithmetic uses float32 without
+automatic mixed precision; cached DINOv2 patch tokens are stored in float16
+and converted to float32 for patch scoring.
 \input{Tables/training_setup}
+
+Global models use batches of 64 pairs and the scorer uses 16. At each epoch,
+we evaluate both retrieval directions on the complete dev pools and retain
+the checkpoint with the highest mean dev Recall@1. A tie retains the earlier
+checkpoint. Although the code supports plateau stopping, the extended
+configuration sets its minimum epoch count equal to the 30-epoch budget,
+so every configuration completes all 30 epochs. Snapshots at epochs
+15, 20 and 30 support a within-run duration comparison.
+
+All measured fitting runs use an NVIDIA GeForce RTX 4090, Python 3.11.11,
+PyTorch \path{2.14.0+cu126}, torchvision \path{0.29.0+cu126} and Transformers 4.57.6,
+as recorded in the run artifacts. Validation selects checkpoints rather
+than the final epoch. Only one training seed is available, so we neither
+estimate between-seed variance nor treat small score differences as
+statistically significant.
 
 \subsection{Experimental design}
 \label{sec:experiments}
-\reporttodo{For each experiment, state the hypothesis, the changed factor, the
-fixed factors, the metrics, and the decision criterion (Handbook Section 30).
-The comparisons are the two unimodal baselines against the simple fusion
-baseline, the simple fusion baseline against the improved model, and at least
-one ablation that removes or changes a modality or a fusion component. Define in
-advance what counts as a meaningful difference given the number of seeds.}
-
+\tabref{tab:experiment-design} states the changed and fixed factors, expected
+effects and measurement rules. The exact global-checkpoint comparison
+isolates the added patch stage. Width comparisons hold the encoders,
+optimizer, seed and budget fixed, while changes of encoder family compare
+complete representations. Input interventions are sensitivity analyses
+without refitting, not replacement training experiments.
 \input{Tables/experiment_design}
+
+The recorded configurations and measurements permit these comparisons, but
+do not establish that every hypothesis or decision threshold was specified
+before experimentation. We do not infer statistical significance from a
+single seed. We also distinguish the original 15-epoch experiment from the
+30-epoch extension rather than treating the two as independent seed repeats.

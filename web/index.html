@@ -20,14 +20,15 @@
 <section class="home-hero" aria-labelledby="project-title">
   <div><p class="eyebrow">CO3133 · Semester 261 · Group Placeholder</p>
   <h1 id="project-title">Deep Learning<br>Course Project</h1>
-  <p class="hero-description">This site documents the course project of Group Placeholder for CO3133. Assignment 1 studies image classification on MNIST, Fashion-MNIST and CIFAR-10, Assignment 2 studies semantic segmentation of underwater images on SUIM, and Assignment 3 covers multimodal learning. Each assignment page reports the problem and data, the methods, the experimental setup, the results and an error analysis, with links to the code, reports and checkpoints.</p>
+  <p class="hero-description">This site documents the course project of Group Placeholder for CO3133. Assignment 1 studies image classification on MNIST, Fashion-MNIST and CIFAR-10, Assignment 2 studies semantic segmentation of underwater images on SUIM, and Assignment 3 studies bidirectional image–text retrieval on Flickr8k. Each assignment page reports the problem and data, the methods, the experimental setup, the results and an error analysis, with links to the code, reports and checkpoints.</p>
   <div class="hero-actions"><a class="button" href="#assignments">View assignments <span aria-hidden="true">↓</span></a><a class="text-link" href="https://github.com/vietanh1802/CO3133-Deep-Learning-261-Placeholder">Source code on GitHub ↗</a></div>
   </div>
   <div class="hero-study dataset-study" aria-label="Project datasets">
-    <div class="figure-label"><span>DATASETS</span><span>Assignments 1 and 2</span></div>
+    <div class="figure-label"><span>DATASETS</span><span>Assignments 1–3</span></div>
     <dl class="dataset-list">
       <div><dt>Fashion-MNIST</dt><dd>Clothing images, 10 classes <span>A1 · Classification</span></dd></div>
       <div><dt>SUIM</dt><dd>Underwater images, 8 classes <span>A2 · Segmentation</span></dd></div>
+      <div><dt>Flickr8k</dt><dd>8,000 images, 5 captions each <span>A3 · Image–text retrieval</span></dd></div>
     </dl>
   </div>
 </section>
@@ -40,7 +41,7 @@
   <div class="project-grid">
     <a class="project-card featured" href="assignment1.html"><div class="project-number">01 <span>Classification</span></div><h3>Image<br>classification</h3><p>Compares linear, MLP, CNN, GRU, LSTM and Transformer classifiers. Fashion-MNIST is the main dataset; MNIST was used during development and CIFAR-10 extends the comparison to colour images.</p><div class="card-bottom"><span>Assignment 1 · 40%</span><span>View assignment ↗</span></div></a>
     <a class="project-card" href="assignment2.html"><div class="project-number">02 <span>Segmentation</span></div><h3>Semantic segmentation<br>of underwater images</h3><p>Assigns one of eight classes to every pixel of SUIM images. A U-Net trained from scratch is compared with a pretrained DeepLabV3, followed by a controlled experiment on the loss function.</p><div class="card-bottom"><span>Assignment 2 · 30%</span><span>View assignment ↗</span></div></a>
-    <a class="project-card" href="assignment3.html"><div class="project-number">03 <span>Multimodal learning</span></div><h3>Multimodal<br>learning</h3><p>Topic, dataset and methods are to be fixed in the Assignment 3 dataset proposal.</p><div class="card-bottom"><span>Assignment 3 · 30%</span><span>Assignment outline ↗</span></div></a>
+    <a class="project-card" href="assignment3.html"><div class="project-number">03 <span>Multimodal learning</span></div><h3>Image–text<br>retrieval</h3><p>Compare global encoders and patch reranking on Flickr8k.</p><div class="card-bottom"><span>Assignment 3 · 30%</span><span>Read the experiment ↗</span></div></a>
   </div>
 </section>
 <section id="deliverables" class="project-section" aria-labelledby="deliverables-title">
@@ -65,11 +66,15 @@
       <li><a href="https://github.com/vietanh1802/CO3133-Deep-Learning-261-Placeholder/blob/a2-m3-final/README.md#segmentation">Segmentation reproduction instructions</a></li>
       <li><a href="data/AI_USAGE.md">Assignment 2 AI disclosure</a></li>
     </ul></article>
-    <article class="deliverable-card"><p class="eyebrow">Assignment 3 · Multimodal learning</p><h3>Project planning</h3><ul class="links">
-      <li><a href="assignment3.html">Assignment outline</a></li>
-      <li><a href="assignment3.html#proposal">Dataset proposal planning</a></li>
-      <li><a href="assignment3.html#links">Deliverable status</a></li>
-    </ul><p class="material-status">Final materials and the Assignment 3 AI usage disclosure will be added when the assignment is completed.</p></article>
+    <article class="deliverable-card"><p class="eyebrow">Assignment 3 · Multimodal learning</p><h3>Flickr8k retrieval</h3><ul class="links">
+      <li><a href="assignment3.html">Assignment page and test results</a></li>
+      <li><a href="downloads/a3/Placeholder_A3_Report.pdf">Final report (PDF)</a></li>
+      <li><a href="assignment3.html#dataset">Dataset and exploratory analysis</a></li>
+      <li><a href="assignment3.html#ablation">Ablations, feature probes and PCA</a></li>
+      <li><a href="assignment3.html#error-analysis">Retrieval gallery and error analysis</a></li>
+      <li><a href="assignment3.html#links">Reproduction instructions and JSON artifacts</a></li>
+      <li><a href="data/AI_USAGE.md#assignment-3">Assignment 3 AI disclosure</a></li>
+    </ul><p class="material-status">Presentation slides, YouTube video, and final AI usage entries are pending.</p></article>
   </div>
   <p class="landing-source"><a href="https://github.com/vietanh1802/CO3133-Deep-Learning-261-Placeholder">Source code ↗</a> · <a href="https://github.com/vietanh1802/CO3133-Deep-Learning-261-Placeholder/blob/main/README.md">Installation and reproduction instructions</a></p>
 </section>
@@ -88,7 +93,7 @@
   <div class="table-scroll"><table><thead><tr><th scope="col">Assignment</th><th scope="col">Recorded tools and uses</th><th scope="col">Disclosure</th></tr></thead><tbody>
     <tr><td>Assignment 1</td><td>Codex/GPT and Claude: scaffolding, pipeline integration, EDA, model checks, tests, report text, slides, video narration, and website preparation.</td><td><a href="assignment1.html#ai-usage">Detailed entries and verification</a></td></tr>
     <tr><td>Assignment 2</td><td>Codex and Claude Opus 5.5 (Claude Code): concept explanations, reference code and code review, DeepLabV3 implementation and tests, segmentation metrics and evaluation, extended SUIM EDA, the controlled study and its figures, configuration checks, the one-time test evaluation, and report and page revisions.</td><td><a href="data/AI_USAGE.md">Detailed entries and verification</a></td></tr>
-    <tr><td>Assignment 3</td><td>No AI-use entries recorded yet. This section will be updated as work is documented.</td><td><a href="assignment3.html">Project status</a></td></tr>
+    <tr><td>Assignment 3</td><td>AI assistance with the proposal compute analysis and website draft.</td><td><a href="data/AI_USAGE.md#assignment-3">Assignment 3 AI-use record</a></td></tr>
   </tbody></table></div>
   <p><a class="button" href="data/AI_USAGE.md" download>Download complete AI usage log</a></p>
   <p class="material-status">The log records the tool/model, user, development stage, purpose, affected work, representative prompts, and verification. Recorded checks and pending student review are identified in the entries.</p>
