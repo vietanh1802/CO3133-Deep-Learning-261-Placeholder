@@ -20,12 +20,12 @@
 </div></header><main id="main" class="report-shell a3-report">
 <aside class="contents">
   <p class="eyebrow">In this report</p>
-  <nav aria-label="Report contents"><a href="#problem">Overview</a><a href="#dataset">Dataset and evaluation</a><a href="#methodology">Methodology</a><a href="#results">Main results</a><a href="#ablation">Ablations and feature analysis</a><a href="#error-analysis">Retrieval gallery and errors</a><a href="#compute-cost">Compute cost</a><a href="#limitations">Conclusion and reproducibility</a></nav>
+  <nav aria-label="Report contents"><a href="#problem">Overview</a><a href="#dataset">Dataset and evaluation</a><a href="#methodology">Methodology</a><a href="#results">Main results</a><a href="#ablation">Ablations and feature analysis</a><a href="#error-analysis">Retrieval gallery and errors</a><a href="#compute-cost">Compute cost</a><a href="#limitations">Conclusion and reproducibility</a><a href="#deliverables">Report, slides and video</a><a href="#members">Group members</a></nav>
   <a class="contents-repo" href="https://github.com/vietanh1802/CO3133-Deep-Learning-261-Placeholder">View repository</a>
 </aside>
 <article>
 <header class="article-header">
-  <p class="eyebrow">CO3133 · Assignment 3</p>
+  <p class="eyebrow">CO3133 · Assignment 3 · Instructor: Le Thanh Sach · Group Placeholder</p>
   <h1>Image–text retrieval on Flickr8k</h1>
   <p class="article-subtitle">We compare image and text encoders under a shared contrastive objective, then test whether local image patches improve the resulting rankings.</p>
 </header>
@@ -80,6 +80,9 @@
     <p>The judgements also show a weakness of the retrieval metric, which accepts only the captions written for an image. Three experts all gave the top score to 103 of 5,664 captions written for another image. In addition, 7 test captions are identical for two or more images. Recall@K can count these plausible matches as misses.</p>
     <h3>Ranking protocol</h3>
     <p>Each of the 1,000 test images ranks all 5,000 captions. Any of its five reference captions counts as a hit, and the earliest determines the rank. Each of the 5,000 test captions ranks all 1,000 images and has one official target. Recall@K is the fraction of queries with an official match among the first K results. Median rank (MedR) uses one-based ranks and measures the position of a typical first match.</p>
+    <div class="gallery">
+      <figure><a href="images/a3/m3/flickr8k_example_batch.png"><img src="images/a3/m3/flickr8k_example_batch.png" width="2840" height="1240" alt="Four preprocessed Flickr8k training images paired with one sampled caption each" loading="lazy"></a><figcaption>First four pairs of a training batch reconstructed with the implemented sampler (seed 42), after ResNet-50 resize/crop and reversed normalization for display. <a href="images/a3/m3/flickr8k_example_batch.pdf">Vector PDF</a>.</figcaption></figure>
+    </div>
   </section>
 
 
@@ -118,6 +121,14 @@
   <figure class="a3-chart"><figcaption>Test Recall@1 by model. Both directions use a 0–40% scale.</figcaption><div class="a3-legend"><span class="a3-series a3-series-0">Image → text</span><span class="a3-series a3-series-1">Text → image</span></div><div class="a3-chart-row"><span>ResNet-50 + LSTM</span><div><div class="a3-bar"><span class="a3-fill a3-series-0" style="width:47.250%" aria-hidden="true"></span><span aria-label="Image → text">18.90%</span></div><div class="a3-bar"><span class="a3-fill a3-series-1" style="width:34.700%" aria-hidden="true"></span><span aria-label="Text → image">13.88%</span></div></div></div><div class="a3-chart-row"><span>ResNet-50 + DistilBERT</span><div><div class="a3-bar"><span class="a3-fill a3-series-0" style="width:68.250%" aria-hidden="true"></span><span aria-label="Image → text">27.30%</span></div><div class="a3-bar"><span class="a3-fill a3-series-1" style="width:49.400%" aria-hidden="true"></span><span aria-label="Text → image">19.76%</span></div></div></div><div class="a3-chart-row"><span>DINOv2-S/14 + LSTM</span><div><div class="a3-bar"><span class="a3-fill a3-series-0" style="width:70.500%" aria-hidden="true"></span><span aria-label="Image → text">28.20%</span></div><div class="a3-bar"><span class="a3-fill a3-series-1" style="width:49.250%" aria-hidden="true"></span><span aria-label="Text → image">19.70%</span></div></div></div><div class="a3-chart-row"><span>DINOv2-S/14 + DistilBERT</span><div><div class="a3-bar"><span class="a3-fill a3-series-0" style="width:92.500%" aria-hidden="true"></span><span aria-label="Image → text">37.00%</span></div><div class="a3-bar"><span class="a3-fill a3-series-1" style="width:70.850%" aria-hidden="true"></span><span aria-label="Text → image">28.34%</span></div></div></div><div class="a3-chart-row"><span>DINOv2-S/14 + DistilBERT + patch reranker</span><div><div class="a3-bar"><span class="a3-fill a3-series-0" style="width:99.250%" aria-hidden="true"></span><span aria-label="Image → text">39.70%</span></div><div class="a3-bar"><span class="a3-fill a3-series-1" style="width:76.800%" aria-hidden="true"></span><span aria-label="Text → image">30.72%</span></div></div></div></figure>
   <p>With DistilBERT held fixed, replacing ResNet-50 with DINOv2-S/14 raises Recall@1 by 9.70 percentage points for images and 8.58 for captions. With DINOv2-S/14 held fixed, replacing the LSTM branch with DistilBERT raises Recall@1 by 8.80 and 8.64 points. The weakest learned pairing still reaches 18.90% and 13.88%, well above the query-independent controls.</p>
   <p>Patch reranking adds 2.70 and 2.38 points to the same global model. It also brings the median text-to-image rank from four to three. The global shortlist already contains a reference for 96.10% of image queries and 93.48% of caption queries. Those rates describe the opportunity for reranking within the first 50 candidates.</p>
+  <div class="gallery">
+    <figure><a href="images/a3/m3/a3_learning_curves.png"><img src="images/a3/m3/a3_learning_curves.png" width="2840" height="2520" alt="Training contrastive loss and validation mean Recall at 1 across 30 epochs for the four 128-D global models and the patch reranker" loading="lazy"></a><figcaption>Training contrastive loss and validation mean Recall@1 over 30 epochs, with dots marking each dev-selected checkpoint. <a href="images/a3/m3/a3_learning_curves.pdf">Vector PDF</a>.</figcaption></figure>
+  </div>
+  <h3>Frozen CLIP external reference</h3>
+  <p>We also evaluate frozen <code>openai/clip-vit-base-patch32</code> without Flickr8k fitting as an external multimodal reference. Because CLIP was pretrained on large-scale paired web data with different towers, objective, and width (512-D), it is reported separately rather than as a matched-budget ablation of the local models.</p>
+  <div class="table-scroll a3-table" tabindex="0" role="region" aria-label="Frozen CLIP zero-shot and single-tower control results on the official Flickr8k test split."><table><caption>Frozen CLIP zero-shot and single-tower control results on the official Flickr8k test split.</caption><thead><tr><td></td><th scope="colgroup" colspan="4">Image → text</th><th scope="colgroup" colspan="4">Text → image</th></tr><tr><th scope="col">Model</th><th scope="col">R@1</th><th scope="col">R@5</th><th scope="col">R@10</th><th scope="col">MedR</th><th scope="col">R@1</th><th scope="col">R@5</th><th scope="col">R@10</th><th scope="col">MedR</th></tr></thead><tbody><tr><th scope="row">CLIP vision-only prior</th><td>–</td><td>–</td><td>–</td><td>–</td><td>0.10</td><td>0.50</td><td>1.00</td><td>500.5</td></tr>
+<tr><th scope="row">CLIP text-only prior</th><td>0.10</td><td>0.50</td><td>1.00</td><td>808</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">CLIP ViT-B/32 (zero-shot)</th><td>70.90</td><td>91.90</td><td>95.70</td><td>1</td><td>53.66</td><td>80.72</td><td>88.86</td><td>1</td></tr></tbody></table></div>
 </section>
 
 <section id="ablation">
@@ -136,6 +147,13 @@
 <tr><th scope="row">Caption word order</th><td>Mean text → image rank</td><td>Clean 12.88 · Shuffled 25.66</td></tr>
 <tr><th scope="row">Image occlusion</th><td>Mean image → text rank</td><td>Clean 6.70 · Center 9.07 · Upper left 6.84</td></tr></tbody></table></div>
   <p>The global model separates reference pairs from random negatives on average. The hardest negative for each caption has a higher mean similarity than the reference, which helps explain why random negatives alone give an incomplete picture of test errors. Word shuffling roughly doubles the mean caption-query rank. Center masking also hurts more than upper-left masking on this sample, although the intervention does not identify the particular objects or relations behind the change.</p>
+  <div class="gallery">
+    <figure><a href="images/a3/m3/a3_feature_analysis.png"><img src="images/a3/m3/a3_feature_analysis.png" width="2840" height="1240" alt="Cosine similarity distributions for matched, random negative, and hardest negative pairs alongside projection-width Recall at 1 comparison" loading="lazy"></a><figcaption>Left: cosine-score distributions across all 5,000 test captions for the 128-D global model. Right: projection-width R@1 comparison with frozen encoders. <a href="images/a3/m3/a3_feature_analysis.pdf">Vector PDF</a>.</figcaption></figure>
+  </div>
+  <h3>Shared-space embedding projections</h3>
+  <div class="gallery">
+    <figure><a href="images/a3/m3/a3_embeddings.png"><img src="images/a3/m3/a3_embeddings.png" width="2840" height="1080" alt="Separate 2D PCA projections of 128 sampled Flickr8k test image-caption pairs across trained models and frozen CLIP" loading="lazy"></a><figcaption>Separate 2D PCA projections of 128 test image–caption pairs sampled with seed 42; lines connect each image to one reference caption. Axes and scales are fit separately per model. <a href="images/a3/m3/a3_embeddings.pdf">Vector PDF</a>.</figcaption></figure>
+  </div>
 </section>
 
 <section id="error-analysis">
@@ -234,7 +252,7 @@
 <tr><th scope="row">DINOv2-S/14 + DistilBERT, 256-D</th><td>295,424</td><td>9.53</td><td>201.1</td><td>7.79</td><td>–</td></tr>
 <tr><th scope="row">DINOv2-S/14 + DistilBERT + patch reranker</th><td>65,793</td><td>78.16</td><td>520.2</td><td>7.54</td><td>360.34</td></tr></tbody></table></div>
   <p>Training totals sum the timed training loops and exclude feature extraction and validation. Peak CUDA allocation during fitting includes validation. Test ranking starts with cached inputs and excludes raw image and caption encoding. On the full test set, the reranker adds about 360 ms to the roughly 7.5 ms global pass. These numbers are single-run measurements, and the elapsed ranking time covers the full gallery in both directions.</p>
-  <p>The proposal profiler estimated 8.17 GFLOPs for one ResNet-50 image forward pass. That figure describes the encoder component under the proposal profiler’s counting rules. The measured tables characterize the actual cached retrieval pipeline, including the separate patch stage.</p>
+  <p>The proposal profiler estimated 8.17 GFLOPs for one ResNet-50 image forward pass. That figure describes the encoder component under the proposal profiler’s counting rules. The measured tables characterize the actual cached retrieval pipeline, including the separate patch stage. In its separate zero-shot run on the same RTX 4090, frozen CLIP took 5.49 s to encode all test images and captions and 0.797 s for CPU ranking.</p>
 </section>
 
 <section id="limitations">
@@ -250,9 +268,19 @@ uv run --locked --extra a3 python -m scripts.training.train_retrieval \
     <li><a href="https://github.com/vietanh1802/CO3133-Deep-Learning-261-Placeholder">Source repository</a> · <a href="https://github.com/vietanh1802/CO3133-Deep-Learning-261-Placeholder/tree/a059c4bab308304320c00f8b8259ffac5d02bfd8">Commit used by the extended run</a></li>
     <li><a href="data/a3/metrics-extended.json">Test metrics</a> · <a href="data/a3/settings-extended.json">Run settings</a> · <a href="data/a3/training-extended.json">Training logs</a></li>
     <li><a href="data/a3/compute-extended.json">Compute measurements</a> · <a href="data/a3/feature-analysis-extended.json">Feature probes</a> · <a href="data/a3/gallery-extended.json">Gallery data</a></li>
+    <li><a href="data/a3/clip-metrics.json">Frozen CLIP metrics</a> · <a href="data/a3/clip-compute.json">Frozen CLIP compute</a></li>
     <li><a href="data/AI_USAGE.md#assignment-3">Assignment 3 AI-use record</a></li>
   </ul>
-  <p class="note">The final report, slides, and presentation video are pending.</p>
+</section>
+
+<section id="deliverables">
+  <h2>Report, slides and presentation</h2>
+  <ul class="links">
+    <li><strong>Final report:</strong> <a href="downloads/a3/Placeholder_A3_Report.pdf">Read PDF</a> · <a href="downloads/a3/Placeholder_A3_Report.pdf" download>Download PDF</a></li>
+    <li><strong>Presentation slides:</strong> Pending</li>
+    <li><strong>YouTube presentation:</strong> Pending</li>
+    <li><strong>AI Usage Disclosure:</strong> <a href="data/AI_USAGE.md#assignment-3">Assignment 3 AI-use record</a> (final entries pending)</li>
+  </ul>
 </section>
 
   <section id="members">

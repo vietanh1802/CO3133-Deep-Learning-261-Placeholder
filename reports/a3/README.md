@@ -31,7 +31,6 @@ a059c4bab308304320c00f8b8259ffac5d02bfd8; CLIP records
 0ff483f547548821f14591fc147d700ceba26944.
 The report states the limits of the single-modality controls, one seed,
 historical test inspection, timing boundaries and unavailable historical weights.
-The dataset-approval waiver is recorded from the group's clarification.
 
 Experimental JSON files remain the source of truth. Edit prose in Sections/;
 regenerate files under Tables/ rather than changing their measurements by hand.

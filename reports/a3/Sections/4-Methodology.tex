@@ -30,7 +30,13 @@ Pillow decodes images, and NumPy, Matplotlib and scikit-learn support analysis
 and PCA. The pretrained backbone architectures and weights come from these
 libraries \cite{torchvision,transformers}; they are not newly implemented or pretrained by the group.
 
-\subsection{Modality encoders and representations}
+\subsection{Retrieval models and fusion architectures}
+\label{sec:models-overview}
+We compare four global dual encoders built from frozen or scratch-trained
+unimodal branches, query-independent single-modality controls, a learned
+residual patch reranker, and a zero-shot CLIP reference.
+
+\subsubsection{Modality encoders and representations}
 \label{sec:models}
 ResNet-50 \cite{resnet} is the convolutional image reference. We load
 torchvision's \path{IMAGENET1K_V2} weights, replace the final classification
@@ -60,7 +66,7 @@ it as a comparison of complete language branches, not as a controlled test
 of pretraining alone. \tabref{tab:model-summary} lists the representations.
 \input{Tables/model_summary}
 
-\subsection{Single-modality and random controls}
+\subsubsection{Single-modality and random controls}
 \label{sec:controls}
 A cross-modal query cannot be matched semantically if one side is removed.
 We therefore define explicit query-independent controls. The image-only
@@ -85,7 +91,7 @@ evidence that a particular learned fusion method is inherently superior
 to all unimodal learning methods. This task-specific limitation is relevant
 when interpreting the handbook's unimodal comparison.
 
-\subsection{Global shared-space baseline}
+\subsubsection{Global shared-space baseline}
 \label{sec:global}
 For frozen or learned encoder outputs $f_v(x)$ and $f_t(t)$, two trainable
 linear projections map into a common space of width $d$:
@@ -107,7 +113,7 @@ because one matrix product supplies all pair scores. Its limitation is that
 a single vector must represent every object and relation in an image,
 including details that are not emphasized by the frozen encoder.
 
-\subsection{Improved model: residual patch reranking}
+\subsubsection{Improved model: residual patch reranking}
 \label{sec:patch}
 We freeze the selected 128-D DINOv2--DistilBERT global model. For DINOv2 patch
 features $p_k(x)$, the scorer learns a patch projection, a caption projection
@@ -133,7 +139,26 @@ at the score level, and cannot recover a relevant candidate outside the
 initial shortlist. Removing the scorer gives an exact fusion-component
 ablation with the same selected global checkpoint.
 
-\subsection{Objective and evaluation protocol}
+\subsubsection{Frozen CLIP reference}
+\label{sec:clip}
+We additionally evaluate \texttt{openai/clip-vit-base-patch32}
+\cite{clip} without Flickr8k fitting. Its image and text towers already share
+a space learned from large-scale paired pretraining. We normalize their
+512-dimensional outputs and rank by cosine similarity. This supplies a
+strong reference for the task, not a matched-budget ablation of the local
+model. Its image and text towers, training data and joint objective differ
+from the separately pretrained encoders. We cannot verify overlap between
+its original web pretraining corpus and Flickr8k.
+
+CLIP single-tower controls rank candidates by similarity to the mean
+training embedding of the same modality and ignore the query. They use
+training statistics only. The full CLIP model itself does not use Flickr8k
+training images to fit weights or choose a checkpoint.
+
+\subsection{Training and evaluation protocol}
+\label{sec:protocol}
+
+\subsubsection{Objective and evaluation metrics}
 \label{sec:metrics}
 A batch contains one caption for each of $B$ distinct images. With score
 matrix $S_{ij}=s(x_i,t_j)$ and temperature $\tau=0.07$, we minimize
@@ -166,7 +191,7 @@ metrics use the original relevance definition; human judgements do not
 alter the targets. Shortlist recall at 50 is an upper bound on reranking
 Recall@1 for the fixed global stage.
 
-\subsection{Fitting and checkpoint selection}
+\subsubsection{Fitting and checkpoint selection}
 \label{sec:training}
 The extended run uses AdamW at learning rate 0.001, its default weight decay
 0.01, seed 42 and 30 epochs. There is no learning-rate scheduler or added
@@ -191,22 +216,6 @@ as recorded in the run artifacts. Validation selects checkpoints rather
 than the final epoch. Only one training seed is available, so we neither
 estimate between-seed variance nor treat small score differences as
 statistically significant.
-
-\subsection{Frozen CLIP reference}
-\label{sec:clip}
-We additionally evaluate \texttt{openai/clip-vit-base-patch32}
-\cite{clip} without Flickr8k fitting. Its image and text towers already share
-a space learned from large-scale paired pretraining. We normalize their
-512-dimensional outputs and rank by cosine similarity. This supplies a
-strong reference for the task, not a matched-budget ablation of the local
-model. Its image and text towers, training data and joint objective differ
-from the separately pretrained encoders. We cannot verify overlap between
-its original web pretraining corpus and Flickr8k.
-
-CLIP single-tower controls rank candidates by similarity to the mean
-training embedding of the same modality and ignore the query. They use
-training statistics only. The full CLIP model itself does not use Flickr8k
-training images to fit weights or choose a checkpoint.
 
 \subsection{Experimental design}
 \label{sec:experiments}

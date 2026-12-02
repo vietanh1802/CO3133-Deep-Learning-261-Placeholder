@@ -1,14 +1,14 @@
 \resizebox{0.96\linewidth}{!}{%
-\begin{tikzpicture}[>=Latex,box/.style={draw,rounded corners=2pt,align=center,minimum height=10mm,text width=37mm,font=\small},flow/.style={->,thick}]
+\begin{tikzpicture}[>=Latex,box/.style={draw,rounded corners=2pt,align=center,minimum height=10mm,text width=39mm,font=\small},flow/.style={->,thick}]
 \node[box,fill=figdata!10] (raw) at (0,0) {Aligned images and captions\\official train/dev/test lists};
-\node[box,fill=figdata!10] (image) at (-4.1,-1.6) {RGB conversion\\resize, crop, normalize};
-\node[box,fill=figdata!10] (text) at (4.1,-1.6) {Tokenization\\padding and masks};
-\node[box,fill=figmodel!10] (vision) at (-4.1,-3.2) {Frozen image encoder\\global and patch features};
-\node[box,fill=figmodel!10] (language) at (4.1,-3.2) {LSTM or frozen DistilBERT\\caption representation};
-\node[box,fill=figmodel!10] (global) at (0,-4.8) {Learned projections\\normalized cosine score};
-\node[box,fill=figtrain!12] (loss) at (-4.1,-6.4) {Paired contrastive loss\\AdamW and dev selection};
-\node[box,fill=figmodel!10] (local) at (4.1,-6.4) {Cached DINOv2 patches\\plus caption projection\\residual score; top 50};
-\node[box,fill=figeval!12] (evaluation) at (0,-8) {Full-gallery ranking\\Recall@1/5/10, median rank};
+\node[box,fill=figdata!10] (image) at (-4.35,-1.8) {RGB conversion\\resize, crop, normalize};
+\node[box,fill=figdata!10] (text) at (4.35,-1.8) {Tokenization\\padding and masks};
+\node[box,fill=figmodel!10] (vision) at (-4.35,-3.6) {Frozen image encoder\\global and patch features};
+\node[box,fill=figmodel!10] (language) at (4.35,-3.6) {LSTM or frozen DistilBERT\\caption representation};
+\node[box,fill=figmodel!10] (global) at (0,-5.4) {Learned projections\\normalized cosine score};
+\node[box,fill=figtrain!12] (loss) at (-4.35,-7.2) {Paired contrastive loss\\AdamW and dev selection};
+\node[box,fill=figmodel!10] (local) at (4.35,-7.2) {Cached \mbox{DINOv2} patches\\plus caption projection\\residual score; top 50};
+\node[box,fill=figeval!12] (evaluation) at (0,-9.0) {Full-gallery ranking\\Recall@1/5/10, median rank};
 \draw[flow] (raw) -- (image);
 \draw[flow] (raw) -- (text);
 \draw[flow] (image) -- (vision);
@@ -19,5 +19,5 @@
 \draw[flow] (global) -- (local);
 \draw[flow] (global) -- (evaluation);
 \draw[flow] (local) -- (evaluation);
-\draw[flow,dashed,figtrain] (loss.west) to[out=180,in=180] (global.west);
+\draw[flow,dashed,figtrain,rounded corners=6pt] (loss.north) |- (global.west);
 \end{tikzpicture}}%
