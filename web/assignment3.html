@@ -33,11 +33,7 @@
 <section id="problem">
   <h2>Overview</h2>
   <p>Given a photograph, the system ranks captions that might describe it. Given a caption, it ranks photographs that might depict it. Both directions require the system to link a visual scene to its description, and the useful cues vary by query. An object can distinguish one image from another, while harder cases depend on a pose, a relation between people, or a small detail in the background.</p>
-  <div class="a3-headline" aria-label="Best observed test Recall at 1">
-    <div><strong>39.7%</strong><span>Image → text R@1</span></div>
-    <div><strong>30.72%</strong><span>Text → image R@1</span></div>
-  </div>
-  <p>The patch reranker achieved both headline results. Its 128-dimensional global model reached 37.00% and 28.34%, respectively. The fixed encoder panel shows where most of the improvement comes from, while the gallery shows individual queries that move in either direction after reranking.</p>
+  <p>The patch reranker achieved 39.70% image-to-text and 30.72% text-to-image Recall@1. The 128-dimensional global model reached 37.00% and 28.34%, respectively. The fixed encoder panel shows where most of the improvement comes from, while the gallery shows individual queries that move in either direction after reranking.</p>
 </section>
 
   <section id="dataset">
@@ -116,8 +112,8 @@
 <tr><th scope="row">ResNet-50 + LSTM</th><td>18.90</td><td>44.10</td><td>56.90</td><td>8</td><td>13.88</td><td>37.52</td><td>50.70</td><td>10</td></tr>
 <tr><th scope="row">ResNet-50 + DistilBERT</th><td>27.30</td><td>53.10</td><td>67.80</td><td>5</td><td>19.76</td><td>46.14</td><td>59.68</td><td>6</td></tr>
 <tr><th scope="row">DINOv2-S/14 + LSTM</th><td>28.20</td><td>60.30</td><td>73.40</td><td>3</td><td>19.70</td><td>48.58</td><td>62.84</td><td>6</td></tr>
-<tr><th scope="row">DINOv2-S/14 + DistilBERT</th><td>37.00</td><td>69.20</td><td>80.00</td><td>2</td><td>28.34</td><td>60.16</td><td>73.20</td><td>4</td></tr>
-<tr><th scope="row">DINOv2-S/14 + DistilBERT + patch reranker</th><td>39.70</td><td>72.90</td><td>82.80</td><td>2</td><td>30.72</td><td>63.42</td><td>75.60</td><td>3</td></tr></tbody></table></div>
+<tr><th scope="row">DINOv2-S/14 + DistilBERT</th><td>37.00</td><td>69.20</td><td>80.00</td><td><strong>2</strong></td><td>28.34</td><td>60.16</td><td>73.20</td><td>4</td></tr>
+<tr><th scope="row">DINOv2-S/14 + DistilBERT + patch reranker</th><td><strong>39.70</strong></td><td><strong>72.90</strong></td><td><strong>82.80</strong></td><td><strong>2</strong></td><td><strong>30.72</strong></td><td><strong>63.42</strong></td><td><strong>75.60</strong></td><td><strong>3</strong></td></tr></tbody></table></div>
   <figure class="a3-chart"><figcaption>Test Recall@1 by model. Both directions use a 0–40% scale.</figcaption><div class="a3-legend"><span class="a3-series a3-series-0">Image → text</span><span class="a3-series a3-series-1">Text → image</span></div><div class="a3-chart-row"><span>ResNet-50 + LSTM</span><div><div class="a3-bar"><span class="a3-fill a3-series-0" style="width:47.250%" aria-hidden="true"></span><span aria-label="Image → text">18.90%</span></div><div class="a3-bar"><span class="a3-fill a3-series-1" style="width:34.700%" aria-hidden="true"></span><span aria-label="Text → image">13.88%</span></div></div></div><div class="a3-chart-row"><span>ResNet-50 + DistilBERT</span><div><div class="a3-bar"><span class="a3-fill a3-series-0" style="width:68.250%" aria-hidden="true"></span><span aria-label="Image → text">27.30%</span></div><div class="a3-bar"><span class="a3-fill a3-series-1" style="width:49.400%" aria-hidden="true"></span><span aria-label="Text → image">19.76%</span></div></div></div><div class="a3-chart-row"><span>DINOv2-S/14 + LSTM</span><div><div class="a3-bar"><span class="a3-fill a3-series-0" style="width:70.500%" aria-hidden="true"></span><span aria-label="Image → text">28.20%</span></div><div class="a3-bar"><span class="a3-fill a3-series-1" style="width:49.250%" aria-hidden="true"></span><span aria-label="Text → image">19.70%</span></div></div></div><div class="a3-chart-row"><span>DINOv2-S/14 + DistilBERT</span><div><div class="a3-bar"><span class="a3-fill a3-series-0" style="width:92.500%" aria-hidden="true"></span><span aria-label="Image → text">37.00%</span></div><div class="a3-bar"><span class="a3-fill a3-series-1" style="width:70.850%" aria-hidden="true"></span><span aria-label="Text → image">28.34%</span></div></div></div><div class="a3-chart-row"><span>DINOv2-S/14 + DistilBERT + patch reranker</span><div><div class="a3-bar"><span class="a3-fill a3-series-0" style="width:99.250%" aria-hidden="true"></span><span aria-label="Image → text">39.70%</span></div><div class="a3-bar"><span class="a3-fill a3-series-1" style="width:76.800%" aria-hidden="true"></span><span aria-label="Text → image">30.72%</span></div></div></div></figure>
   <p>With DistilBERT held fixed, replacing ResNet-50 with DINOv2-S/14 raises Recall@1 by 9.70 percentage points for images and 8.58 for captions. With DINOv2-S/14 held fixed, replacing the LSTM branch with DistilBERT raises Recall@1 by 8.80 and 8.64 points. The weakest learned pairing still reaches 18.90% and 13.88%, well above the query-independent controls.</p>
   <p>Patch reranking adds 2.70 and 2.38 points to the same global model. It also brings the median text-to-image rank from four to three. The global shortlist already contains a reference for 96.10% of image queries and 93.48% of caption queries. Those rates describe the opportunity for reranking within the first 50 candidates.</p>
@@ -126,15 +122,16 @@
   </div>
   <h3>Frozen CLIP external reference</h3>
   <p>We also evaluate frozen <code>openai/clip-vit-base-patch32</code> without Flickr8k fitting as an external multimodal reference. Because CLIP was pretrained on large-scale paired web data with different towers, objective, and width (512-D), it is reported separately rather than as a matched-budget ablation of the local models.</p>
-  <div class="table-scroll a3-table" tabindex="0" role="region" aria-label="Frozen CLIP zero-shot and single-tower control results on the official Flickr8k test split."><table><caption>Frozen CLIP zero-shot and single-tower control results on the official Flickr8k test split.</caption><thead><tr><td></td><th scope="colgroup" colspan="4">Image → text</th><th scope="colgroup" colspan="4">Text → image</th></tr><tr><th scope="col">Model</th><th scope="col">R@1</th><th scope="col">R@5</th><th scope="col">R@10</th><th scope="col">MedR</th><th scope="col">R@1</th><th scope="col">R@5</th><th scope="col">R@10</th><th scope="col">MedR</th></tr></thead><tbody><tr><th scope="row">CLIP vision-only prior</th><td>–</td><td>–</td><td>–</td><td>–</td><td>0.10</td><td>0.50</td><td>1.00</td><td>500.5</td></tr>
+  <div class="table-scroll a3-table" tabindex="0" role="region" aria-label="Best Flickr8k-trained model and frozen CLIP on the official test split."><table><caption>Best Flickr8k-trained model and frozen CLIP on the official test split.</caption><thead><tr><td></td><th scope="colgroup" colspan="4">Image → text</th><th scope="colgroup" colspan="4">Text → image</th></tr><tr><th scope="col">Model</th><th scope="col">R@1</th><th scope="col">R@5</th><th scope="col">R@10</th><th scope="col">MedR</th><th scope="col">R@1</th><th scope="col">R@5</th><th scope="col">R@10</th><th scope="col">MedR</th></tr></thead><tbody><tr><th scope="row">CLIP vision-only prior</th><td>–</td><td>–</td><td>–</td><td>–</td><td>0.10</td><td>0.50</td><td>1.00</td><td>500.5</td></tr>
 <tr><th scope="row">CLIP text-only prior</th><td>0.10</td><td>0.50</td><td>1.00</td><td>808</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">DINOv2-S/14 + DistilBERT + patch reranker</th><td>39.70</td><td>72.90</td><td>82.80</td><td>2</td><td>30.72</td><td>63.42</td><td>75.60</td><td>3</td></tr>
 <tr><th scope="row">CLIP ViT-B/32 (zero-shot)</th><td>70.90</td><td>91.90</td><td>95.70</td><td>1</td><td>53.66</td><td>80.72</td><td>88.86</td><td>1</td></tr></tbody></table></div>
 </section>
 
 <section id="ablation">
   <h2>Ablations and feature analysis</h2>
   <h3>Projection width</h3>
-  <div class="table-scroll a3-table" tabindex="0" role="region" aria-label="Embedding width with both encoders frozen. Metrics come from the dev-selected checkpoint at each width."><table><caption>Embedding width with both encoders frozen. Metrics come from the dev-selected checkpoint at each width.</caption><thead><tr><th scope="col">Width</th><th scope="col">Image → text R@1</th><th scope="col">Text → image R@1</th><th scope="col">Image → text R@10</th><th scope="col">Text → image R@10</th><th scope="col">Trainable parameters</th></tr></thead><tbody><tr><th scope="row">64 dimensions</th><td>35.90%</td><td>27.46%</td><td>78.50%</td><td>71.98%</td><td>73,856</td></tr>
+  <div class="a3-table a3-width-table" role="region" aria-label="Embedding width with both encoders frozen. Dev-selected checkpoints. I2T = image to text. T2I = text to image."><table><caption>Embedding width with both encoders frozen. Dev-selected checkpoints. I2T = image to text. T2I = text to image.</caption><thead><tr><th scope="col">Width</th><th scope="col">I2T<br>R@1</th><th scope="col">T2I<br>R@1</th><th scope="col">I2T<br>R@10</th><th scope="col">T2I<br>R@10</th><th scope="col">Trainable<br>params</th></tr></thead><tbody><tr><th scope="row">64 dimensions</th><td>35.90%</td><td>27.46%</td><td>78.50%</td><td>71.98%</td><td>73,856</td></tr>
 <tr><th scope="row">128 dimensions</th><td>37.00%</td><td>28.34%</td><td>80.00%</td><td>73.20%</td><td>147,712</td></tr>
 <tr><th scope="row">256 dimensions</th><td>37.30%</td><td>28.62%</td><td>80.40%</td><td>73.32%</td><td>295,424</td></tr></tbody></table></div>
   <p>Doubling the width from 128 to 256 adds 0.30 points in image-to-text Recall@1 and 0.28 in text-to-image Recall@1. The 64-D version removes half the projection parameters and trails the 128-D model by 1.10 and 0.88 points. The width sweep uses one seed, so the small 128-to-256 differences describe this run and do not establish a repeatable advantage.</p>
@@ -158,89 +155,185 @@
 
 <section id="error-analysis">
   <h2>Retrieval gallery and errors</h2>
-  <p>Each direction has four examples drawn from the saved test rankings. Expand a case to compare the first five predictions from the global model and the patch reranker. The reference rank records the first official match even when it falls outside the displayed five. These cases illustrate behavior and do not estimate the frequency of each error type.</p>
-  <h3>Image → text</h3>
-<details class="a3-case" open>
-  <summary>Pool scene <span>Rank-one hit · Reference rank 1 → 1</span></summary>
+  <p>Each direction has four examples drawn from the saved test rankings. Use the arrows to browse the examples in each direction. Each example compares the first five predictions from the global model and the patch reranker. The reference rank records the first official match even when it falls outside the displayed five.</p>
+  <h3 id="image-to-text-title">Image → text</h3>
+  <div id="image-to-text-gallery" class="a3-gallery" role="group" aria-labelledby="image-to-text-title">
+    <div class="a3-gallery-controls" hidden>
+      <button type="button" aria-label="Previous image-to-text example">←</button>
+      <span role="status"></span>
+      <button type="button" aria-label="Next image-to-text example">→</button>
+    </div>
+<article class="a3-case">
+  <h4 class="a3-case-title">Pool scene <span>Rank-one hit · Reference rank 1 → 1</span></h4>
   <div class="a3-case-body">
-    <figure class="a3-reference"><img src="images/a3/retrieval/2677656448_6b7e7702af.jpg" alt="Official reference photograph. Caption: a brown and white dog swimming towards some in the pool" loading="lazy" decoding="async"><figcaption>Query photograph</figcaption></figure>
+    <div class="a3-query">
+      <figure class="a3-reference"><img src="images/a3/retrieval/2677656448_6b7e7702af.jpg" alt="Official reference photograph. Caption: a brown and white dog swimming towards some in the pool" loading="lazy" decoding="async"><figcaption>Query photograph</figcaption></figure>
+      <div class="a3-references"><h5>Reference captions</h5><ul><li>a brown and white dog swimming towards some in the pool</li><li>A dog in a swimming pool swims toward sombody we cannot see .</li><li>A dog swims in a pool near a person .</li><li>Small dog is paddling through the water in a pool .</li><li>The small brown and white dog is in the pool .</li></ul></div>
+    </div>
     <p>The top-ranked caption names the dog, the pool, and the nearby person. The pool also appears in captions from other photos, so the subject helps identify the reference.</p>
-    <details class="a3-references"><summary>Five reference captions</summary><ul><li>a brown and white dog swimming towards some in the pool</li><li>A dog in a swimming pool swims toward sombody we cannot see .</li><li>A dog swims in a pool near a person .</li><li>Small dog is paddling through the water in a pool .</li><li>The small brown and white dog is in the pool .</li></ul></details>
     <div class="a3-candidates"><div><h4>Global model</h4><ol><li>A dog swims in a pool near a person .<small>Official match</small></li><li>A dog and a cat are swimming in a swimming pool .<small>Other candidate</small></li><li>A dog is in the paddling pool playing with a ball .<small>Other candidate</small></li><li>Small dog is paddling through the water in a pool .<small>Official match</small></li><li>The small brown and white dog is in the pool .<small>Official match</small></li></ol></div><div><h4>Patch reranker</h4><ol><li>A dog swims in a pool near a person .<small>Official match</small></li><li>Small dog is paddling through the water in a pool .<small>Official match</small></li><li>a dog is making a splash in a blue paddling pool .<small>Other candidate</small></li><li>A dog splashing in a small pool with a small football .<small>Other candidate</small></li><li>A dog is in the paddling pool playing with a ball .<small>Other candidate</small></li></ol></div></div>
   </div>
-</details>
-<details class="a3-case">
-  <summary>Dog in a crowd <span>Improved rank · Reference rank 48 → 10</span></summary>
+</article>
+<article class="a3-case">
+  <h4 class="a3-case-title">Dog in a crowd <span>Improved rank · Reference rank 48 → 10</span></h4>
   <div class="a3-case-body">
-    <figure class="a3-reference"><img src="images/a3/retrieval/1394368714_3bc7c19969.jpg" alt="Official reference photograph. Caption: A dog waits as his owner rummages through a collection of stuff ." loading="lazy" decoding="async"><figcaption>Query photograph</figcaption></figure>
+    <div class="a3-query">
+      <figure class="a3-reference"><img src="images/a3/retrieval/1394368714_3bc7c19969.jpg" alt="Official reference photograph. Caption: A dog waits as his owner rummages through a collection of stuff ." loading="lazy" decoding="async"><figcaption>Query photograph</figcaption></figure>
+      <div class="a3-references"><h5>Reference captions</h5><ul><li>A dog waits as his owner rummages through a collection of stuff .</li><li>A man holding the leash of a pug bends down to look in a bin at an outdoor rummage sale .</li><li>A man with a pug dog bends over to pick something off the sidewalk .</li><li>A man with a pug on a leash bending down to examine merchandise .</li><li>A person holding a small dog on a leash is bending over and looking through items .</li></ul></div>
+    </div>
     <p>Patch reranking moves a reference caption from rank 48 to rank 10. The top result describes children petting a pig, so the shared crowd setting still outranks the subject in the reference.</p>
-    <details class="a3-references"><summary>Five reference captions</summary><ul><li>A dog waits as his owner rummages through a collection of stuff .</li><li>A man holding the leash of a pug bends down to look in a bin at an outdoor rummage sale .</li><li>A man with a pug dog bends over to pick something off the sidewalk .</li><li>A man with a pug on a leash bending down to examine merchandise .</li><li>A person holding a small dog on a leash is bending over and looking through items .</li></ul></details>
     <div class="a3-candidates"><div><h4>Global model</h4><ol><li>A woman in a red shirt is holding a black dog on a brown sofa with a little girl wearing a striped onsie with a pacifier in her mouth .<small>Other candidate</small></li><li>Several children pet a pig while a crowd watches .<small>Other candidate</small></li><li>A small dog jumps by a car to reach a lady &#x27;s face while another dog watches .<small>Other candidate</small></li><li>A woman dressed in green is playing with her tan dog .<small>Other candidate</small></li><li>People are gathered around watching children with a pig .<small>Other candidate</small></li></ol></div><div><h4>Patch reranker</h4><ol><li>Several children pet a pig while a crowd watches .<small>Other candidate</small></li><li>A group of dogs , chickens and a turkey stand by a bucket .<small>Other candidate</small></li><li>Some chicken , dogs , and a turkey are trying to get some food out of a white bucket .<small>Other candidate</small></li><li>two men huddle around a dog .<small>Other candidate</small></li><li>Puppies , chickens and a turkey examining bucket contents on dirt .<small>Other candidate</small></li></ol></div></div>
   </div>
-</details>
-<details class="a3-case">
-  <summary>Snowboard or skateboard <span>Worsened rank · Reference rank 13 → 35</span></summary>
+</article>
+<article class="a3-case">
+  <h4 class="a3-case-title">Snowboard or skateboard <span>Worsened rank · Reference rank 13 → 35</span></h4>
   <div class="a3-case-body">
-    <figure class="a3-reference"><img src="images/a3/retrieval/3119076670_64b5340530.jpg" alt="Official reference photograph. Caption: A snowboarder flies in the air ." loading="lazy" decoding="async"><figcaption>Query photograph</figcaption></figure>
+    <div class="a3-query">
+      <figure class="a3-reference"><img src="images/a3/retrieval/3119076670_64b5340530.jpg" alt="Official reference photograph. Caption: A snowboarder flies in the air ." loading="lazy" decoding="async"><figcaption>Query photograph</figcaption></figure>
+      <div class="a3-references"><h5>Reference captions</h5><ul><li>A snowboarder flies in the air .</li><li>A snowboarder is performing a stunt in mostly dark .</li><li>Snowboarder in the air performing a stunt .</li><li>There is a snowboarder doing tricks in a half pipe .</li><li>The snowboarder gets serious air .</li></ul></div>
+    </div>
     <p>The reranker’s top caption describes a skateboarder and a ramp. Both descriptions involve an airborne rider, but they distinguish the equipment. The first snowboard reference falls from rank 13 to rank 35.</p>
-    <details class="a3-references"><summary>Five reference captions</summary><ul><li>A snowboarder flies in the air .</li><li>A snowboarder is performing a stunt in mostly dark .</li><li>Snowboarder in the air performing a stunt .</li><li>There is a snowboarder doing tricks in a half pipe .</li><li>The snowboarder gets serious air .</li></ul></details>
     <div class="a3-candidates"><div><h4>Global model</h4><ol><li>A skateboarder becomes airborne at the top of a black and yellow ramp .<small>Other candidate</small></li><li>A skateboarder is performing a trick in the air .<small>Other candidate</small></li><li>Three people , wearing parachutes , are free-falling together through the sky .<small>Other candidate</small></li><li>A man flies through the air on his skateboard above a white staircase .<small>Other candidate</small></li><li>A man performing a skateboard jump off the top of a ramp .<small>Other candidate</small></li></ol></div><div><h4>Patch reranker</h4><ol><li>A skateboarder becomes airborne at the top of a black and yellow ramp .<small>Other candidate</small></li><li>A man performing a skateboard jump off the top of a ramp .<small>Other candidate</small></li><li>People are in a ride that drops you from a great height .<small>Other candidate</small></li><li>A skateboarder in the air at a big , outdoor ramp .<small>Other candidate</small></li><li>A guy on a bicycle midair above a ramp , doing a trick .<small>Other candidate</small></li></ol></div></div>
   </div>
-</details>
-<details class="a3-case">
-  <summary>Foreground and background <span>Top-five miss · Reference rank 8 → 6</span></summary>
+</article>
+<article class="a3-case">
+  <h4 class="a3-case-title">Foreground and background <span>Top-five miss · Reference rank 8 → 6</span></h4>
   <div class="a3-case-body">
-    <figure class="a3-reference"><img src="images/a3/retrieval/3344233740_c010378da7.jpg" alt="Official reference photograph. Caption: A man is standing on a sidewalk in the background with a blurry image of another man in the foreground ." loading="lazy" decoding="async"><figcaption>Query photograph</figcaption></figure>
+    <div class="a3-query">
+      <figure class="a3-reference"><img src="images/a3/retrieval/3344233740_c010378da7.jpg" alt="Official reference photograph. Caption: A man is standing on a sidewalk in the background with a blurry image of another man in the foreground ." loading="lazy" decoding="async"><figcaption>Query photograph</figcaption></figure>
+      <div class="a3-references"><h5>Reference captions</h5><ul><li>A man is standing on a sidewalk in the background with a blurry image of another man in the foreground .</li><li>A man stands at a busy bus stop .</li><li>a man stands next to a bus .</li><li>People in the city .</li><li>People walking down the street and past an open bus .</li></ul></div>
+    </div>
     <p>The first reference describes a blurry man in the foreground and a second man in the background. The top result mentions two people in a street but omits their positions and the blur. This is a plausible partial description that the benchmark scores as a miss.</p>
-    <details class="a3-references"><summary>Five reference captions</summary><ul><li>A man is standing on a sidewalk in the background with a blurry image of another man in the foreground .</li><li>A man stands at a busy bus stop .</li><li>a man stands next to a bus .</li><li>People in the city .</li><li>People walking down the street and past an open bus .</li></ul></details>
     <div class="a3-candidates"><div><h4>Global model</h4><ol><li>A man and a woman wait to cross a street .<small>Other candidate</small></li><li>Two people stop on an empty city street .<small>Other candidate</small></li><li>Several people waiting outside a train station .<small>Other candidate</small></li><li>A man and a woman walking down a street , carrying luggage .<small>Other candidate</small></li><li>A woman crosses the street near a man , who is on his cellphone .<small>Other candidate</small></li></ol></div><div><h4>Patch reranker</h4><ol><li>Two people stop on an empty city street .<small>Other candidate</small></li><li>A man and a woman wait to cross a street .<small>Other candidate</small></li><li>People standing in front of a subway train .<small>Other candidate</small></li><li>A man in the near distance is pointing to a silver sedan near him .<small>Other candidate</small></li><li>Several people waiting outside a train station .<small>Other candidate</small></li></ol></div></div>
   </div>
-</details>
-<h3>Text → image</h3>
-<details class="a3-case" open>
-  <summary>Dog swimming <span>Rank-one hit · Reference rank 2 → 1</span></summary>
+</article>
+  </div>
+  <h3 id="text-to-image-title">Text → image</h3>
+  <div id="text-to-image-gallery" class="a3-gallery" role="group" aria-labelledby="text-to-image-title">
+    <div class="a3-gallery-controls" hidden>
+      <button type="button" aria-label="Previous text-to-image example">←</button>
+      <span role="status"></span>
+      <button type="button" aria-label="Next text-to-image example">→</button>
+    </div>
+<article class="a3-case">
+  <h4 class="a3-case-title">Dog swimming <span>Rank-one hit · Reference rank 2 → 1</span></h4>
   <div class="a3-case-body">
-    <blockquote>A dog swims in a pool near a person .</blockquote><figure class="a3-reference"><img src="images/a3/retrieval/2677656448_6b7e7702af.jpg" alt="Official reference photograph. Caption: A dog swims in a pool near a person ." loading="lazy" decoding="async"><figcaption>Reference photograph</figcaption></figure>
+    <div class="a3-query">
+      <figure class="a3-reference"><img src="images/a3/retrieval/2677656448_6b7e7702af.jpg" alt="Official reference photograph. Caption: A dog swims in a pool near a person ." loading="lazy" decoding="async"><figcaption>Reference photograph</figcaption></figure>
+      <div><h5>Query caption</h5><blockquote>A dog swims in a pool near a person .</blockquote></div>
+    </div>
     <p>The caption names a dog, a pool, and a nearby person. The reference moves from second to first after patch reranking.</p>
     <details class="a3-references"><summary>Five reference captions</summary><ul><li>a brown and white dog swimming towards some in the pool</li><li>A dog in a swimming pool swims toward sombody we cannot see .</li><li>A dog swims in a pool near a person .</li><li>Small dog is paddling through the water in a pool .</li><li>The small brown and white dog is in the pool .</li></ul></details>
     <div class="a3-candidates"><div><h4>Global model</h4><ol><li><img src="images/a3/retrieval/2599444370_9e40103027.jpg" alt="Retrieved photograph 2599444370_9e40103027.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li><li><img src="images/a3/retrieval/2677656448_6b7e7702af.jpg" alt="Retrieved photograph 2677656448_6b7e7702af.jpg" loading="lazy" decoding="async"><small>Official match</small></li><li><img src="images/a3/retrieval/2607462776_78e639d891.jpg" alt="Retrieved photograph 2607462776_78e639d891.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li><li><img src="images/a3/retrieval/3375991133_87d7c40925.jpg" alt="Retrieved photograph 3375991133_87d7c40925.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li><li><img src="images/a3/retrieval/3498327617_d2e3db3ee3.jpg" alt="Retrieved photograph 3498327617_d2e3db3ee3.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li></ol></div><div><h4>Patch reranker</h4><ol><li><img src="images/a3/retrieval/2677656448_6b7e7702af.jpg" alt="Retrieved photograph 2677656448_6b7e7702af.jpg" loading="lazy" decoding="async"><small>Official match</small></li><li><img src="images/a3/retrieval/2599444370_9e40103027.jpg" alt="Retrieved photograph 2599444370_9e40103027.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li><li><img src="images/a3/retrieval/2918769188_565dd48060.jpg" alt="Retrieved photograph 2918769188_565dd48060.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li><li><img src="images/a3/retrieval/2607462776_78e639d891.jpg" alt="Retrieved photograph 2607462776_78e639d891.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li><li><img src="images/a3/retrieval/3498327617_d2e3db3ee3.jpg" alt="Retrieved photograph 3498327617_d2e3db3ee3.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li></ol></div></div>
   </div>
-</details>
-<details class="a3-case">
-  <summary>A person bending backwards <span>Improved rank · Reference rank 49 → 10</span></summary>
+</article>
+<article class="a3-case">
+  <h4 class="a3-case-title">A person bending backwards <span>Improved rank · Reference rank 49 → 10</span></h4>
   <div class="a3-case-body">
-    <blockquote>A person bending backwards .</blockquote><figure class="a3-reference"><img src="images/a3/retrieval/3185371756_ff4e9fa8a6.jpg" alt="Official reference photograph. Caption: A person bending backwards ." loading="lazy" decoding="async"><figcaption>Reference photograph</figcaption></figure>
+    <div class="a3-query">
+      <figure class="a3-reference"><img src="images/a3/retrieval/3185371756_ff4e9fa8a6.jpg" alt="Official reference photograph. Caption: A person bending backwards ." loading="lazy" decoding="async"><figcaption>Reference photograph</figcaption></figure>
+      <div><h5>Query caption</h5><blockquote>A person bending backwards .</blockquote></div>
+    </div>
     <p>The reference moves from rank 49 to rank 10. The short caption gives a pose and leaves the scene unspecified, so multiple candidate images can plausibly fit.</p>
     <details class="a3-references"><summary>Five reference captions</summary><ul><li>A girl in a purple sweatshirt bends over backwards .</li><li>A girl bending backwards holding her hat .</li><li>A person bending backwards .</li><li>A person in a blue sweatshirt is doing a back bend .</li><li>A woman in blue bends over backwards on the street .</li></ul></details>
     <div class="a3-candidates"><div><h4>Global model</h4><ol><li><img src="images/a3/retrieval/2682382530_f9f8fd1e89.jpg" alt="Retrieved photograph 2682382530_f9f8fd1e89.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li><li><img src="images/a3/retrieval/2192131110_8a40e7c028.jpg" alt="Retrieved photograph 2192131110_8a40e7c028.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li><li><img src="images/a3/retrieval/464251704_b0f0c4c87a.jpg" alt="Retrieved photograph 464251704_b0f0c4c87a.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li><li><img src="images/a3/retrieval/3631986552_944ea208fc.jpg" alt="Retrieved photograph 3631986552_944ea208fc.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li><li><img src="images/a3/retrieval/3085667767_66041b202e.jpg" alt="Retrieved photograph 3085667767_66041b202e.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li></ol></div><div><h4>Patch reranker</h4><ol><li><img src="images/a3/retrieval/2192131110_8a40e7c028.jpg" alt="Retrieved photograph 2192131110_8a40e7c028.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li><li><img src="images/a3/retrieval/464251704_b0f0c4c87a.jpg" alt="Retrieved photograph 464251704_b0f0c4c87a.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li><li><img src="images/a3/retrieval/2806710650_e201acd913.jpg" alt="Retrieved photograph 2806710650_e201acd913.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li><li><img src="images/a3/retrieval/3141293960_74459f0a24.jpg" alt="Retrieved photograph 3141293960_74459f0a24.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li><li><img src="images/a3/retrieval/2682382530_f9f8fd1e89.jpg" alt="Retrieved photograph 2682382530_f9f8fd1e89.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li></ol></div></div>
   </div>
-</details>
-<details class="a3-case">
-  <summary>The red sculpture <span>Worsened rank · Reference rank 15 → 50</span></summary>
+</article>
+<article class="a3-case">
+  <h4 class="a3-case-title">The red sculpture <span>Worsened rank · Reference rank 15 → 50</span></h4>
   <div class="a3-case-body">
-    <blockquote>A man and a woman looking at a red sculpture .</blockquote><figure class="a3-reference"><img src="images/a3/retrieval/434792818_56375e203f.jpg" alt="Official reference photograph. Caption: A man and a woman looking at a red sculpture ." loading="lazy" decoding="async"><figcaption>Reference photograph</figcaption></figure>
+    <div class="a3-query">
+      <figure class="a3-reference"><img src="images/a3/retrieval/434792818_56375e203f.jpg" alt="Official reference photograph. Caption: A man and a woman looking at a red sculpture ." loading="lazy" decoding="async"><figcaption>Reference photograph</figcaption></figure>
+      <div><h5>Query caption</h5><blockquote>A man and a woman looking at a red sculpture .</blockquote></div>
+    </div>
     <p>The reference falls from rank 15 to rank 50. Correct retrieval here depends on the sculpture’s color and on the people’s relation to it. The ranking alone cannot tell us which cue the reranker relied on.</p>
     <details class="a3-references"><summary>Five reference captions</summary><ul><li>A couple looking at a red sculpture</li><li>A man and a woman looking at a red sculpture .</li><li>A man and woman look back at the camera while standing in front of a red art structure .</li><li>A man and woman stand in front of a large red modern statue .</li><li>A man and woman stand near a large red sculpture outdoors .</li></ul></details>
     <div class="a3-candidates"><div><h4>Global model</h4><ol><li><img src="images/a3/retrieval/2167644298_100ca79f54.jpg" alt="Retrieved photograph 2167644298_100ca79f54.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li><li><img src="images/a3/retrieval/2815256108_fc1302117d.jpg" alt="Retrieved photograph 2815256108_fc1302117d.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li><li><img src="images/a3/retrieval/3459156091_c1879ebe28.jpg" alt="Retrieved photograph 3459156091_c1879ebe28.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li><li><img src="images/a3/retrieval/2307118114_c258e3a47e.jpg" alt="Retrieved photograph 2307118114_c258e3a47e.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li><li><img src="images/a3/retrieval/3100251515_c68027cc22.jpg" alt="Retrieved photograph 3100251515_c68027cc22.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li></ol></div><div><h4>Patch reranker</h4><ol><li><img src="images/a3/retrieval/3459156091_c1879ebe28.jpg" alt="Retrieved photograph 3459156091_c1879ebe28.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li><li><img src="images/a3/retrieval/2167644298_100ca79f54.jpg" alt="Retrieved photograph 2167644298_100ca79f54.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li><li><img src="images/a3/retrieval/2815256108_fc1302117d.jpg" alt="Retrieved photograph 2815256108_fc1302117d.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li><li><img src="images/a3/retrieval/3482062809_3b694322c4.jpg" alt="Retrieved photograph 3482062809_3b694322c4.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li><li><img src="images/a3/retrieval/3157847991_463e006a28.jpg" alt="Retrieved photograph 3157847991_463e006a28.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li></ol></div></div>
   </div>
-</details>
-<details class="a3-case">
-  <summary>Dog near flowers <span>Top-five miss · Reference rank 6 → 6</span></summary>
+</article>
+<article class="a3-case">
+  <h4 class="a3-case-title">Dog near flowers <span>Top-five miss · Reference rank 6 → 6</span></h4>
   <div class="a3-case-body">
-    <blockquote>A brown dog with its front paws off the ground on a grassy surface near red and purple flowers .</blockquote><figure class="a3-reference"><img src="images/a3/retrieval/2654514044_a70a6e2c21.jpg" alt="Official reference photograph. Caption: A brown dog with its front paws off the ground on a grassy surface near red and purple flowers ." loading="lazy" decoding="async"><figcaption>Reference photograph</figcaption></figure>
+    <div class="a3-query">
+      <figure class="a3-reference"><img src="images/a3/retrieval/2654514044_a70a6e2c21.jpg" alt="Official reference photograph. Caption: A brown dog with its front paws off the ground on a grassy surface near red and purple flowers ." loading="lazy" decoding="async"><figcaption>Reference photograph</figcaption></figure>
+      <div><h5>Query caption</h5><blockquote>A brown dog with its front paws off the ground on a grassy surface near red and purple flowers .</blockquote></div>
+    </div>
     <p>The reference stays at rank 6. The caption asks for a conjunction of subject, pose, and background detail, so identifying a dog or a grassy scene on its own is insufficient.</p>
     <details class="a3-references"><summary>Five reference captions</summary><ul><li>A brown dog running</li><li>A brown dog running over grass .</li><li>A brown dog with its front paws off the ground on a grassy surface near red and purple flowers .</li><li>A dog runs across a grassy lawn near some flowers .</li><li>A yellow dog is playing in a grassy area near flowers .</li></ul></details>
     <div class="a3-candidates"><div><h4>Global model</h4><ol><li><img src="images/a3/retrieval/494792770_2c5f767ac0.jpg" alt="Retrieved photograph 494792770_2c5f767ac0.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li><li><img src="images/a3/retrieval/2496370758_a3fbc49837.jpg" alt="Retrieved photograph 2496370758_a3fbc49837.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li><li><img src="images/a3/retrieval/2534502836_7a75305655.jpg" alt="Retrieved photograph 2534502836_7a75305655.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li><li><img src="images/a3/retrieval/2280525192_81911f2b00.jpg" alt="Retrieved photograph 2280525192_81911f2b00.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li><li><img src="images/a3/retrieval/2886411666_72d8b12ce4.jpg" alt="Retrieved photograph 2886411666_72d8b12ce4.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li></ol></div><div><h4>Patch reranker</h4><ol><li><img src="images/a3/retrieval/494792770_2c5f767ac0.jpg" alt="Retrieved photograph 494792770_2c5f767ac0.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li><li><img src="images/a3/retrieval/2496370758_a3fbc49837.jpg" alt="Retrieved photograph 2496370758_a3fbc49837.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li><li><img src="images/a3/retrieval/2534502836_7a75305655.jpg" alt="Retrieved photograph 2534502836_7a75305655.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li><li><img src="images/a3/retrieval/3294209955_a1f1e2cc19.jpg" alt="Retrieved photograph 3294209955_a1f1e2cc19.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li><li><img src="images/a3/retrieval/2886411666_72d8b12ce4.jpg" alt="Retrieved photograph 2886411666_72d8b12ce4.jpg" loading="lazy" decoding="async"><small>Other candidate</small></li></ol></div></div>
   </div>
-</details>
-  <h3>When the signals agree or conflict</h3>
-  <p>The pool examples show how a subject and its setting can agree across image and caption. The crowd and airborne-rider examples show the opposite pattern. Candidates can share a setting or pose with the query while contradicting the reference on the animal or equipment. Rank changes under reranking show where local scoring altered the ordering, but the saved outputs do not identify which patch caused a change.</p>
-  <p>Flickr8k ties relevance to the source image. A caption from another image can give a reasonable partial description and still count as a miss. The reference captions and candidate rankings make it possible to distinguish that annotation limitation from clearer semantic errors, such as substituting a skateboard for a snowboard.</p>
+</article>
+  </div>
+  <h3>Error analysis</h3>
+  <p>Each column counts queries whose first official match falls in that rank range. For example, 1,536 means the patch reranker put the correct image first for 1,536 of the 5,000 caption queries (30.72% Recall@1), compared with 1,417 for the global model. For image-to-text, the rank-1 count rose from 370 to 397. The counts beyond rank 50 stayed the same because the reranker only reorders the first 50 candidates.</p>
+  <div class="table-scroll a3-table">
+    <table>
+      <caption>First official match across 1,000 image queries (I2T) and 5,000 caption queries (T2I). Counts are derived from test recall and shortlist coverage.</caption>
+      <thead><tr><th scope="col">Model and direction</th><th scope="col">Rank 1</th><th scope="col">2–5</th><th scope="col">6–10</th><th scope="col">11–50</th><th scope="col">Over 50</th></tr></thead>
+      <tbody>
+          <tr><th scope="row">Global model (I2T)</th><td>370</td><td>322</td><td>108</td><td>161</td><td>39</td></tr>
+          <tr><th scope="row">Patch reranker (I2T)</th><td>397</td><td>332</td><td>99</td><td>133</td><td>39</td></tr>
+          <tr><th scope="row">Global model (T2I)</th><td>1,417</td><td>1,591</td><td>652</td><td>1,014</td><td>326</td></tr>
+          <tr><th scope="row">Patch reranker (T2I)</th><td>1,536</td><td>1,635</td><td>609</td><td>894</td><td>326</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The gallery illustrates why some matches rank poorly. In the crowd scene, both models retrieve captions with a similar setting but the wrong animal. The snowboard example matches the airborne pose while confusing the equipment. In the dog-and-flowers example, a candidate can match the subject or the grassy setting while missing the combination of pose and background the query asks for.</p>
+  <p>Official misses also include plausible descriptions. For example, “Two people stop on an empty city street” captures part of the foreground–background scene, but misses the blur and where each person stands. Flickr8k scores relevance by source image, so that partial match and the snowboard-to-skateboard substitution both count as misses.</p>
 </section>
 
 <section id="compute-cost">
   <h2>Compute cost</h2>
   <p>We measured feature extraction, fitting, and ranking on one NVIDIA GeForce RTX 4090. Feature extraction time and cache size cover the three official splits. The DINOv2 cache includes both global vectors and patches, which explains why its storage requirement is much larger than ResNet-50’s global-only cache.</p>
+  <div class="a3-compute-charts">
+    <figure class="a3-chart a3-series-0"><figcaption>Feature extraction (s)</figcaption>
+      <div class="a3-chart-row"><span>ResNet-50</span><div class="a3-bar"><span class="a3-fill" style="width:68.52%" aria-hidden="true"></span><span>35.85</span></div></div>
+      <div class="a3-chart-row"><span>DINOv2-S/14</span><div class="a3-bar"><span class="a3-fill" style="width:100.00%" aria-hidden="true"></span><span>52.32</span></div></div>
+      <div class="a3-chart-row"><span>DistilBERT</span><div class="a3-bar"><span class="a3-fill" style="width:8.93%" aria-hidden="true"></span><span>4.67</span></div></div>
+    </figure>
+    <figure class="a3-chart a3-series-0"><figcaption>Feature cache on disk (MiB)</figcaption>
+      <div class="a3-chart-row"><span>ResNet-50</span><div class="a3-bar"><span class="a3-fill" style="width:4.13%" aria-hidden="true"></span><span>62.5</span></div></div>
+      <div class="a3-chart-row"><span>DINOv2-S/14</span><div class="a3-bar"><span class="a3-fill" style="width:100.00%" aria-hidden="true"></span><span>1,511.7</span></div></div>
+      <div class="a3-chart-row"><span>DistilBERT</span><div class="a3-bar"><span class="a3-fill" style="width:7.75%" aria-hidden="true"></span><span>117.2</span></div></div>
+    </figure>
+    <figure class="a3-chart a3-series-0"><figcaption>Peak CUDA allocation during extraction (MiB)</figcaption>
+      <div class="a3-chart-row"><span>ResNet-50</span><div class="a3-bar"><span class="a3-fill" style="width:60.46%" aria-hidden="true"></span><span>273.2</span></div></div>
+      <div class="a3-chart-row"><span>DINOv2-S/14</span><div class="a3-bar"><span class="a3-fill" style="width:42.44%" aria-hidden="true"></span><span>191.8</span></div></div>
+      <div class="a3-chart-row"><span>DistilBERT</span><div class="a3-bar"><span class="a3-fill" style="width:100.00%" aria-hidden="true"></span><span>451.9</span></div></div>
+    </figure>
+    <figure class="a3-chart a3-series-0"><figcaption>Training time over 30 epochs (s)</figcaption>
+      <div class="a3-chart-row"><span>ResNet-50 + LSTM</span><div class="a3-bar"><span class="a3-fill" style="width:20.46%" aria-hidden="true"></span><span>15.99</span></div></div>
+      <div class="a3-chart-row"><span>ResNet-50 + DistilBERT</span><div class="a3-bar"><span class="a3-fill" style="width:9.95%" aria-hidden="true"></span><span>7.78</span></div></div>
+      <div class="a3-chart-row"><span>DINOv2-S/14 + LSTM</span><div class="a3-bar"><span class="a3-fill" style="width:18.42%" aria-hidden="true"></span><span>14.40</span></div></div>
+      <div class="a3-chart-row"><span>DINOv2-S/14 + DistilBERT</span><div class="a3-bar"><span class="a3-fill" style="width:11.58%" aria-hidden="true"></span><span>9.05</span></div></div>
+      <div class="a3-chart-row"><span>DINOv2-S/14 + DistilBERT, 64-D</span><div class="a3-bar"><span class="a3-fill" style="width:10.85%" aria-hidden="true"></span><span>8.48</span></div></div>
+      <div class="a3-chart-row"><span>DINOv2-S/14 + DistilBERT, 256-D</span><div class="a3-bar"><span class="a3-fill" style="width:12.19%" aria-hidden="true"></span><span>9.53</span></div></div>
+      <div class="a3-chart-row"><span>Patch reranker</span><div class="a3-bar"><span class="a3-fill" style="width:100.00%" aria-hidden="true"></span><span>78.16</span></div></div>
+    </figure>
+    <figure class="a3-chart a3-series-0"><figcaption>Peak CUDA allocation during training (MiB)</figcaption>
+      <div class="a3-chart-row"><span>ResNet-50 + LSTM</span><div class="a3-bar"><span class="a3-fill" style="width:41.54%" aria-hidden="true"></span><span>216.1</span></div></div>
+      <div class="a3-chart-row"><span>ResNet-50 + DistilBERT</span><div class="a3-bar"><span class="a3-fill" style="width:38.35%" aria-hidden="true"></span><span>199.5</span></div></div>
+      <div class="a3-chart-row"><span>DINOv2-S/14 + LSTM</span><div class="a3-bar"><span class="a3-fill" style="width:40.85%" aria-hidden="true"></span><span>212.5</span></div></div>
+      <div class="a3-chart-row"><span>DINOv2-S/14 + DistilBERT</span><div class="a3-bar"><span class="a3-fill" style="width:37.66%" aria-hidden="true"></span><span>195.9</span></div></div>
+      <div class="a3-chart-row"><span>DINOv2-S/14 + DistilBERT, 64-D</span><div class="a3-bar"><span class="a3-fill" style="width:37.18%" aria-hidden="true"></span><span>193.4</span></div></div>
+      <div class="a3-chart-row"><span>DINOv2-S/14 + DistilBERT, 256-D</span><div class="a3-bar"><span class="a3-fill" style="width:38.66%" aria-hidden="true"></span><span>201.1</span></div></div>
+      <div class="a3-chart-row"><span>Patch reranker</span><div class="a3-bar"><span class="a3-fill" style="width:100.00%" aria-hidden="true"></span><span>520.2</span></div></div>
+    </figure>
+    <figure class="a3-chart a3-series-0"><figcaption>Global ranking (ms)</figcaption>
+      <div class="a3-chart-row"><span>ResNet-50 + LSTM</span><div class="a3-bar"><span class="a3-fill" style="width:100.00%" aria-hidden="true"></span><span>12.65</span></div></div>
+      <div class="a3-chart-row"><span>ResNet-50 + DistilBERT</span><div class="a3-bar"><span class="a3-fill" style="width:70.91%" aria-hidden="true"></span><span>8.97</span></div></div>
+      <div class="a3-chart-row"><span>DINOv2-S/14 + LSTM</span><div class="a3-bar"><span class="a3-fill" style="width:86.72%" aria-hidden="true"></span><span>10.97</span></div></div>
+      <div class="a3-chart-row"><span>DINOv2-S/14 + DistilBERT</span><div class="a3-bar"><span class="a3-fill" style="width:59.92%" aria-hidden="true"></span><span>7.58</span></div></div>
+      <div class="a3-chart-row"><span>DINOv2-S/14 + DistilBERT, 64-D</span><div class="a3-bar"><span class="a3-fill" style="width:59.05%" aria-hidden="true"></span><span>7.47</span></div></div>
+      <div class="a3-chart-row"><span>DINOv2-S/14 + DistilBERT, 256-D</span><div class="a3-bar"><span class="a3-fill" style="width:61.58%" aria-hidden="true"></span><span>7.79</span></div></div>
+      <div class="a3-chart-row"><span>Patch reranker</span><div class="a3-bar"><span class="a3-fill" style="width:59.60%" aria-hidden="true"></span><span>7.54</span></div></div>
+    </figure>
+    <figure class="a3-chart a3-series-0"><figcaption>Patch model ranking stages (ms)</figcaption>
+      <div class="a3-chart-row"><span>Global ranking</span><div class="a3-bar"><span class="a3-fill" style="width:2.09%" aria-hidden="true"></span><span>7.54</span></div></div>
+      <div class="a3-chart-row"><span>Extra reranking</span><div class="a3-bar"><span class="a3-fill" style="width:100%" aria-hidden="true"></span><span>360.34</span></div></div>
+    </figure>
+  </div>
+  <h3>Compute measurements and parameter counts</h3>
   <div class="table-scroll a3-table" tabindex="0" role="region" aria-label="Feature extraction on one GeForce RTX 4090. Totals cover train, dev, and test."><table><caption>Feature extraction on one GeForce RTX 4090. Totals cover train, dev, and test.</caption><thead><tr><th scope="col">Frozen encoder</th><th scope="col">Extraction (s)</th><th scope="col">On-disk cache (MiB)</th><th scope="col">Largest peak CUDA allocation (MiB)</th></tr></thead><tbody><tr><th scope="row">ResNet-50</th><td>35.85</td><td>62.5</td><td>273.2</td></tr>
 <tr><th scope="row">DINOv2-S/14</th><td>52.32</td><td>1,511.7</td><td>191.8</td></tr>
 <tr><th scope="row">DistilBERT</th><td>4.67</td><td>117.2</td><td>451.9</td></tr></tbody></table></div>
@@ -252,7 +345,7 @@
 <tr><th scope="row">DINOv2-S/14 + DistilBERT, 256-D</th><td>295,424</td><td>9.53</td><td>201.1</td><td>7.79</td><td>–</td></tr>
 <tr><th scope="row">DINOv2-S/14 + DistilBERT + patch reranker</th><td>65,793</td><td>78.16</td><td>520.2</td><td>7.54</td><td>360.34</td></tr></tbody></table></div>
   <p>Training totals sum the timed training loops and exclude feature extraction and validation. Peak CUDA allocation during fitting includes validation. Test ranking starts with cached inputs and excludes raw image and caption encoding. On the full test set, the reranker adds about 360 ms to the roughly 7.5 ms global pass. These numbers are single-run measurements, and the elapsed ranking time covers the full gallery in both directions.</p>
-  <p>The proposal profiler estimated 8.17 GFLOPs for one ResNet-50 image forward pass. That figure describes the encoder component under the proposal profiler’s counting rules. The measured tables characterize the actual cached retrieval pipeline, including the separate patch stage. In its separate zero-shot run on the same RTX 4090, frozen CLIP took 5.49 s to encode all test images and captions and 0.797 s for CPU ranking.</p>
+  <p>The proposal profiler estimated 8.17 GFLOPs for one ResNet-50 image forward pass. That figure describes the encoder component under the proposal profiler’s counting rules. The measurements characterize the actual cached retrieval pipeline, including the separate patch stage. In its separate zero-shot run on the same RTX 4090, frozen CLIP took 5.49 s to encode all test images and captions and 0.797 s for CPU ranking.</p>
 </section>
 
 <section id="limitations">
@@ -306,5 +399,26 @@ uv run --locked --extra a3 python -m scripts.training.train_retrieval \
   CO3133 - Deep Learning and Its Applications &middot; Semester 261 &middot; Group Placeholder
 </footer>
 
+<script>
+  for (const gallery of document.querySelectorAll('.a3-gallery')) {
+    const slides = [...gallery.querySelectorAll('.a3-case')];
+    const controls = gallery.querySelector('.a3-gallery-controls');
+    const [previous, next] = controls.querySelectorAll('button');
+    const status = controls.querySelector('[role="status"]');
+    let active = 0;
+
+    function showExample(index) {
+      active = (index + slides.length) % slides.length;
+      slides.forEach((slide, position) => { slide.hidden = position !== active; });
+      const title = slides[active].querySelector('.a3-case-title').firstChild.textContent.trim();
+      status.textContent = `${active + 1} of ${slides.length} · ${title}`;
+    }
+
+    previous.addEventListener('click', () => showExample(active - 1));
+    next.addEventListener('click', () => showExample(active + 1));
+    showExample(0);
+    controls.hidden = false;
+  }
+</script>
 </body>
 </html>

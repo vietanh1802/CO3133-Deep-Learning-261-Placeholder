@@ -13,25 +13,18 @@
 }
 .a3-table td { white-space: nowrap; }
 #ablation .a3-table:last-of-type td { white-space: normal; }
-.a3-headline, .a3-branches, .a3-candidates {
+.a3-branches, .a3-candidates {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .8rem;
 }
-.a3-headline { margin: 1.6rem 0; }
-.a3-headline > div,
 .a3-branches > div,
 .a3-flow-step {
   padding: .85rem 1rem;
   background: var(--surface);
   border: 1px solid var(--border);
 }
-.a3-headline strong {
-  display: block;
-  color: var(--accent);
-  font: 600 clamp(1.45rem, 4vw, 2.3rem)/1.3 var(--font-mono);
-}
-.a3-headline span, .a3-pipeline span { display: block; }
+.a3-pipeline span { display: block; }
 .a3-pipeline, .a3-chart {
   margin: 1.6rem 0;
   padding: 1rem;
@@ -76,14 +69,7 @@
   border-radius: 4px;
   margin: .65rem 0;
 }
-.a3-case > summary { padding: .65rem .9rem; font-weight: 600; }
 .a3-case summary { cursor: pointer; }
-.a3-case > summary span {
-  display: block;
-  color: var(--muted);
-  font-size: .8rem;
-  font-weight: 400;
-}
 .a3-case-body { padding: 0 .9rem 1rem; }
 .a3-case-body blockquote { margin: .5rem 0 1rem; font-size: 1.05rem; }
 .a3-reference { max-width: 20rem; margin: .5rem 0 1rem; }
@@ -100,3 +86,75 @@
   .a3-chart-row { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
   .a3-branches > div, .a3-flow-step { padding: .6rem; font-size: .86rem; }
 }
+
+.a3-gallery-controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  text-align: center;
+}
+.a3-gallery-controls button {
+  flex: 0 0 2.75rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: inherit;
+  background: transparent;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+.a3-gallery-controls button:hover { background: var(--border); }
+.a3-case-title { margin: 0; padding: .75rem .9rem; }
+.a3-case-title span { display: block; color: var(--muted); font-size: .8rem; font-weight: 400; }
+.a3-query, .a3-gallery .a3-candidates {
+  display: grid;
+  gap: 1rem;
+}
+.a3-query { align-items: start; }
+.a3-query .a3-reference { max-width: none; margin: 0; }
+.a3-query img { width: 100%; height: clamp(12rem, 32vw, 18rem); background: var(--border); border-radius: 4px; }
+.a3-query h5 { margin: 0; font-size: .95rem; }
+.a3-query ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+@media (min-width: 640px) {
+  .a3-query, .a3-gallery .a3-candidates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.a3-width-table { margin: 1.2rem 0; }
+.a3-width-table table { width: 100%; table-layout: fixed; }
+.a3-width-table th, .a3-width-table td {
+  min-width: 0;
+  padding: .6rem .25rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.a3-compute-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: .85rem 1.1rem;
+  margin: 1rem 0;
+}
+.a3-compute-charts .a3-chart {
+  min-width: 0;
+  margin: 0;
+  padding: .45rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+}
+.a3-compute-charts figcaption {
+  color: inherit;
+  font-weight: 600;
+  margin-bottom: .35rem;
+}
+.a3-compute-charts .a3-chart-row {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: .4rem;
+  margin-top: .2rem;
+  line-height: 1.25;
+}
+.a3-compute-charts .a3-bar {
+  grid-template-columns: minmax(0, 1fr) 3.4rem;
+}
+.a3-compute-charts .a3-fill { height: .4rem; }
