@@ -1,8 +1,8 @@
 # Assignment 3 report
 
 This report uses the same university style and English research prose as A1/A2.
-It covers problem/data, methodology, implementation results, an evidence appendix
-and references. AI Usage is intentionally blank at the group's request.
+It covers the dataset, methodology, results, and conclusion. The appendix
+records the commands and artifacts needed to reproduce the experiments.
 
 ## Compile
 

@@ -1,21 +1,19 @@
 \section*{Abstract}
 \addcontentsline{toc}{section}{Abstract}
-We study image--text retrieval on Flickr8k, ranking captions for an image and
-images for a caption. The official split provides 6,000 training images,
-1,000 validation images and 1,000 test images, each with five captions. We
-compare four global dual encoders formed by crossing ResNet-50 and DINOv2
-image representations with LSTM and DistilBERT language representations, then
-add a learned patch scorer to the DINOv2--DistilBERT model. The pretrained
-encoders stay frozen, while the projections, LSTM and patch scorer are fitted
-on Flickr8k. With 30 training epochs and one seed, the global
-DINOv2--DistilBERT model reaches \AthreeGlobalI\% image-to-text and
-\AthreeGlobalT\% text-to-image Recall@1. Patch reranking raises these to
-\AthreeRerankI\% and \AthreeRerankT\%, at an additional
-\AthreeExtraTime{} ms for both full test directions from cached inputs.
-Frozen CLIP is a stronger external reference at \AthreeClipI\% and
-\AthreeClipT\%, although its image--text pretraining makes this a different
-comparison. Width ablations, word-order perturbations and image masking
-identify useful signals, while individual queries show that local matching
-can also harm retrieval. The conclusions are limited by one seed, prior
-inspection of test results, and source-image relevance labels that exclude
-some plausible matches.
+We test whether matching captions to local image patches improves retrieval
+after a first pass based on global embeddings. On Flickr8k, we compare four
+dual encoders that pair ResNet-50 or DINOv2 with an LSTM or DistilBERT. We
+freeze the pretrained encoders and fit the projections, LSTM, and patch
+scorer on the training split. The patch scorer reranks the top 50 candidates
+from the DINOv2 and DistilBERT model.
+
+On the official test split, reranking raises Recall@1 from
+\AthreeGlobalI\% to \AthreeRerankI\% for image-to-text retrieval and
+from \AthreeGlobalT\% to \AthreeRerankT\% for text-to-image retrieval.
+It adds \AthreeExtraTime{} ms to rank all test queries in both directions
+from cached features on one RTX 4090. Some individual matches rank lower
+after reranking. Frozen CLIP, evaluated as an external reference with
+large-scale paired pretraining, reaches \AthreeClipI\% and \AthreeClipT\%
+in the same two directions. The gains come from a single training seed
+and a test set inspected during development. Recall counts matches by
+source image, so some plausible matches count as misses.

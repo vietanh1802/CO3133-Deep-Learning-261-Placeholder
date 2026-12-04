@@ -171,7 +171,8 @@ The gallery exports four examples per direction: a top-one hit, an improved
 rank, a worsened rank and a remaining miss. The selector uses the saved
 ranks of the patch model and its global base, chooses rank-change extremes
 for improvement and deterioration, and avoids reusing the same query
-within a direction. These deliberately selected examples illustrate
+within a direction. Figures~\ref{fig:gallery-image-to-text} and
+\ref{fig:gallery-text-to-image} group the four queries in each direction. These examples illustrate
 behaviour, not the prevalence of semantic error categories.
 
 The dog-in-pool image is a top-one hit. For the caption
@@ -206,88 +207,68 @@ been tested in the reported runs.
 
 \subsection{Error analysis}
 \label{sec:errors}
-At R@1, the patch model still misses 60.30\% of image queries and
-69.28\% of caption queries. At R@10 these rates fall to 17.20\% and
-24.40\%. The following taxonomy separates possible causes without assigning
-unsupported full-test semantic frequencies.
+Patch reranking puts an official match first for 397 of 1,000 image queries
+(39.70\%), up from 370 with the global model. For caption queries, the count
+rises from 1,417 to 1,536 of 5,000 (30.72\%). These are net gains of 27 and
+119 first-place matches. Among queries that still miss at rank one, the
+first match lands at ranks 2--10 for 431 image queries and 2,244 caption
+queries. The first match falls outside the 50-candidate shortlist for 39
+image queries and 326 caption queries. Those counts stay fixed because the
+patch scorer reorders only the shortlist (\figref{fig:error-ranks}).
 
-\begin{table}[htbp]
-\centering\small
-\caption{Error groups supported by the saved examples and audit. Semantic
-category prevalence over the whole test set has not been annotated.}
-\label{tab:errors}
-\begin{tabularx}{\linewidth}{YYYY}
-\toprule
-Group & Evidence & Likely cause & Improvement to test\\
-\midrule
-Subject or equipment substitution & Airborne snowboard scene retrieves
-other sports & Similar pose outweighs discriminative object detail &
-Hard negatives contrasting equipment\\
-Scene or relation mismatch & Red-sculpture and outdoor-sale examples &
-A local fragment matches without the full relation & Relation-aware
-scoring or attention\\
-Conjunction of details & Dog-and-flowers caption remains at rank six &
-Global pooling loses a small attribute or location & Better local
-aggregation and attribute-sensitive negatives\\
-Official-label false negative & Shared test captions and expert-accepted
-cross-image pairs & Relevance is limited to the caption's source image &
-Human-judged evaluation as a separate analysis\\
-\bottomrule
-\end{tabularx}
-\end{table}
+\begin{figure}[htbp]
+\centering
+\input{Images/a3_error_ranks}
+\caption{First official match on the Flickr8k test set. Each bar represents
+all 1,000 image queries or all 5,000 caption queries in that direction.
+Segments group the first match by rank.}
+\label{fig:error-ranks}
+\end{figure}
 
-The first three categories are qualitative hypotheses. We do not label all
-test queries or claim that one category dominates. The audit's 21 disputed
-source-image captions and 103 unanimously accepted cross-image pairs
-describe the provided judgement subset, not the number of errors made by
-our model. Conflating those quantities would overstate the available
-evidence. Future work should annotate a fixed random error sample and report
-category frequencies, with agreement between annotators.
+The gallery shows how rankings can improve or deteriorate for individual
+queries. In \figref{fig:gallery-image-to-text}(c), both models describe an
+airborne skateboarder, although the query shows a snowboarder. The reference
+caption falls from rank 13 to 35. In panel (d), the reranked caption describes
+two people on a street, but misses their positions and the foreground blur.
+The official match moves from rank eight to six. In
+\figref{fig:gallery-text-to-image}(d), both models retrieve the same dog
+photograph first even though the query specifies the dog's pose and nearby
+flowers. The source image stays at rank six.
 
-\subsection{Compute cost and practical trade-offs}
+Official misses can include plausible matches. All three experts gave the
+maximum relevance score to 103 of the 5,664 cross-image pairs they judged.
+Those judgments describe the annotated pairs. The rank distribution above
+counts official matches across the full test set.
+
+\subsection{Compute cost}
 \label{sec:compute}
-Feature extraction, fitting and ranking are timed separately on one RTX 4090.
-\tabref{tab:feature-cost} covers all three official splits. DINOv2 stores both
-class and patch tokens, explaining its approximately 1.48-GiB cache compared
-with 62.5 MiB for ResNet features. These cache sizes are disk usage, whereas
-the peak values measure allocated CUDA memory, not total device or process
-memory.
-\input{Tables/feature_cost}
-
-The global model fits only 147,712 projection parameters when both encoders
-are frozen. The LSTM branches fit more parameters because they also learn
-the token embedding and recurrent encoder. The patch scorer adds 65,793
-trainable parameters to its frozen base. These are trainable-module counts;
-they exclude frozen encoders and must not be presented as the complete
-deployed model size.
+Patch reranking adds \AthreeExtraTime{} ms to a 7.54-ms global pass.
+Ranking both directions of the Flickr8k test set takes about 368 ms with
+reranking and 7.58 ms with the selected global model, a factor of about
+49 on one RTX 4090 (\tabref{tab:compute}). The corresponding
+Recall@1 gains are \AthreeGainI{} percentage points for image-to-text
+retrieval and \AthreeGainT{} for text-to-image retrieval. These timings
+come from a single run on cached features and exclude image decoding
+and encoder inference.
 \input{Tables/compute_cost}
 
-The selected global model ranks both full test directions from cached
-inputs in about 7.58 ms. The patch run adds \AthreeExtraTime{} ms to its
-7.54-ms global pass, giving about 368 ms in total, roughly 49 times the
-cached global-ranking cost. It improves R@1 by \AthreeGainI{} and
-\AthreeGainT{} points, so the small parameter increase carries a substantial
-pairwise scoring cost. These timings exclude raw-image decoding and
-encoder inference, and they are one-run measurements without repeated
-latency trials or throughput claims for an online service.
+DINOv2 caches class and patch tokens for all three splits, using 1.48 GiB
+on disk. ResNet-50 caches global features and uses 62.5 MiB
+(\tabref{tab:feature-cost}). The tables report peak allocated CUDA memory
+separately from disk storage.
+\input{Tables/feature_cost}
 
-CLIP's separate log records 5.49 s to encode the full test images and
-captions, and 0.797 s for CPU ranking. The panel ranks on CUDA, so these
-ranking times cannot establish which model is faster. Similarly, the
-proposal's FLOP estimates describe different profiled architectures, not
-end-to-end FLOPs for the present frozen-feature panel. No such full-panel
-FLOP or energy measurement is available.
+The selected global model trains 147,712 projection parameters. The
+LSTM variants also train the token embeddings and recurrent encoder.
+The patch scorer trains 65,793 parameters with its global base frozen.
+These counts cover only the weights updated during training.
 
-\subsection{Limitations and conclusion}
-\label{sec:conclusion}
-The global DINOv2--DistilBERT branch is the strongest 128-D pairing in this
-study. Local patch scoring adds useful information beyond its global score
-and improves aggregate recall, but also harms some queries and substantially
-increases cached-ranking time. Frozen CLIP performs considerably better,
-showing the strength of a representation already aligned by large-scale
-paired pretraining. The comparison does not isolate a fusion mechanism
-from its pretraining and architectural context.
+Frozen CLIP took 5.49 s to encode the test set and 0.797 s to rank it on
+the CPU. The local models ranked on the GPU, so the ranking times come
+from different hardware. The experiment recorded neither end-to-end
+FLOPs nor energy use.
 
+\subsection{Limitations}
 The study uses one dataset and one fitting seed. Flickr8k's subject bias,
 English-only captions, shared wording and possible related-event overlap
 limit generalization. Source-image relevance labels omit some plausible
@@ -300,7 +281,4 @@ A stronger follow-up would use dev data for all design decisions, reserve
 a new held-out evaluation, repeat fitting with multiple seeds, and compare
 query-conditioned alternatives under an explicitly approved baseline
 protocol. It should measure full deployed cost, use systematic human error
-annotation, and test relation-sensitive local scoring. The current evidence
-supports an improvement from the learned patch component within this
-pipeline; it does not support claims of general superiority or statistical
-significance.
+annotation, and test relation-sensitive local scoring.

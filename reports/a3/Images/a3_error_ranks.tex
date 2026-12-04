@@ -1,0 +1,32 @@
+\begin{tikzpicture}[x=0.102cm,y=0.62cm,font=\small]
+\node[anchor=east] at (-1,4) {Image, global};
+\fill[figmodel] (0.00,3.73) rectangle (37.00,4.27);
+\fill[figtrain] (37.00,3.73) rectangle (80.00,4.27);
+\fill[figeval] (80.00,3.73) rectangle (96.10,4.27);
+\fill[figdata] (96.10,3.73) rectangle (100.00,4.27);
+\node[anchor=east] at (-1,3) {Image, reranked};
+\fill[figmodel] (0.00,2.73) rectangle (39.70,3.27);
+\fill[figtrain] (39.70,2.73) rectangle (82.80,3.27);
+\fill[figeval] (82.80,2.73) rectangle (96.10,3.27);
+\fill[figdata] (96.10,2.73) rectangle (100.00,3.27);
+\node[anchor=east] at (-1,1.6) {Caption, global};
+\fill[figmodel] (0.00,1.33) rectangle (28.34,1.87);
+\fill[figtrain] (28.34,1.33) rectangle (73.20,1.87);
+\fill[figeval] (73.20,1.33) rectangle (93.48,1.87);
+\fill[figdata] (93.48,1.33) rectangle (100.00,1.87);
+\node[anchor=east] at (-1,0.6) {Caption, reranked};
+\fill[figmodel] (0.00,0.33) rectangle (30.72,0.87);
+\fill[figtrain] (30.72,0.33) rectangle (75.60,0.87);
+\fill[figeval] (75.60,0.33) rectangle (93.48,0.87);
+\fill[figdata] (93.48,0.33) rectangle (100.00,0.87);
+\draw[gray] (0,0) -- (100,0);
+\foreach \x in {0,25,50,75,100} {\draw[gray] (\x,0) -- ++(0,-.12) node[below,text=black] {\x\%};}
+\fill[figmodel] (0,5.03) rectangle (2,5.32);
+\node[anchor=west] at (3,5.17) {Rank 1};
+\fill[figtrain] (25,5.03) rectangle (27,5.32);
+\node[anchor=west] at (28,5.17) {Ranks 2--10};
+\fill[figeval] (50,5.03) rectangle (52,5.32);
+\node[anchor=west] at (53,5.17) {Ranks 11--50};
+\fill[figdata] (75,5.03) rectangle (77,5.32);
+\node[anchor=west] at (78,5.17) {Over 50};
+\end{tikzpicture}

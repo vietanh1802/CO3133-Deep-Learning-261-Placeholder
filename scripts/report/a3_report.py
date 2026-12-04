@@ -20,8 +20,7 @@ from torchvision.models import ResNet50_Weights
 
 from src.config.retrieval import load_retrieval_config
 from src.data.flickr8k import load_retrieval_splits
-from src.plots.common import save_figure
-from src.plots.format import apply
+from src.plots.format import apply, style_axes
 from src.training.retrieval import paired_batches
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -124,32 +123,31 @@ def build_tables(eda, metrics, settings, training, compute, clip, probes):
     train = eda["splits"]["train"]
     table(
         "eda_summary",
-        "Pair integrity and language statistics from the saved audit.",
+        "Flickr8k coverage and caption statistics.",
         "tab:eda-summary",
         "Yr",
-        ["Check", "Result"],
+        ["Measure", "Value"],
         [
-            [
-                "Images / matched captions",
-                f"{count(eda['images']['files'])} / {count(eda['captions']['captions'])}",
-            ],
-            ["Captions per image / missing-modality rate", r"5 / 0\%"],
+            ["Photographs", count(eda["images"]["files"])],
+            ["Matched captions", count(eda["captions"]["captions"])],
+            ["Captions per photograph", 5],
             ["Image decoding failures", len(eda["images"]["decode_errors"])],
-            ["Malformed caption lines excluded", len(eda["captions"]["malformed_keys"])],
-            ["Images outside the official splits", eda["pairing"]["images_in_no_split"]],
-            ["Confirmed duplicates / duplicates across splits", r"1 / 0"],
-            ["Training tokens: minimum / median / maximum", "2 / 10 / 36"],
-            [
-                "Training vocabulary / words occurring once",
-                f"{count(train['vocabulary'])} / {count(train['words_seen_once'])}",
-            ],
-            ["Dev / test tokens absent from training", r"1.34\% / 1.22\%"],
+            ["Malformed caption records excluded", len(eda["captions"]["malformed_keys"])],
+            ["Photographs outside the official splits", eda["pairing"]["images_in_no_split"]],
+            ["Confirmed duplicate pairs within training", 1],
+            ["Confirmed duplicate pairs across splits", 0],
+            ["Training caption length in tokens (range)", "2--36"],
+            ["Training caption length in tokens (median)", 10],
+            ["Distinct training words", count(train["vocabulary"])],
+            ["Training words that occur once", count(train["words_seen_once"])],
+            ["Validation tokens absent from training", r"1.34\%"],
+            ["Test tokens absent from training", r"1.22\%"],
             [
                 "Test captions identical to training text",
                 eda["splits"]["test"]["identical_to_train_caption"]["captions"],
             ],
             [
-                "Distinct test captions shared across images",
+                "Distinct test captions shared across photographs",
                 eda["splits"]["test"]["shared_captions"]["captions"],
             ],
         ],
@@ -240,29 +238,23 @@ def build_tables(eda, metrics, settings, training, compute, clip, probes):
     c = settings["config"]
     table(
         "training_setup",
-        "Settings of the extended run, from its resolved configuration.",
+        "Training settings for the global models and patch reranker.",
         "tab:training-setup",
         "lYY",
         ["Setting", "Global models", "Patch reranker"],
         [
-            ["Optimizer / learning rate", "AdamW / 0.001", "AdamW / 0.001"],
-            ["Weight decay / scheduler", "0.01 (library default) / none", "0.01 / none"],
-            ["Epochs / seed", f"{c['epochs']} / {c['seed']}", f"{c['epochs']} / {c['seed']}"],
-            ["Batch size", c["batch_size"], c["rerank_batch_size"]],
-            ["Shared width", "128; controlled variants 64 and 256", "128"],
-            ["Temperature / precision", "0.07 / float32", "0.07 / float32"],
-            [
-                "Encoder adaptation",
-                "Frozen ResNet/DINOv2/DistilBERT; learned LSTM",
-                "Global model frozen",
-            ],
-            [
-                "Checkpoint rule",
-                "Highest mean dev R@1 across both directions",
-                "Same rule; separate scorer checkpoint",
-            ],
-            ["Early stopping", "Inactive: minimum epochs equals 30-epoch budget", "Same"],
+            ["Optimizer", "AdamW", "AdamW"],
+            ["Learning rate", "0.001", "0.001"],
+            ["Weight decay", "0.01", "0.01"],
+            ["Epochs", c["epochs"], c["epochs"]],
+            ["Training seed", c["seed"], c["seed"]],
+            ["Batch size (pairs)", c["batch_size"], c["rerank_batch_size"]],
+            ["Projection dimensions", "128 (64 and 256 in ablations)", "128"],
+            ["Contrastive temperature", "0.07", "0.07"],
+            ["Training precision", "float32", "float32"],
+            ["Trainable components", "Projections and LSTM where used", "Patch scorer"],
         ],
+        "Both stages use a fixed learning rate and run for all 30 epochs.",
         wide=True,
     )
     rows = []
@@ -276,14 +268,19 @@ def build_tables(eda, metrics, settings, training, compute, clip, probes):
                 f"{100 * max(e['selection_score'] for e in t['epochs']):.2f}",
             ]
         )
+        ranking = f"{1000 * m['global_seconds']:.2f}"
+        if m["rerank_seconds"] is not None:
+            ranking = (
+                rf"\shortstack[r]{{{ranking}\\"
+                rf"(+{1000 * m['rerank_seconds']:.2f})\textsuperscript{{a}}}}"
+            )
         rows.append(
             [
                 NAMES[name],
                 count(t["trainable_parameters"]),
                 f"{sum(e['training_seconds'] for e in t['epochs']):.2f}",
                 f"{t['peak_cuda_bytes_including_validation'] / 2**20:.1f}",
-                f"{1000 * m['global_seconds']:.2f}",
-                "--" if m["rerank_seconds"] is None else f"{1000 * m['rerank_seconds']:.2f}",
+                ranking,
             ]
         )
     table(
@@ -300,11 +297,12 @@ def build_tables(eda, metrics, settings, training, compute, clip, probes):
         "compute_cost",
         "Measured fitting and cached-ranking cost on one RTX 4090.",
         "tab:compute",
-        "Yrrrrr",
-        ["Model", "Trainable", "Fit (s)", "Peak MiB", "Rank ms", "Extra ms"],
+        "Yrrrr",
+        ["Model", "Trainable", "Fit (s)", "Peak MiB", "Ranking (ms)"],
         rows,
         "Fitting sums training loops only. Peak allocation includes validation. "
-        "Ranking covers both full test directions from cached inputs; Extra is patch scoring. "
+        "Ranking covers both full test directions from cached inputs. "
+        r"\textsuperscript{a} Added time for patch reranking. "
         "The reranker's trainable count excludes its frozen base and encoders.",
         wide=True,
     )
@@ -384,45 +382,42 @@ def build_tables(eda, metrics, settings, training, compute, clip, probes):
     )
     table(
         "experiment_design",
-        "Questions and controlled comparisons used in the analysis.",
+        "Model comparisons and input perturbations.",
         "tab:experiment-design",
         "YYYY",
-        ["Question / expectation", "Changed factor", "Fixed factors", "Measure / criterion"],
+        ["Comparison", "Change", "Held fixed", "Outcome"],
         [
             [
-                "Does representation choice improve ranking?",
-                "Vision encoder or complete language branch",
-                "Splits, 128-D head, loss, seed and 30 epochs",
-                "Compare dev-selected test recall; language change also changes pretraining",
+                "Encoder choice",
+                "Image encoder or caption encoder",
+                "Splits, 128 dimensions, loss, seed, and 30 epochs",
+                "Test recall with checkpoints selected on validation",
             ],
             [
-                "Do local patches add information?",
-                "Add/remove residual patch scorer",
-                "Exact global checkpoint, pools and shortlist 50",
-                "Higher recall; inspect helped and harmed queries and runtime",
+                "Patch reranking",
+                "Rescore the first 50 candidates",
+                "Global checkpoint and candidate pools",
+                "Test recall, query rank changes, and ranking time",
             ],
             [
-                "Is a larger shared space useful?",
-                "64 / 128 / 256 dimensions",
-                "Frozen DINOv2/DistilBERT, seed, optimizer and budget",
-                "Compare recall against parameter cost; no significance claim",
+                "Projection width",
+                "64, 128, or 256 dimensions",
+                "Frozen DINOv2 and DistilBERT, seed, optimizer, and training budget",
+                "Test recall and trainable parameter count",
             ],
             [
-                "Does more fitting improve dev retrieval?",
-                "Epoch 15 / 20 / 30",
-                "Snapshots within the same training run",
-                "Mean dev R@1, with no test-based snapshot selection",
+                "Training duration",
+                "Epochs 15, 20, and 30",
+                "Snapshots from the same run",
+                "Mean validation Recall@1",
             ],
             [
-                "Do word order and visible regions matter?",
-                "Shuffle words or mask center/corner",
-                "Selected model and clean gallery",
-                "Paired rank changes on fixed 128-image probe",
+                "Input sensitivity",
+                "Shuffle caption words or mask the image center or corner",
+                "Selected model and unmodified candidate pool",
+                "Paired rank changes on the same 128-image sample",
             ],
         ],
-        "The saved artifacts do not establish preregistration of these hypotheses. "
-        "We describe the expectations and limits rather than assigning a retrospective "
-        "significance threshold.",
         wide=True,
     )
 
@@ -466,6 +461,12 @@ def build_macros(eda, metrics, training, clip, probes):
     )
 
 
+def save_report_figure(figure, filename: str) -> None:
+    for axis in figure.axes:
+        style_axes(axis)
+    figure.savefig(IMAGES / filename)
+
+
 def charts(metrics, training, probes):
     apply()
     fig, axes = plt.subplots(2, 1, figsize=(7.1, 6.3), layout="constrained")
@@ -479,7 +480,7 @@ def charts(metrics, training, probes):
     axes[0].set(ylabel="Training contrastive loss")
     axes[1].set(xlabel="Epoch", ylabel="Mean dev Recall@1 (%)")
     axes[0].legend(ncol=2, fontsize=7, loc="upper right")
-    save_figure(fig, IMAGES / "a3_learning_curves.pdf")
+    save_report_figure(fig, "a3_learning_curves.pdf")
     plt.close(fig)
     fig, axes = plt.subplots(1, 2, figsize=(7.1, 3.1), layout="constrained")
     bins = np.linspace(-0.3, 1.0, 45)
@@ -509,7 +510,7 @@ def charts(metrics, training, probes):
         )
     axes[1].set(xlabel="Projection width", ylabel="Test Recall@1 (%)", xticks=[64, 128, 256])
     axes[1].legend(fontsize=7)
-    save_figure(fig, IMAGES / "a3_feature_analysis.pdf")
+    save_report_figure(fig, "a3_feature_analysis.pdf")
     plt.close(fig)
     fig, axes = plt.subplots(1, 3, figsize=(7.1, 2.7), layout="constrained")
     for ax, path, title in zip(
@@ -536,7 +537,7 @@ def charts(metrics, training, probes):
         )
         ax.set_aspect("equal", adjustable="datalim")
     axes[0].legend(fontsize=6)
-    save_figure(fig, IMAGES / "a3_embeddings.pdf")
+    save_report_figure(fig, "a3_embeddings.pdf")
     plt.close(fig)
 
 
@@ -562,82 +563,86 @@ def example_batch():
         examples.append(
             {"image": images[image_id], "caption": caption, "shape": list(tensor.shape)}
         )
-    save_figure(fig, IMAGES / "flickr8k_example_batch.pdf")
+    save_report_figure(fig, "flickr8k_example_batch.pdf")
     plt.close(fig)
     return examples
 
 
-def gallery_assets(gallery):
-    output = IMAGES / "retrieval"
+def gallery_assets(gallery, source="gallery-extended", name="gallery"):
+    image_dir = "retrieval" if name == "gallery" else "retrieval-earlier"
+    output = IMAGES / image_dir
     output.mkdir(exist_ok=True)
-    lines = [HEADER.rstrip()]
+    lines: list[str] = [HEADER.rstrip()]
     for direction, cards in gallery.items():
-        title = "Image-to-text" if direction == "image_to_text" else "Text-to-image"
-        for i, card in enumerate(cards):
-            image_path = ROOT / "results/a3/gallery-extended" / card["image"]
-            shutil.copy2(image_path, output / card["image"])
-            before, after = card["models"][BASE], card["models"][RERANK]
-            query = card["query"] or card["references"][0]
-            lines += [
-                r"\begin{figure}[htbp]",
-                r"\centering",
-                r"\begin{minipage}[t]{0.30\linewidth}\centering",
-                r"\vspace{0pt}\includegraphics[width=\linewidth,height=35mm,keepaspectratio]{Images/retrieval/"
-                + card["image"]
-                + "}",
-                r"\end{minipage}\hfill\begin{minipage}[t]{0.66\linewidth}\small\vspace{0pt}",
-                r"\textbf{"
-                + title
-                + ": "
-                + escape(card["category"])
-                + r".} Official reference rank: "
-                + f"{before['rank']}"
-                + r" $\rightarrow$ "
-                + f"{after['rank']}"
-                + r".\par\smallskip",
-                r"\textit{"
-                + ("Query: " if card["query"] else "One reference caption: ")
-                + escape(query)
-                + r"}\par\smallskip",
-            ]
-            if card["query"]:
-                for label, result in [("Global top image", before), ("Reranked top image", after)]:
-                    candidate = result["top5"][0]
-                    shutil.copy2(
-                        ROOT / "results/a3/gallery-extended" / candidate["image"],
-                        output / candidate["image"],
-                    )
-                    lines += [
-                        escape(label)
-                        + ": "
-                        + r"\includegraphics[height=22mm,width=29mm,keepaspectratio]"
-                        + r"{Images/retrieval/"
-                        + candidate["image"]
-                        + r"}\quad "
-                        + ("official match" if candidate["official_match"] else "other image")
-                        + r"\par"
-                    ]
-            else:
+        if direction == "image_to_text":
+            lines += [r"\begin{figure}[htbp]", r"\centering"]
+            for panel, card in zip("abcd", cards, strict=True):
+                image = card["image"]
+                shutil.copy2(ROOT / "results/a3" / source / image, output / image)
+                before, after = card["models"][BASE], card["models"][RERANK]
+                global_caption = before["top5"][0]["caption"]
+                reranked_caption = after["top5"][0]["caption"]
                 lines += [
-                    r"\textbf{Global top caption:} "
-                    + escape(before["top5"][0]["caption"])
-                    + r"\par",
-                    r"\textbf{Reranked top caption:} "
-                    + escape(after["top5"][0]["caption"])
-                    + r"\par",
+                    r"\noindent\begin{minipage}[t]{0.22\linewidth}\centering\vspace{0pt}",
+                    r"\includegraphics[width=28mm]{Images/" + image_dir + "/" + image + "}",
+                    r"\end{minipage}\hfill\begin{minipage}[t]{0.75\linewidth}\small\fontfamily{pcr}\selectfont\raggedright\vspace{0pt}",
+                    r"\begin{tabularx}{\linewidth}{@{}p{28mm}@{\quad}Y@{}}",
+                    rf"\textbf{{({panel}) {escape(card['category'].capitalize())}}}"
+                    + rf" & Reference rank {before['rank']} $\rightarrow$ {after['rank']}.\\",
+                    r"\textbf{Reference:} & " + escape(card["references"][0]) + r"\\",
                 ]
+                if global_caption == reranked_caption:
+                    lines.append(r"\textbf{Both models:} & " + escape(global_caption) + r"\\")
+                else:
+                    lines += [
+                        r"\textbf{Global:} & " + escape(global_caption) + r"\\",
+                        r"\textbf{Reranked:} & " + escape(reranked_caption) + r"\\",
+                    ]
+                lines += [r"\end{tabularx}", r"\end{minipage}\par\smallskip"]
             lines += [
-                r"\end{minipage}",
-                r"\caption{"
-                + title
-                + " example selected by the saved gallery's "
-                + escape(card["category"])
-                + " rule. The photograph is the query (image-to-text) "
-                "or official reference (text-to-image).}",
-                r"\label{fig:case-" + direction.replace("_", "-") + "-" + str(i) + "}",
+                r"\caption{Four image-to-text queries. Each panel shows the photograph, "
+                r"one reference caption, and the top caption from each model. "
+                r"Arrows give the first reference rank before and after patch reranking.}",
+                rf"\label{{fig:{name}-image-to-text}}",
                 r"\end{figure}",
             ]
-    (TABLES / "gallery.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+            continue
+        lines += [r"\begin{figure}[htbp]", r"\centering"]
+        for panel, card in zip("abcd", cards, strict=True):
+            before, after = card["models"][BASE], card["models"][RERANK]
+            lines += [
+                r"\noindent\begin{minipage}{\linewidth}\small\fontfamily{pcr}\selectfont\raggedright",
+                r"\begin{tabularx}{\linewidth}{@{}p{28mm}@{\quad}Y@{}}",
+                rf"\textbf{{({panel}) {escape(card['category'].capitalize())}}}"
+                + rf" & Reference rank {before['rank']} $\rightarrow$ {after['rank']}.\\",
+                r"\textbf{Query:} & " + escape(card["query"]) + r"\\",
+                r"\end{tabularx}\par\smallskip",
+            ]
+            for label, image in [
+                ("Reference", card["image"]),
+                ("Global", before["top5"][0]["image"]),
+                ("Reranked", after["top5"][0]["image"]),
+            ]:
+                shutil.copy2(ROOT / "results/a3" / source / image, output / image)
+                lines += [
+                    r"\begin{minipage}[b]{0.32\linewidth}\centering",
+                    r"\tikz\node[fill=black!7,inner sep=0pt,outer sep=0pt,minimum size=26mm]"
+                    r"{\includegraphics[width=26mm,height=26mm,keepaspectratio]{Images/"
+                    + image_dir
+                    + "/"
+                    + image
+                    + r"}};\par",
+                    label,
+                    r"\end{minipage}%",
+                ]
+            lines.append(r"\end{minipage}\par\medskip")
+        lines += [
+            r"\caption{Four text-to-image queries with the reference photograph and each model's "
+            r"top result. Arrows give the reference rank before and after patch reranking.}",
+            rf"\label{{fig:{name}-text-to-image}}",
+            r"\end{figure}",
+        ]
+    (TABLES / f"{name}.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def main():
@@ -665,6 +670,7 @@ def main():
     charts(metrics, training, probes)
     examples = example_batch()
     gallery_assets(read("results/a3/gallery-extended/gallery.json"))
+    gallery_assets(read("results/a3/gallery/gallery.json"), "gallery", "gallery-earlier")
     inputs = [
         "results/a3/eda/flickr8k/summary.json",
         "results/a3/metrics-extended.json",

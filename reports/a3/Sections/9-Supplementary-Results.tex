@@ -1,0 +1,127 @@
+\section{Supplementary Results}
+\label{sec:supplementary-results}
+\begingroup
+\setlength{\intextsep}{6pt}
+\renewcommand{\arraystretch}{1.05}
+\subsection{Earlier 15-epoch run}
+\tabref{tab:supp-early} reports the earlier experiment on the official
+Flickr8k test split. Both runs used seed 42, but their configurations
+differed. The epoch snapshots within the extended run provide the
+controlled comparison of training duration.
+
+\begin{table}[H]
+\centering\small
+\caption{Earlier run on the official Flickr8k test split. Recall is in percent. MedR is median rank.}
+\label{tab:supp-early}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{Image to text} & \multicolumn{4}{c}{Text to image}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Model & R@1 & R@5 & R@10 & MedR & R@1 & R@5 & R@10 & MedR\\
+\midrule
+ResNet-50 + LSTM & 18.00 & 43.60 & 55.90 & 7.5 & 12.86 & 35.32 & 48.00 & 12\\
+ResNet-50 + DistilBERT & 26.60 & 53.80 & 67.30 & 5 & 18.76 & 44.64 & 58.06 & 7\\
+DINOv2 + LSTM & 24.60 & 54.10 & 69.00 & 5 & 16.88 & 43.78 & 57.62 & 7\\
+DINOv2 + DistilBERT & 35.70 & 68.70 & 80.00 & 3 & 27.58 & 58.54 & 71.94 & 4\\
+DINOv2 + DistilBERT + patches & 37.10 & 69.10 & 81.40 & 2 & 28.18 & 60.46 & 73.96 & 4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Projection width}
+\tabref{tab:supp-width} extends the Recall@1 comparison in \tabref{tab:ablation}
+to Recall@5, Recall@10, and median rank. At 256 dimensions, median rank stays at 2 for image-to-text retrieval and
+improves from 4 to 3 for text-to-image retrieval. Recall rises slightly at
+every cutoff in both directions.
+
+\begin{table}[H]
+\centering\small
+\caption{Global DINOv2 and DistilBERT test results by projection width in the extended run. Recall is in percent.}
+\label{tab:supp-width}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{Image to text} & \multicolumn{4}{c}{Text to image}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Dimensions & R@1 & R@5 & R@10 & MedR & R@1 & R@5 & R@10 & MedR\\
+\midrule
+64 & 35.90 & 68.20 & 78.50 & 3 & 27.46 & 58.70 & 71.98 & 4\\
+128 & 37.00 & 69.20 & 80.00 & 2 & 28.34 & 60.16 & 73.20 & 4\\
+256 & 37.30 & 69.30 & 80.40 & 2 & 28.62 & 60.54 & 73.32 & 3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Cosine scores across global models}
+For each of the 5,000 test captions, the saved analysis scores its source
+image, a seeded random other image, and the highest-scoring other image.
+Across the six models in \tabref{tab:supp-scores}, the mean score for the
+highest-scoring other image exceeds the mean source-image score. Random
+negatives are much easier to separate from source images in every model.
+
+\begin{table}[H]
+\centering\small
+\caption{Mean caption-to-image cosine similarity on the official test split.}
+\label{tab:supp-scores}
+\begin{tabular}{lrrr}
+\toprule
+Model & Source image & Random other image & Top other image\\
+\midrule
+ResNet-50 + LSTM & 0.423 & -0.001 & 0.575\\
+ResNet-50 + DistilBERT & 0.465 & 0.000 & 0.582\\
+DINOv2 + LSTM & 0.504 & 0.001 & 0.617\\
+DINOv2 + DistilBERT & 0.530 & 0.003 & 0.602\\
+DINOv2 + DistilBERT, 64-D & 0.546 & 0.003 & 0.623\\
+DINOv2 + DistilBERT, 256-D & 0.522 & 0.003 & 0.592\\
+\bottomrule
+\end{tabular}
+\end{table}
+\endgroup
+
+\clearpage
+\subsection{Retrieval examples from the 15-epoch run}
+Figures~\ref{fig:gallery-earlier-image-to-text} and~\ref{fig:gallery-earlier-text-to-image} show a hit, an improved rank, a worsened rank, and a miss in each direction. These examples illustrate individual changes in rank.
+\input{Tables/gallery-earlier}
+\clearpage
+\subsection{Embedding projections}
+Each panel fits PCA separately to the saved image and caption embeddings. Lines connect paired observations. Because the projections use different axes, apparent distances across panels do not measure retrieval performance.
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.48\linewidth}\centering\small
+ResNet-50 + DistilBERT\par
+\includegraphics[width=\linewidth]{Images/supplementary-pca/resnet50-distilbert-extended.pdf}
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}\centering\small
+DINOv2 + LSTM\par
+\includegraphics[width=\linewidth]{Images/supplementary-pca/dinov2-small-lstm-extended.pdf}
+\end{minipage}\par\medskip
+\begin{minipage}{0.48\linewidth}\centering\small
+DINOv2 + DistilBERT, 64-D\par
+\includegraphics[width=\linewidth]{Images/supplementary-pca/dinov2-small-distilbert-d64-extended.pdf}
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}\centering\small
+DINOv2 + DistilBERT, 256-D\par
+\includegraphics[width=\linewidth]{Images/supplementary-pca/dinov2-small-distilbert-d256-extended.pdf}
+\end{minipage}\par\medskip
+\caption{Embedding PCA for four model configurations in the extended run.}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.48\linewidth}\centering\small
+ResNet-50 + LSTM\par
+\includegraphics[width=\linewidth]{Images/supplementary-pca/resnet50-lstm.pdf}
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}\centering\small
+ResNet-50 + DistilBERT\par
+\includegraphics[width=\linewidth]{Images/supplementary-pca/resnet50-distilbert.pdf}
+\end{minipage}\par\medskip
+\begin{minipage}{0.48\linewidth}\centering\small
+DINOv2 + LSTM\par
+\includegraphics[width=\linewidth]{Images/supplementary-pca/dinov2-small-lstm.pdf}
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}\centering\small
+DINOv2 + DistilBERT\par
+\includegraphics[width=\linewidth]{Images/supplementary-pca/dinov2-small-distilbert.pdf}
+\end{minipage}\par\medskip
+\caption{Embedding PCA for four model configurations in the 15-epoch run.}
+\end{figure}

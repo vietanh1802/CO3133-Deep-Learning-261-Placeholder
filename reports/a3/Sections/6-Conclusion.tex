@@ -1,0 +1,13 @@
+\section{Conclusion}
+\label{sec:conclusion}
+DINOv2 with DistilBERT achieved the highest Recall@1 among the tested
+128-dimensional global models. Patch reranking raised Recall@1 from
+37.00\% to 39.70\% for image-to-text retrieval and from 28.34\% to 30.72\%
+for text-to-image retrieval. Some queries ranked worse after reranking,
+and ranking the full test set from cached features took about 49 times
+as long.
+
+Frozen CLIP achieved higher recall in both directions. Its architecture
+and large-scale paired pretraining differ from those of the Flickr8k
+models, so the comparison measures the performance of the complete
+systems. The patch reranking gains describe this Flickr8k run with seed 42.

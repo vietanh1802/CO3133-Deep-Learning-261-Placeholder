@@ -1,34 +1,29 @@
 \section{Methodology}
 \label{sec:method}
 
-\subsection{Pipeline and implementation}
+\subsection{Retrieval pipeline}
 \label{sec:pipeline}
-The pipeline first verifies the image--caption alignment and official split
-lists, applies checkpoint-specific preprocessing, and caches frozen encoder
-outputs. Fitting then operates on feature batches rather than repeatedly
-decoding photographs. Each branch projects its representation into a shared
-space, where cosine similarity ranks cross-modal candidates. The improved
-model adds a local patch score to the selected global score
-(\figref{fig:pipeline}).
+We cache the outputs of the frozen encoders after preprocessing the
+official splits. Training uses those features without decoding each
+photograph again. The image and caption branches project their
+representations into a shared space, and cosine similarity gives the
+global ranking. The patch reranker adds a local image--caption score
+to the first 50 candidates (\figref{fig:pipeline}).
 
 \begin{figure}[htbp]
 \centering
 \input{Images/a3_pipeline}
-\caption{The actual retrieval pipeline. Solid arrows show data flow; dashed
-arrows show optimization or dev-based checkpoint selection. Test ranking
-runs only after choosing each checkpoint. Historical evaluations of more
-than one experiment remain a limitation of the study.}
+\caption{Image and caption encoding, contrastive training, and test
+ranking. Solid arrows show data and score flow. The dashed arrow shows
+the optimization path. We select checkpoints on validation Recall@1.}
 \label{fig:pipeline}
 \end{figure}
 
-We implement caption/split validation, paired sampling, shared-space heads,
-the LSTM wrapper, symmetric contrastive objective, patch scorer, full-gallery
-ranking, metrics and artifact export. PyTorch supplies layers, automatic
-differentiation and AdamW. Torchvision supplies ResNet-50 and its transforms;
-Transformers supplies DINOv2, DistilBERT, CLIP and their processors.
-Pillow decodes images, and NumPy, Matplotlib and scikit-learn support analysis
-and PCA. The pretrained backbone architectures and weights come from these
-libraries \cite{torchvision,transformers}; they are not newly implemented or pretrained by the group.
+We implement paired sampling, the LSTM caption encoder, shared-space
+projections, contrastive training, patch reranking, and retrieval
+evaluation in PyTorch. Torchvision supplies the pretrained ResNet-50
+and its transforms. Transformers supplies the DINOv2, DistilBERT, and
+CLIP checkpoints and processors \cite{torchvision,transformers}.
 
 \subsection{Retrieval models and fusion architectures}
 \label{sec:models-overview}
@@ -217,18 +212,22 @@ than the final epoch. Only one training seed is available, so we neither
 estimate between-seed variance nor treat small score differences as
 statistically significant.
 
-\subsection{Experimental design}
+\subsection{Model comparisons and input sensitivity}
 \label{sec:experiments}
-\tabref{tab:experiment-design} states the changed and fixed factors, expected
-effects and measurement rules. The exact global-checkpoint comparison
-isolates the added patch stage. Width comparisons hold the encoders,
-optimizer, seed and budget fixed, while changes of encoder family compare
-complete representations. Input interventions are sensitivity analyses
-without refitting, not replacement training experiments.
+We measure the effect of patch reranking by scoring the same test queries
+with and without the patch scorer, using the same global checkpoint and
+candidate pools. The width comparison changes only the projection dimensions
+while keeping the encoders and training settings fixed. Changing the caption
+encoder changes both the architecture and access to language pretraining,
+so that comparison applies to the complete caption branch.
+
+To examine training duration, we compare validation Recall@1 at epochs 15,
+20, and 30 within the same run. To examine input sensitivity, we shuffle
+caption words or mask part of a query image and measure rank changes with
+the model and candidate pool fixed. \tabref{tab:experiment-design} lists
+the controls and outcomes for each comparison.
 \input{Tables/experiment_design}
 
-The recorded configurations and measurements permit these comparisons, but
-do not establish that every hypothesis or decision threshold was specified
-before experimentation. We do not infer statistical significance from a
-single seed. We also distinguish the original 15-epoch experiment from the
-30-epoch extension rather than treating the two as independent seed repeats.
+The experiments use one training seed. The results describe the observed
+differences under that seed, and the earlier 15-epoch experiment does not
+provide an independent seed replicate.
