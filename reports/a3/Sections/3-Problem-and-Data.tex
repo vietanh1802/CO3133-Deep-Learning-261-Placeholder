@@ -24,104 +24,74 @@ language representations affect retrieval under the same fitting protocol?
 Second, does a local patch score improve a global similarity score, and at
 what runtime cost? Third, which aspects of the inputs matter, as indicated by
 width ablations, word-order changes, image masking and failure examples?
-These questions directly reflect the frozen-encoder and patch-reranking study
-defined in \codepath{reports/a3_proposal.md}.
 
-\subsection{Dataset and study scope}
-Flickr8k was introduced by Hodosh, Young and Hockenmaier
-\cite{flickr8k}. It contains photographs collected from Flickr and five
-human-written English captions for each image. Filenames connect each image
-to its caption records. We use the image and text archives from the
-\texttt{Flickr8k} mirror release \cite{flickr8k-data}; the proposal records
-access on 10 November 2026. We use the original caption file rather than its
-lemmatized alternative. The dataset is supplied for research use; image
-rights remain with their owners and use must follow the original dataset
-and Flickr terms. We do not assume a blanket unrestricted licence.
-
-The downloaded release contains \AthreeImages{} RGB JPEG images and
-\AthreeCaptions{} matched captions after malformed records are removed.
-The JPEGs occupy about 1.04 GiB and the accompanying text files about
-9.64 MiB when extracted. The text archive also includes official split lists
-and CrowdFlower and expert judgements of image--caption relevance.
-Only the official 8,000-image split is used for fitting and evaluation; the
-91 remaining images do not enter any experiment.
-
-The photographs emphasize everyday people, dogs and outdoor activities.
-This makes the benchmark useful for comparing object, action and scene
-representations, but limits conclusions about other domains, languages and
-specialized imagery. Several captions can describe the same scene with
-different detail, and a caption may fit more than its source photograph.
-These properties matter for both contrastive training and official-match
-evaluation.
-
-\subsection{Dataset requirement check and proposal record}
-\label{sec:proposal}
-The dataset proposal is retained in \codepath{reports/a3_proposal.md}. The
-official split supplies 40,000 aligned image--text pairs, including 30,000
-training pairs, exceeding the handbook's default retrieval threshold of about
-5,000 pairs \cite{handbook}. Each pair links a photograph to a caption written
-for that photograph. We check decoding, absent captions, malformed keys and
-split overlap rather than pairing independent datasets.
-
-The model plan in \codepath{reports/a3_proposal.md} matches the completed
-frozen-encoder study: ResNet-50, DINOv2 and DistilBERT stay frozen, linear
-projections and a scratch LSTM are fitted in a shared space, a residual patch
-scorer reranks top candidates, and CLIP is evaluated zero-shot. Its compute
-appendix retains pre-run profiling of GRU, layer4 fine-tuning and CLIP
-training proxies; those appendix estimates are not evidence of completed
-training experiments.
+\subsection{Flickr8k}
+Flickr8k contains everyday photographs collected from Flickr, each paired
+with five independently written English captions \cite{flickr8k,flickr8k-data}.
+The release contains \AthreeImages{} RGB photographs and
+\AthreeCaptions{} valid image--caption pairs. The experiments use the
+official 8,000-image split, which provides 30,000 training pairs and
+5,000 pairs each for validation and test. The remaining 91 photographs
+are outside those splits. The release also includes human relevance
+judgements for selected image--caption pairs.
 
 \subsection{Exploratory data analysis}
 \label{sec:eda}
-The audit decodes every photograph and matches caption keys to filenames.
-No retained image lacks a caption, no retained caption lacks an image, and
-every image has five captions. Thus the missing-modality rate is zero among
-the retained pairs. Five lines use a malformed filename ending in
-\texttt{.jpg.1}; the loader excludes them instead of assigning them to an
-unrelated image. The saved audit and its figures are produced by
-\codepath{scripts/eda/run_flickr8k.py}.
+
+\paragraph{Photographs and captions.}
+All 8,091 photographs decode, and each has five valid captions. We excluded
+five caption records that did not match a photograph
+(\tabref{tab:eda-summary}). The first four test photographs illustrate how
+captions of the same image vary in detail (\figref{fig:pair-examples}).
+In the pool example, some captions name only the dog and the pool, while
+another also mentions the nearby person. Multiple captions can therefore
+describe the same photograph correctly while mentioning different details.
+
+\reportfigure{Images/flickr8k_pair_examples.png}{The first four photographs
+in the official test split with all five captions per photograph.}{fig:pair-examples}
+
+\paragraph{Caption length and vocabulary.}
+Training captions range from 2 to 36 tokens, with a median of 10. Mean
+lengths are 10.79, 10.90, and 10.84 tokens for training, validation, and test,
+respectively. The three distributions peak at about 10 tokens
+(\figref{fig:caption-length}). Of the \AthreeTrainVocab{} words in the
+training vocabulary, 3,188 occur once. Words outside that vocabulary
+account for 1.34\% of validation tokens and 1.22\% of test tokens.
+The held-out captions thus have similar lengths and share most of their
+word usage with training, even though many training words are rare.
+
+\reportfigure{Images/flickr8k_caption_length.png}{Distribution of caption
+length by split. Each curve shows the share of captions at each token
+count. Tokenization excludes standalone punctuation.}{fig:caption-length}
+
+\paragraph{Common subjects and image sizes.}
+Among training content words, \emph{dog} occurs 6,159 times and \emph{man}
+5,374 times (\figref{fig:top-words}). Those words identify subjects shared
+by many captions, so actions and scene details can help distinguish
+candidate matches. Widths range from 164 to 500 pixels and heights from
+127 to 500 pixels, across 597 distinct resolutions
+(\figref{fig:resolutions}). For 48 photographs, the short side is below
+224 pixels and must be enlarged before cropping for the chosen encoders.
+
+\reportfigure{Images/flickr8k_top_words.png}{The 20 most frequent content
+words in training captions after stop-word removal. Counts include repeated
+occurrences.}{fig:top-words}
+\reportfigure{Images/flickr8k_resolution_distribution.png}{Original widths
+and heights of all 8,091 photographs. Marker size represents the number of
+photographs at each resolution.}{fig:resolutions}
+
+\paragraph{Human relevance judgements.}
+A majority of CrowdFlower raters accepted 700 of 721 judged pairs in
+which the caption belonged to the image. In the expert annotations, 155
+of 158 judged source pairs had a rounded mean score of four. All three
+experts also awarded the maximum score to 103 of 5,664 judged pairs that
+combined an image with a caption written for a different image. Seven
+distinct caption texts occur with multiple test images, spanning 13 images.
+The official metric uses the source image to define relevance, so it can
+count a human-approved match as an error. These annotations cover selected
+pairs and are used only to interpret the benchmark.
+
 \input{Tables/eda_summary}
-
-\reportfigure{Images/flickr8k_pair_examples.png}{The first four images of the
-official test list and their five reference captions. This fixed selection
-illustrates the alignment and variation in descriptions.}{fig:pair-examples}
-
-Training captions contain 2--36 tokens, with a median of 10 and a mean of
-10.79. The dev and test means are 10.90 and 10.84, so a major length shift is
-not apparent (\figref{fig:caption-length}). The training vocabulary contains
-\AthreeTrainVocab{} words, of which 3,188 occur once. Only 1.34\% of dev
-tokens and 1.22\% of test tokens are absent from the training vocabulary.
-This supports a compact learned LSTM vocabulary, although rare descriptions
-remain difficult.
-
-\reportfigure{Images/flickr8k_caption_length.png}{Caption length as a share of
-each split's captions. Length is measured after the audit tokenizer removes
-standalone punctuation.}{fig:caption-length}
-
-The frequent content words expose a subject bias: \emph{dog} occurs 6,159
-times and \emph{man} 5,374 times in training captions
-(\figref{fig:top-words}). A frequent word can identify a broad category while
-leaving many candidates unresolved. Width ranges from 164 to 500 pixels
-and height from 127 to 500, with 597 distinct size pairs
-(\figref{fig:resolutions}). Forty-eight images have a short side below
-224 pixels and therefore require upsampling for the chosen encoders.
-
-\reportfigure{Images/flickr8k_top_words.png}{The 20 most frequent content words
-in training captions, with stop words removed.}{fig:top-words}
-\reportfigure{Images/flickr8k_resolution_distribution.png}{Original image
-sizes across the 8,091 decoded photographs. Marker size reflects the number
-of photographs at each resolution.}{fig:resolutions}
-
-Pair integrity does not guarantee perfect semantic labels. CrowdFlower
-majority votes accept 700 of 721 examined source-image pairs, while
-21 do not receive a majority positive vote. Expert judgements give a rounded
-mean score of four to 155 of 158 examined source-image pairs. Conversely,
-all three experts give the maximum score to 103 of 5,664 examined pairs whose
-caption comes from another image. Seven distinct caption texts are shared
-by multiple test images, involving 13 images. These checks identify possible
-false negatives under source-image matching; they do not provide exhaustive
-alternative relevance labels. The judgement files are used for analysis,
-not for fitting, checkpoint selection or changing the official metric.
 
 \subsection{Splits and leakage prevention}
 \label{sec:splits}
@@ -130,8 +100,6 @@ We keep the official train, dev and test lists unchanged
 unit. No image is repeated within a list or appears in two lists. The split
 itself is fixed by the release, so there is no additional random split or
 stratification seed; seed 42 controls model initialization and pair sampling.
-The audit records SHA-256 digests for all three lists, allowing a new
-download to be checked against the same membership.
 \input{Tables/data_splits}
 
 The duplicate search uses a 64-bit difference hash with a distance threshold
@@ -143,9 +111,7 @@ preserve the official benchmark. This check cannot group different
 photographs of the same event; photographer and event identifiers are not
 provided.
 
-\reportfigure{Images/flickr8k_duplicate_examples.png}{The only confirmed
-duplicate pair. Both images belong to training; none of the confirmed
-duplicates crosses a split.}{fig:duplicates}
+\reportfigure{Images/flickr8k_duplicate_examples.png}{The only confirmed duplicate pair. Both copies belong to the training split.}{fig:duplicates}
 
 Text overlap also remains: 43 dev captions and 62 test captions have the
 same tokenized wording as a training caption, although they refer to other
@@ -157,45 +123,41 @@ chosen before seeing test results. We therefore treat the comparisons as
 exploratory benchmark results and do not claim a single untouched final test
 throughout development.
 
-\subsection{Preprocessing and paired batches}
+\subsection{Input preprocessing and batch sampling}
 \label{sec:preprocessing}
-All photographs are converted to RGB. The ResNet-50
-\texttt{IMAGENET1K\_V2} transform resizes the short side to 232 pixels and
-center-crops to $224\times224$. DINOv2's checkpoint processor resizes the
-short side to 256, center-crops to $224\times224$ and uses bicubic
-resampling \cite{dinov2-processor}. Both scale intensities to $[0,1]$ and
-normalize channels with means $(0.485,0.456,0.406)$ and standard deviations
-$(0.229,0.224,0.225)$. There are no random image augmentations in the
-recorded feature-extraction pipeline. Frozen features are computed once,
-preserving the same deterministic preprocessing for all splits.
+\paragraph{Images.}
+We convert photographs to RGB. ResNet-50's \texttt{IMAGENET1K\_V2}
+transform resizes the short side to 232 pixels. DINOv2 resizes it to
+256 pixels with bicubic interpolation \cite{dinov2-processor}. Both
+center-crop to $224\times224$, scale pixels to $[0,1]$, and standardize
+each channel with means $(0.485,0.456,0.406)$ and standard deviations
+$(0.229,0.224,0.225)$. We apply the same deterministic transforms to
+every split and cache the frozen features once.
 
-The LSTM tokenizer lowercases and splits captions on whitespace, dropping
-tokens without a letter or digit. A training-only vocabulary has
-\AthreeLearnedVocab{} entries after adding padding (index 0) and unknown
-(index 1). There are no added beginning/end tokens. Sequences are padded to
-the longest caption in each split; the LSTM representation uses the output
-at the last non-padding token. DistilBERT instead uses its pretrained
-uncased tokenizer, attention masks, batch padding and truncation at the
-checkpoint limit. We average its contextual token states over non-padding
-positions, including the special tokens admitted by the attention mask.
-The CLIP reference uses its own image processor and tokenizer, with the
-checkpoint's 77-token text limit.
+\paragraph{Captions.}
+For the LSTM, we lowercase captions, split on whitespace, and discard
+tokens without a letter or digit. The training vocabulary has
+\AthreeLearnedVocab{} entries, including padding (index 0) and unknown
+tokens (index 1). We add no boundary tokens and pad each split to its
+longest caption. The LSTM uses the output at the last non-padding position.
+DistilBERT uses its pretrained uncased tokenizer, batch padding, and the
+checkpoint's truncation limit. We average token states admitted by the
+attention mask, including special tokens. CLIP uses its checkpoint's
+image processor and tokenizer, with a 77-token text limit.
 
-Each global training batch samples 64 distinct image indices, then one of
-the five captions for each image. The last batch contains 48 pairs. The
-patch stage uses 16 pairs. A raw image batch has shape
-$B\times3\times224\times224$; cached ResNet and DINOv2 global features have
-shapes $B\times2048$ and $B\times384$, respectively. DistilBERT supplies
-$B\times768$ pooled features. LSTM inputs are integer token matrices, and
-DINOv2 additionally supplies $B\times256\times384$ patch features.
+\paragraph{Training pairs.}
+Each global batch samples 64 distinct photographs and one of the five
+captions per photograph. The final batch has 48 pairs. Patch reranking
+trains on batches of 16 pairs. For a batch of size $B$, the image tensor
+has shape $B\times3\times224\times224$. Cached ResNet-50 and DINOv2
+global features have shapes $B\times2048$ and $B\times384$, respectively.
+Pooled DistilBERT features have shape $B\times768$, and DINOv2 patch
+features have shape $B\times256\times384$.
 
-\reportfigure{Images/flickr8k_example_batch.pdf}{The first four pairs of a
-batch reconstructed with the implemented sampler and seed 42. Images show
-the ResNet resize/crop after reversing normalization for display. This is a
-deterministic illustration, not a recovered historical GPU batch.}{fig:example-batch}
-
-The pipeline rejects invalid split membership and captions-per-image counts.
-No modality is missing in the audited benchmark. At inference, an absent
-query or an absent candidate modality cannot support cross-modal scoring;
-the single-modality controls below measure a fixed prior instead of
-silently substituting a fabricated representation.
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.88\linewidth,height=0.17\textheight,keepaspectratio]{Images/flickr8k_example_batch.pdf}
+\caption{Four image--caption pairs sampled with seed 42. The photographs show
+the ResNet-50 crops with normalization reversed for display.}
+\label{fig:example-batch}
+\end{figure}

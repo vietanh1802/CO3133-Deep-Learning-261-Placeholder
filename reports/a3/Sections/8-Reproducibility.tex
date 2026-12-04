@@ -1,11 +1,10 @@
-\section{Reproducibility and evidence}
+\section{Reproducibility}
 \label{sec:reproducibility}
-The extended run uses seed 42, the full official splits and the resolved
-30-epoch configuration. Its selected checkpoint epochs agree with the best
-dev epochs in the per-epoch log. The report exporter verifies these matches
-and checks the current extended YAML configuration against the saved
-settings before generating tables. It does not retrain models or change
-the measurement files. \tabref{tab:evidence} identifies the saved sources.
+The reported run uses seed 42 and the official Flickr8k splits. Each model
+trains for up to 30 epochs, and development-set recall determines which
+checkpoint is evaluated on the test set. \tabref{tab:evidence} lists
+the configuration, training curves, and test results needed to verify
+checkpoint selection and the reported metrics.
 
 \begin{table}[htbp]
 \centering\small
@@ -45,14 +44,13 @@ CLIP evaluation source & \texttt{0ff483f547548821f14591fc147d700ceba26944}\\
 \end{tabular}
 \end{table}
 
-The loaders currently resolve the checkpoint's default revision rather than
-passing these revisions explicitly, so a future reproduction must verify
-the resolved identity. Recording an identity is not equivalent to pinning
-it in the loader.
+The loaders use the default pretrained revisions. Verify the downloaded
+checkpoints against the identifiers in \tabref{tab:revisions} before
+rerunning the experiment.
 
-From the repository root, the following commands reconstruct the extended
-run on a CUDA machine. They require the frozen pretrained weights to be
-downloaded on first use.
+Run the following commands from the repository root on a CUDA machine.
+The first run downloads the pretrained weights.
+
 \begin{lstlisting}[basicstyle=\small\ttfamily,breaklines=true,columns=fullflexible]
 uv sync --locked --dev --extra a3
 bash scripts/data/download_flickr8k.sh
@@ -60,11 +58,11 @@ uv run --locked --extra a3 python -m scripts.training.train_retrieval \
   --config configs/retrieval/flickr8k/followup.yaml \
   --device cuda --output exports/a3/followup
 \end{lstlisting}
-This writes the selected checkpoints, per-epoch training logs, test ranks,
-metrics, gallery and feature analysis under the output directory, with a
-separate feature-cache directory beside it. The named stages
-\texttt{extract}, \texttt{train} and \texttt{evaluate} can be run separately.
-To evaluate the resulting checkpoints again:
+The command saves checkpoints, training logs, test metrics, query
+rankings, and feature analysis in the output directory. Cached features
+go in a separate directory beside it. To evaluate the selected
+checkpoints again, run
+
 \begin{lstlisting}[basicstyle=\small\ttfamily,breaklines=true,columns=fullflexible]
 uv run --locked --extra a3 python -m scripts.evaluation.evaluate_retrieval \
   --config configs/retrieval/flickr8k/followup.yaml \
@@ -76,20 +74,17 @@ uv run --locked --extra a3 python -m scripts.evaluation.evaluate_clip_retrieval 
   --device cuda --output exports/a3/clip
 \end{lstlisting}
 
-Model weights are not committed, and the extended manifest is not a
-downloadable checkpoint release. The committed JSON supports result
-inspection, while exact reevaluation of historical weights requires the
-original transferable run package. Otherwise, the commands above retrain
-the models, with numerical variation possible across software, devices and
-nondeterministic kernels. One seed and a checkpoint-byte manifest do not
-guarantee bitwise reproduction.
+Re-evaluating the historical run requires the original checkpoints.
+The repository contains the recorded results and checkpoint checksums.
+Retraining with seed 42 can still yield different values across devices,
+software versions, and nondeterministic kernels.
 
-The report's tables and figures can be regenerated without downloading
-model weights, using the saved evidence and the local Flickr8k images:
+To regenerate the report tables and figures, use the saved results and a
+local copy of Flickr8k.
+
 \begin{lstlisting}[basicstyle=\small\ttfamily,breaklines=true,columns=fullflexible]
 uv run --locked python -m scripts.report.a3_report
 \end{lstlisting}
-Compile \texttt{reports/a3/main.tex} from its directory with pdfLaTeX
-at least twice, or upload the contents of that directory as the root of an
-Overleaf project. The university layout, title-page structure, headings and
-evidence-based comparison style follow the group's first two reports.
+Build the PDF with \texttt{latexmk -pdf main.tex} from
+\path{reports/a3}. For Overleaf, upload that directory's contents as the
+project root and select pdfLaTeX.
