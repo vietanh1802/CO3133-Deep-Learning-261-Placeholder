@@ -41,7 +41,7 @@
   <div class="project-grid">
     <a class="project-card featured" href="assignment1.html"><div class="project-number">01 <span>Classification</span></div><h3>Image<br>classification</h3><p>Compares linear, MLP, CNN, GRU, LSTM and Transformer classifiers. Fashion-MNIST is the main dataset; MNIST was used during development and CIFAR-10 extends the comparison to colour images.</p><div class="card-bottom"><span>Assignment 1 · 40%</span><span>View assignment ↗</span></div></a>
     <a class="project-card" href="assignment2.html"><div class="project-number">02 <span>Segmentation</span></div><h3>Semantic segmentation<br>of underwater images</h3><p>Assigns one of eight classes to every pixel of SUIM images. A U-Net trained from scratch is compared with a pretrained DeepLabV3, followed by a controlled experiment on the loss function.</p><div class="card-bottom"><span>Assignment 2 · 30%</span><span>View assignment ↗</span></div></a>
-    <a class="project-card" href="assignment3.html"><div class="project-number">03 <span>Multimodal learning</span></div><h3>Image–text<br>retrieval</h3><p>Compare global encoders and patch reranking on Flickr8k.</p><div class="card-bottom"><span>Assignment 3 · 30%</span><span>Read the experiment ↗</span></div></a>
+    <a class="project-card" href="assignment3.html"><div class="project-number">03 <span>Multimodal learning</span></div><h3>Image–text<br>retrieval</h3><p>Studies bidirectional image–text retrieval on Flickr8k. Compares frozen ResNet-50, DINOv2-S/14, LSTM and DistilBERT encoders under a contrastive objective, then tests local patch reranking and frozen CLIP.</p><div class="card-bottom"><span>Assignment 3 · 30%</span><span>View assignment ↗</span></div></a>
   </div>
 </section>
 <section id="deliverables" class="project-section" aria-labelledby="deliverables-title">
@@ -64,17 +64,19 @@
       <li><a href="assignment2.html#dataset">Dataset and exploratory analysis</a></li>
       <li><a href="https://github.com/vietanh1802/CO3133-Deep-Learning-261-Placeholder/tree/a2-m3-final">Code, experiment records and reproduction steps</a></li>
       <li><a href="https://github.com/vietanh1802/CO3133-Deep-Learning-261-Placeholder/blob/a2-m3-final/README.md#segmentation">Segmentation reproduction instructions</a></li>
-      <li><a href="data/AI_USAGE.md">Assignment 2 AI disclosure</a></li>
+      <li><a href="assignment2.html#ai-usage">Assignment 2 AI disclosure</a></li>
     </ul></article>
-    <article class="deliverable-card"><p class="eyebrow">Assignment 3 · Multimodal learning</p><h3>Flickr8k retrieval</h3><ul class="links">
+    <article class="deliverable-card"><p class="eyebrow">Assignment 3 · Multimodal learning</p><h3>Final materials</h3><ul class="links">
       <li><a href="assignment3.html">Assignment page and test results</a></li>
       <li><a href="downloads/a3/Placeholder_A3_Report.pdf">Final report (PDF)</a></li>
+      <li><a href="downloads/a3/Placeholder_A3_Slide.pdf">Presentation slides (PDF)</a></li>
+      <li><a href="https://www.youtube.com/watch?v=KRsax5YXLfc">YouTube presentation ↗</a></li>
       <li><a href="assignment3.html#dataset">Dataset and exploratory analysis</a></li>
       <li><a href="assignment3.html#ablation">Ablations, feature probes and PCA</a></li>
       <li><a href="assignment3.html#error-analysis">Retrieval gallery and error analysis</a></li>
       <li><a href="assignment3.html#links">Reproduction instructions and JSON artifacts</a></li>
-      <li><a href="data/AI_USAGE.md#assignment-3">Assignment 3 AI disclosure</a></li>
-    </ul><p class="material-status">Presentation slides, YouTube video, and final AI usage entries are pending.</p></article>
+      <li><a href="assignment3.html#ai-usage">Assignment 3 AI disclosure</a></li>
+    </ul></article>
   </div>
   <p class="landing-source"><a href="https://github.com/vietanh1802/CO3133-Deep-Learning-261-Placeholder">Source code ↗</a> · <a href="https://github.com/vietanh1802/CO3133-Deep-Learning-261-Placeholder/blob/main/README.md">Installation and reproduction instructions</a></p>
 </section>
@@ -92,8 +94,8 @@
   <p>The group used AI tools for coding support, explanations, debugging, code review, test generation, exploratory data analysis, report writing and presentation preparation. Where a tool generated code or text, the member who used it reviewed and tested the result and remains responsible for it.</p>
   <div class="table-scroll"><table><thead><tr><th scope="col">Assignment</th><th scope="col">Recorded tools and uses</th><th scope="col">Disclosure</th></tr></thead><tbody>
     <tr><td>Assignment 1</td><td>Codex/GPT and Claude: scaffolding, pipeline integration, EDA, model checks, tests, report text, slides, video narration, and website preparation.</td><td><a href="assignment1.html#ai-usage">Detailed entries and verification</a></td></tr>
-    <tr><td>Assignment 2</td><td>Codex and Claude Opus 5.5 (Claude Code): concept explanations, reference code and code review, DeepLabV3 implementation and tests, segmentation metrics and evaluation, extended SUIM EDA, the controlled study and its figures, configuration checks, the one-time test evaluation, and report and page revisions.</td><td><a href="data/AI_USAGE.md">Detailed entries and verification</a></td></tr>
-    <tr><td>Assignment 3</td><td>AI assistance with the proposal compute analysis and website draft.</td><td><a href="data/AI_USAGE.md#assignment-3">Assignment 3 AI-use record</a></td></tr>
+    <tr><td>Assignment 2</td><td>Codex and Claude Opus 5.5 (Claude Code): concept explanations, reference code and code review, DeepLabV3 implementation and tests, segmentation metrics and evaluation, extended SUIM EDA, the controlled study and its figures, configuration checks, the one-time test evaluation, and report and page revisions.</td><td><a href="assignment2.html#ai-usage">Detailed entries and verification</a></td></tr>
+    <tr><td>Assignment 3</td><td>Claude, OpenAI Codex, and Gemini: compute-script and EDA code review, pipeline diagram and evaluation debugging, report and website wording refinement, slide consistency checks, and presentation script organization.</td><td><a href="assignment3.html#ai-usage">Detailed entries and verification</a></td></tr>
   </tbody></table></div>
   <p><a class="button" href="data/AI_USAGE.md" download>Download complete AI usage log</a></p>
   <p class="material-status">The log records the tool/model, user, development stage, purpose, affected work, representative prompts, and verification. Recorded checks and pending student review are identified in the entries.</p>

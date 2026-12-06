@@ -158,3 +158,54 @@
   grid-template-columns: minmax(0, 1fr) 3.4rem;
 }
 .a3-compute-charts .a3-fill { height: .4rem; }
+
+.a3-report .course-details {
+  margin-top: 1.4rem;
+  color: var(--muted);
+  font-size: .8rem;
+  line-height: 1.65;
+}
+.a3-report .deliverable-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  margin-top: 1.5rem;
+  font-size: .82rem;
+}
+@media (max-width: 760px) {
+  .a3-report .deliverable-actions {
+    align-items: flex-start;
+    gap: .8rem 1rem;
+  }
+}
+.a3-report .video-frame {
+  aspect-ratio: 16 / 9;
+  margin-top: 1.5rem;
+}
+.a3-report .video-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.a3-report #ai-usage details {
+  margin: 1rem 0;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: .9rem 1rem;
+}
+.a3-report #ai-usage summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: .86rem;
+  line-height: 1.6;
+}
+.a3-report #ai-usage details[open] > summary {
+  margin-bottom: 1rem;
+}
+.a3-report #ai-usage td {
+  overflow-wrap: anywhere;
+}
+.a3-report #ai-usage td:first-child {
+  min-width: 8rem;
+}

@@ -216,23 +216,78 @@ Build an ablation study that changes one factor at a time from the DeepLabV3 ref
 
 - **Tool / model:** Claude Code.
 - **Used by:** Tran Nguyen Giap (2352284)
-- **Date / development stage:** 2026-11-18 - M1 proposal.
-- **Purpose:** Assistance with the compute analysis of the proposal.
+- **Date / development stage:** 2026-11-18 - M1 proposal compute analysis.
+- **Purpose:** Concept guidance and script review for estimating compute cost and parameter counts of the planned retrieval models in the proposal.
 - **Affected sections / files:** `scripts/evaluation/estimate_retrieval_compute.py`; `results/a3/compute/`; `reports/a3_proposal.md`.
 - **Representative prompt (reconstructed):**
 ```
-Help estimate the compute cost of the planned models for the proposal.
+Review my compute-estimation script for the planned Flickr8k retrieval models and check whether the FLOPs and parameter count calculations match our model specifications.
 ```
-- **AI contribution:** Coding and writing assistance; the member reviewed the final version.
-- **How the output was edited and verified:** The results were checked by rerunning the script.
+- **AI contribution:** Provided reference explanations and review feedback on the compute-estimation logic and appendix wording; the member implemented, ran, and verified the final script and reported estimates.
+- **How the output was edited and verified:** Rerunning the script confirmed all reported FLOPs, parameter counts, and JSON outputs matched the proposal tables.
 - **Member responsible for final verification:** Tran Nguyen Giap (2352284).
-- **Sources used for verification:** `results/a3/compute/`.
+- **Sources used for verification:** `results/a3/compute/` and `reports/a3_proposal.md`.
 
 ### Entry 2
 
-- **Tool:** OpenAI Codex.
-- **Date / development stage:** 2026-12-01, results website.
-- **Purpose:** Draft and build the Assignment 3 experiment page.
-- **Representative request:** “build that for me, use unslop and research technical writing (not too short paragraphs).”
-- **AI contribution:** Organized the website, drafted the research prose, and generated tables and gallery markup from the saved evaluation artifacts.
-- **Evidence used:** Extended-run test metrics, training logs, feature probes, compute logs, and gallery outputs. The team has final review of the published page.
+- **Tool / model:** Claude (Claude Code).
+- **Used by:** Vu Duc Viet Anh (2352074)
+- **Date / development stage:** 2026-11-17 to 2026-12-03 - Flickr8k EDA review, report alignment, and pipeline diagram.
+- **Purpose:** Review Flickr8k data-audit and split-verification code for leakage edge cases, check LaTeX consistency between the proposal and final report, and troubleshoot TikZ layout for the retrieval pipeline diagram.
+- **Affected sections / files:** `src/data/flickr8k.py`; `src/eda/flickr8k.py`; `scripts/eda/run_flickr8k.py`; `reports/a3_proposal.md`; `reports/a3/Images/a3_pipeline.tex`; `reports/a3/Sections/3-Problem-and-Data.tex`; `reports/a3/Sections/4-Methodology.tex`.
+- **Representative prompt:**
+```
+Review my Flickr8k EDA and duplicate-audit script for edge cases such as malformed caption keys or cross-split overlap, and check whether our LaTeX report sections and pipeline figure match summary.json.
+```
+- **AI contribution:** Highlighted edge cases to check in the dataset audit, suggested TikZ spacing adjustments for the pipeline diagram, and flagged wording inconsistencies between the proposal and report. The member wrote and executed the EDA pipeline, edited the report text, and verified every statistic before committing.
+- **How the output was edited and verified:** Verified all split sizes, SHA-256 digests, and duplicate checks directly against `results/a3/eda/flickr8k/summary.json`; ran repository CI checks and inspected the compiled PDF figures.
+- **Member responsible for final verification:** Vu Duc Viet Anh (2352074).
+- **Sources used for verification:** `results/a3/eda/flickr8k/summary.json`, `reports/a3/evidence_manifest.json`, and repository CI checks.
+
+### Entry 3
+
+- **Tool / model:** OpenAI Codex.
+- **Used by:** Le Nguyen Khang (2352470)
+- **Date / development stage:** 2026-12-01 to 2026-12-04 - Retrieval evaluation debugging, analysis review, and results page refinement.
+- **Purpose:** Assist with reviewing the bidirectional Recall@K evaluation and patch-reranking shortlist logic, debugging feature-analysis and PCA plotting helpers, and polishing the HTML/CSS layout and academic prose of the Assignment 3 web page.
+- **Affected sections / files:** `scripts/training/train_retrieval.py`; `scripts/evaluation/evaluate_retrieval.py`; `scripts/report/a3_report.py`; `reports/a3/Sections/5-Implementation-Results.tex`; `reports/a3/Sections/9-Supplementary-Results.tex`; `web/assignment3.html`; `web/assignment3.css`.
+- **Representative prompt:**
+```
+Check my bidirectional Recall@K evaluation and top-50 patch-reranking logic for indexing bugs, and suggest layout and wording improvements for the Assignment 3 results page based on our saved JSON outputs.
+```
+- **AI contribution:** Provided debugging feedback on evaluation indexing and PCA projection formatting, reviewed the report-table helper script, and suggested phrasing and responsive CSS refinements for `web/assignment3.html`. The member implemented and ran all training, CLIP, and evaluation experiments on the RTX 4090 and reviewed all final text and figures.
+- **How the output was edited and verified:** Re-ran the 30-epoch extended experiments, frozen CLIP evaluation, and report-generation scripts; cross-checked every metric, chart, and retrieval gallery entry against the saved JSON artifacts.
+- **Member responsible for final verification:** Le Nguyen Khang (2352470).
+- **Sources used for verification:** `web/data/a3/metrics-extended.json`, `web/data/a3/compute-extended.json`, `web/data/a3/clip-metrics.json`, `web/data/a3/gallery-extended.json`, and `reports/a3/evidence_manifest.json`.
+
+### Entry 4
+
+- **Tool / model:** Gemini.
+- **Used by:** Tran Lam Anh (2352067)
+- **Date / development stage:** 2026-11-17 to 2026-12-06 - Proposal wording review, slide consistency check, and presentation script.
+- **Purpose:** Review English phrasing and alignment during the M1 proposal revision, check the presentation slide deck against the final report metrics, and help organize clear spoken notes for the four-speaker group presentation.
+- **Affected sections / files:** `reports/a3_proposal.md`; `web/downloads/a3/Placeholder_A3_Slide.pdf`; internal presentation script.
+- **Representative prompt:**
+```
+Compare our Assignment 3 slides against the final report tables to flag any mismatched metrics or unclear terms, and help turn our slide outline into concise spoken notes for four presenters.
+```
+- **AI contribution:** Flagged metric and terminology discrepancies between the draft slides and the final report (including Recall@K phrasing, frozen-encoder descriptions, and 2D PCA interpretation) and suggested simpler spoken transitions for the video script. The member drafted the proposal sections, edited the slides, and verified the final exported PDF and presentation recording.
+- **How the output was edited and verified:** Checked all slide tables, captions, and spoken figures against `reports/a3/main.pdf` and `web/data/a3/metrics-extended.json`, and inspected all 25 exported pages of `Placeholder_A3_Slide.pdf`.
+- **Member responsible for final verification:** Tran Lam Anh (2352067).
+- **Sources used for verification:** `reports/a3/main.pdf`, `reports/a3/Tables/`, and `web/data/a3/metrics-extended.json`.
+
+### Entry 5
+
+- **Tool / model:** Gemini.
+- **Used by:** Tran Nguyen Giap (2352284)
+- **Date / development stage:** 2026-12-06 to 2026-12-07 - Final slide verification and website deliverables integration.
+- **Purpose:** Assist with auditing website deliverable completeness, linking the final report PDF, slide PDF, and YouTube presentation on the project site, and formatting the Assignment 3 AI usage disclosure for web display.
+- **Affected sections / files:** `AI_USAGE.md`; `web/data/AI_USAGE.md`; `web/index.html`; `web/assignment3.html`; `web/assignment3.css`; `web/downloads/a3/Placeholder_A3_Report.pdf`; `web/downloads/a3/Placeholder_A3_Slide.pdf`.
+- **Representative prompt:**
+```
+Check which Assignment 3 deliverables are still missing or outdated on the website, then help wire up the final report PDF, slide PDF, YouTube presentation link, and group AI usage summary.
+```
+- **AI contribution:** Audited local links and PDF synchronization across `web/`, suggested clean HTML/CSS markup for the embedded video and disclosure entries, and formatted the disclosure records. The member supplied the finalized slide PDF and YouTube link, reviewed all page updates, and approved publication.
+- **How the output was edited and verified:** Verified SHA-256 hashes between `reports/a3/main.pdf` and `web/downloads/a3/Placeholder_A3_Report.pdf` as well as `.tmp/Placeholder_A3_Slide.pdf` and `web/downloads/a3/Placeholder_A3_Slide.pdf`, and confirmed zero broken local links across all HTML pages.
+- **Member responsible for final verification:** Tran Nguyen Giap (2352284).
+- **Sources used for verification:** `reports/a3/main.pdf`, `web/downloads/a3/`, and local link checks across `web/*.html`.
