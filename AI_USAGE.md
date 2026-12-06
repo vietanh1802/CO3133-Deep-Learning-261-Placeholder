@@ -232,7 +232,7 @@ Review my compute-estimation script for the planned Flickr8k retrieval models an
 
 - **Tool / model:** Claude (Claude Code).
 - **Used by:** Vu Duc Viet Anh (2352074)
-- **Date / development stage:** 2026-11-17 to 2026-12-03 - Flickr8k EDA review, report alignment, and pipeline diagram.
+- **Date / development stage:** 2026-11-17 to 2026-12-01 - Flickr8k EDA review, report alignment, and pipeline diagram.
 - **Purpose:** Review Flickr8k data-audit and split-verification code for leakage edge cases, check LaTeX consistency between the proposal and final report, and troubleshoot TikZ layout for the retrieval pipeline diagram.
 - **Affected sections / files:** `src/data/flickr8k.py`; `src/eda/flickr8k.py`; `scripts/eda/run_flickr8k.py`; `reports/a3_proposal.md`; `reports/a3/Images/a3_pipeline.tex`; `reports/a3/Sections/3-Problem-and-Data.tex`; `reports/a3/Sections/4-Methodology.tex`.
 - **Representative prompt:**
@@ -248,7 +248,7 @@ Review my Flickr8k EDA and duplicate-audit script for edge cases such as malform
 
 - **Tool / model:** OpenAI Codex.
 - **Used by:** Le Nguyen Khang (2352470)
-- **Date / development stage:** 2026-12-01 to 2026-12-04 - Retrieval evaluation debugging, analysis review, and results page refinement.
+- **Date / development stage:** 2026-12-01 to 2026-12-02 - Retrieval evaluation debugging, analysis review, and results page refinement.
 - **Purpose:** Assist with reviewing the bidirectional Recall@K evaluation and patch-reranking shortlist logic, debugging feature-analysis and PCA plotting helpers, and polishing the HTML/CSS layout and academic prose of the Assignment 3 web page.
 - **Affected sections / files:** `scripts/training/train_retrieval.py`; `scripts/evaluation/evaluate_retrieval.py`; `scripts/report/a3_report.py`; `reports/a3/Sections/5-Implementation-Results.tex`; `reports/a3/Sections/9-Supplementary-Results.tex`; `web/assignment3.html`; `web/assignment3.css`.
 - **Representative prompt:**
@@ -264,7 +264,7 @@ Check my bidirectional Recall@K evaluation and top-50 patch-reranking logic for 
 
 - **Tool / model:** Gemini.
 - **Used by:** Tran Lam Anh (2352067)
-- **Date / development stage:** 2026-11-17 to 2026-12-06 - Proposal wording review, slide consistency check, and presentation script.
+- **Date / development stage:** 2026-11-17 to 2026-12-02 - Proposal wording review, slide consistency check, and presentation script.
 - **Purpose:** Review English phrasing and alignment during the M1 proposal revision, check the presentation slide deck against the final report metrics, and help organize clear spoken notes for the four-speaker group presentation.
 - **Affected sections / files:** `reports/a3_proposal.md`; `web/downloads/a3/Placeholder_A3_Slide.pdf`; internal presentation script.
 - **Representative prompt:**
@@ -280,7 +280,7 @@ Compare our Assignment 3 slides against the final report tables to flag any mism
 
 - **Tool / model:** Gemini.
 - **Used by:** Tran Nguyen Giap (2352284)
-- **Date / development stage:** 2026-12-06 to 2026-12-07 - Final slide verification and website deliverables integration.
+- **Date / development stage:** 2026-12-02 - Final slide verification and website deliverables integration.
 - **Purpose:** Assist with auditing website deliverable completeness, linking the final report PDF, slide PDF, and YouTube presentation on the project site, and formatting the Assignment 3 AI usage disclosure for web display.
 - **Affected sections / files:** `AI_USAGE.md`; `web/data/AI_USAGE.md`; `web/index.html`; `web/assignment3.html`; `web/assignment3.css`; `web/downloads/a3/Placeholder_A3_Report.pdf`; `web/downloads/a3/Placeholder_A3_Slide.pdf`.
 - **Representative prompt:**
