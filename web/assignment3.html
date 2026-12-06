@@ -25,7 +25,7 @@
 </aside>
 <article>
 <header class="article-header">
-  <p class="eyebrow">Assignment 3 · <time datetime="2026-12-07">7 December 2026</time></p>
+  <p class="eyebrow">Assignment 3 · <time datetime="2026-12-02">2 December 2026</time></p>
   <h1>Image–text retrieval on Flickr8k</h1>
   <p class="article-subtitle">We compare image and text encoders under a shared contrastive objective, then test whether local image patches improve the resulting rankings.</p>
   <p class="course-details">Deep Learning and Its Applications<br>Ho Chi Minh City University of Technology, VNU-HCM<br>Faculty of Computer Science and Engineering · Instructor: Le Thanh Sach</p>
@@ -403,7 +403,7 @@ uv run --locked --extra a3 python -m scripts.training.train_retrieval \
     <div class="table-scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Disclosure</th></tr></thead><tbody>
       <tr><td>Tool / model</td><td>Claude (Claude Code)</td></tr>
       <tr><td>Used by</td><td>Vu Duc Viet Anh (2352074)</td></tr>
-      <tr><td>Date / development stage</td><td>2026-11-17 to 2026-12-03 - Flickr8k EDA review, report alignment, and pipeline diagram</td></tr>
+      <tr><td>Date / development stage</td><td>2026-11-17 to 2026-12-01 - Flickr8k EDA review, report alignment, and pipeline diagram</td></tr>
       <tr><td>Purpose</td><td>Review Flickr8k data-audit and split-verification code for leakage edge cases, check LaTeX consistency between the proposal and final report, and troubleshoot TikZ layout for the retrieval pipeline diagram.</td></tr>
       <tr><td>Affected sections / files</td><td><code>src/data/flickr8k.py</code>, <code>src/eda/flickr8k.py</code>, <code>scripts/eda/run_flickr8k.py</code>, <code>reports/a3_proposal.md</code>, <code>reports/a3/Images/a3_pipeline.tex</code>, <code>reports/a3/Sections/3-Problem-and-Data.tex</code>, <code>reports/a3/Sections/4-Methodology.tex</code></td></tr>
       <tr><td>AI contribution</td><td>Highlighted edge cases to check in the dataset audit, suggested TikZ spacing adjustments for the pipeline diagram, and flagged wording inconsistencies between the proposal and report. The member wrote and executed the EDA pipeline, edited the report text, and verified every statistic before committing.</td></tr>
@@ -418,7 +418,7 @@ uv run --locked --extra a3 python -m scripts.training.train_retrieval \
     <div class="table-scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Disclosure</th></tr></thead><tbody>
       <tr><td>Tool / model</td><td>OpenAI Codex</td></tr>
       <tr><td>Used by</td><td>Le Nguyen Khang (2352470)</td></tr>
-      <tr><td>Date / development stage</td><td>2026-12-01 to 2026-12-04 - Retrieval evaluation debugging, analysis review, and results page refinement</td></tr>
+      <tr><td>Date / development stage</td><td>2026-12-01 to 2026-12-02 - Retrieval evaluation debugging, analysis review, and results page refinement</td></tr>
       <tr><td>Purpose</td><td>Assist with reviewing the bidirectional Recall@K evaluation and patch-reranking shortlist logic, debugging feature-analysis and PCA plotting helpers, and polishing the HTML/CSS layout and academic prose of the Assignment 3 web page.</td></tr>
       <tr><td>Affected sections / files</td><td><code>scripts/training/train_retrieval.py</code>, <code>scripts/evaluation/evaluate_retrieval.py</code>, <code>scripts/report/a3_report.py</code>, <code>reports/a3/Sections/5-Implementation-Results.tex</code>, <code>reports/a3/Sections/9-Supplementary-Results.tex</code>, <code>web/assignment3.html</code>, <code>web/assignment3.css</code></td></tr>
       <tr><td>AI contribution</td><td>Provided debugging feedback on evaluation indexing and PCA projection formatting, reviewed the report-table helper script, and suggested phrasing and responsive CSS refinements for <code>web/assignment3.html</code>. The member implemented and ran all training, CLIP, and evaluation experiments on the RTX 4090 and reviewed all final text and figures.</td></tr>
@@ -433,7 +433,7 @@ uv run --locked --extra a3 python -m scripts.training.train_retrieval \
     <div class="table-scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Disclosure</th></tr></thead><tbody>
       <tr><td>Tool / model</td><td>Gemini</td></tr>
       <tr><td>Used by</td><td>Tran Lam Anh (2352067)</td></tr>
-      <tr><td>Date / development stage</td><td>2026-11-17 to 2026-12-06 - Proposal wording review, slide consistency check, and presentation script</td></tr>
+      <tr><td>Date / development stage</td><td>2026-11-17 to 2026-12-02 - Proposal wording review, slide consistency check, and presentation script</td></tr>
       <tr><td>Purpose</td><td>Review English phrasing and alignment during the M1 proposal revision, check the presentation slide deck against the final report metrics, and help organize clear spoken notes for the four-speaker group presentation.</td></tr>
       <tr><td>Affected sections / files</td><td><code>reports/a3_proposal.md</code>, <code>web/downloads/a3/Placeholder_A3_Slide.pdf</code>, internal presentation script</td></tr>
       <tr><td>AI contribution</td><td>Flagged metric and terminology discrepancies between the draft slides and the final report (including Recall@K phrasing, frozen-encoder descriptions, and 2D PCA interpretation) and suggested simpler spoken transitions for the video script. The member drafted the proposal sections, edited the slides, and verified the final exported PDF and presentation recording.</td></tr>
@@ -448,7 +448,7 @@ uv run --locked --extra a3 python -m scripts.training.train_retrieval \
     <div class="table-scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Disclosure</th></tr></thead><tbody>
       <tr><td>Tool / model</td><td>Gemini</td></tr>
       <tr><td>Used by</td><td>Tran Nguyen Giap (2352284)</td></tr>
-      <tr><td>Date / development stage</td><td>2026-12-06 to 2026-12-07 - Final slide verification and website deliverables integration</td></tr>
+      <tr><td>Date / development stage</td><td>2026-12-02 - Final slide verification and website deliverables integration</td></tr>
       <tr><td>Purpose</td><td>Assist with auditing website deliverable completeness, linking the final report PDF, slide PDF, and YouTube presentation on the project site, and formatting the Assignment 3 AI usage disclosure for web display.</td></tr>
       <tr><td>Affected sections / files</td><td><code>AI_USAGE.md</code>, <code>web/data/AI_USAGE.md</code>, <code>web/index.html</code>, <code>web/assignment3.html</code>, <code>web/assignment3.css</code>, <code>web/downloads/a3/Placeholder_A3_Report.pdf</code>, <code>web/downloads/a3/Placeholder_A3_Slide.pdf</code></td></tr>
       <tr><td>AI contribution</td><td>Audited local links and PDF synchronization across <code>web/</code>, suggested clean HTML/CSS markup for the embedded video and disclosure entries, and formatted the disclosure records. The member supplied the finalized slide PDF and YouTube link, reviewed all page updates, and approved publication.</td></tr>
